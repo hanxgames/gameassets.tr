@@ -1,4 +1,5 @@
 ---
+import { tagPageFor } from '../data/tags';
 import Base from '../layouts/Base.astro';
 import AssetCard from '../components/AssetCard.astro';
 import BuyButton from '../components/BuyButton.astro';
@@ -156,7 +157,7 @@ const breadcrumb = {
       </article>
       <aside class="side">
         <h2>{t('pack.tags')}</h2>
-        <ul class="tags">{(a.tags as string[]).map((tag) => <li><a href={`${L('/assets/')}?q=${encodeURIComponent(tag.replace(/-/g, ' '))}`}>{tag.replace(/-/g, ' ')}</a></li>)}</ul>
+        <ul class="tags">{(a.tags as string[]).map((tag) => { const page = tagPageFor(tag); return <li><a href={page ? L(`/tags/${page}/`) : `${L('/assets/')}?q=${encodeURIComponent(tag.replace(/-/g, ' '))}`}>{tag.replace(/-/g, ' ')}</a></li>; })}</ul>
         {!community && engines.length > 0 && <h2>{t('pack.quickStart')}</h2>}
         {!community && engines.slice(0, 3).map((e) => <p><strong>{ENGINES[e].name}.</strong> {t(`engine.${e}.how`)}</p>)}
         <BuyButton asset={a} lang={lang} block label={a.priceValue ? t('pack.getFor', { price: a.price }) : t('buy.free')} />

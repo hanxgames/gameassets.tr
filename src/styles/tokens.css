@@ -23,6 +23,8 @@
   --text-poster: clamp(3.5rem, 7.5vw, 8.5rem); --text-price: clamp(3rem, 6vw, 6rem);
 }
 /* Dark theme: picked from the header toggle and remembered in localStorage (ga_theme). Same brand hues, re-stepped for a dark surface. */
+/* Fixed backdrops for the light and dark badge previews in the creator dashboard (same in both themes). */
+:root { --color-badge-light: oklch(94% 0.040 85); --color-badge-dark: oklch(19% 0.025 150); }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: oklch(19% 0.025 150); --color-paper-2: oklch(23% 0.030 150); --color-paper-3: oklch(28% 0.035 150);

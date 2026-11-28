@@ -1,0 +1,8 @@
+---
+import View from '../../views/Tag.astro';
+import { activeTags } from '../../data/tags';
+export function getStaticPaths() {
+  return activeTags.map((x) => ({ params: { tag: x.slug } }));
+}
+---
+<View lang="en" tag={Astro.params.tag!} />

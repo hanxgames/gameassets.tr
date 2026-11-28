@@ -117,6 +117,20 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
         </div>
       </section>
 
+      <section class="panel badge-panel" id="badge-panel" hidden>
+        <h2>{t('dash.badgeH2')}</h2>
+        <p>{t('dash.badgeLead')}</p>
+        <div class="badge-previews">
+          <figure><span class="bp bp--light"><img src="/badge/listed-light.png" alt={t('dash.badgeAlt')} width="175" height="59" /></span><figcaption><a class="link" href="/badge/listed-light.png" download="game-assets-badge-light.png">{t('dash.badgeLight')}</a></figcaption></figure>
+          <figure><span class="bp bp--dark"><img src="/badge/listed-dark.png" alt={t('dash.badgeAlt')} width="175" height="59" /></span><figcaption><a class="link" href="/badge/listed-dark.png" download="game-assets-badge-dark.png">{t('dash.badgeDark')}</a></figcaption></figure>
+        </div>
+        <div class="form">
+          <label>{t('dash.badgeLink')}<span class="copy-row"><input id="badge-url" readonly /><button class="btn btn--sm" type="button" data-copy="badge-url">{t('dash.copy')}</button></span></label>
+          <label>{t('dash.badgeHtml')}<span class="copy-row"><textarea id="badge-html" rows="3" readonly></textarea><button class="btn btn--sm" type="button" data-copy="badge-html">{t('dash.copy')}</button></span></label>
+        </div>
+        <p class="small">{t('dash.badgeItch')}</p>
+      </section>
+
       <section class="panel" id="add">
         <h2>{t('dash.addH2')}</h2>
         <p>{t('dash.addLead')}</p>
@@ -208,6 +222,15 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   .panel { display: grid; gap: var(--space-md); padding: var(--space-xl); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); background: var(--color-paper); }
   .panel h2 { font-size: var(--text-title); }
   .auth { max-width: 30rem; }
+  .badge-previews { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+  .badge-previews figure { margin: 0; display: grid; gap: var(--space-xs); justify-items: start; }
+  .bp { display: inline-block; padding: var(--space-md); border: var(--rule-bar) solid var(--color-ink); }
+  .bp--light { background: var(--color-badge-light); }
+  .bp--dark { background: var(--color-badge-dark); }
+  .bp img { display: block; width: 175px; height: auto; }
+  .copy-row { display: flex; gap: var(--space-xs); align-items: stretch; }
+  .copy-row > input, .copy-row > textarea { flex: 1; min-width: 0; font-family: ui-monospace, monospace; font-size: var(--text-sm); }
+  .copy-row > .btn { flex: none; align-self: start; }
   .or { text-align: center; }
   .roles { display: grid; gap: var(--space-sm); margin: 0; padding: 0; border: 0; min-width: 0; }
   .roles legend { padding: 0; margin-bottom: var(--space-xs); font-weight: 500; }
@@ -347,6 +370,12 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const show = (id: string, on = true) => { $(id).hidden = !on; };
   let toastTimer = 0;
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const f = document.getElementById(b.dataset.copy!) as HTMLInputElement | HTMLTextAreaElement;
+    f.select();
+    try { await navigator.clipboard.writeText(f.value); } catch { document.execCommand('copy'); }
+    toast(tr('dash.copied'));
+  }));
   const toast = (msg: string) => { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => (el.hidden = true), 5000); };
   const fail = (e: any) => {
     const code = String(e?.message || e?.code || '').replace(/^auth\//, '').replace(/\s*\[\d+\]\s*$/, '').trim();
@@ -844,6 +873,10 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     show('store-todo', !c.verified);
     if (c.verified) $('store-ok').textContent = tr('dash.verified', { user: c.storeUser });
     show('add', Boolean(c.verified) && c.status === 'active' && !c.house);
+    show('badge-panel', Boolean(c.verified) && c.status === 'active' && !c.house);
+    const badgeUrl = `https://gameassets.tr/creators/${c.handle}/`;
+    ($('badge-url') as HTMLInputElement).value = badgeUrl;
+    ($('badge-html') as HTMLTextAreaElement).value = `<a href="${badgeUrl}"><img src="https://gameassets.tr/badge/listed-light.png" alt="Listed on Game Assets" width="175" height="59"></a>`;
     show('house-note', Boolean(c.house));
     show('profile-panel', !c.house);
     const pf = $<HTMLFormElement>('profile-form');

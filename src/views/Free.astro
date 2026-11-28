@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import ListingHero from '../components/ListingHero.astro';
+import AssetCard from '../components/AssetCard.astro';
+import { absolute, SITE } from '../data/site';
+import { CATEGORIES } from '../data/market';
+import { freeListings } from '../data/tags';
+import { useT, href, fmtDate } from '../i18n';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useT(lang);
+const L = (p: string) => href(lang, p);
+const { all, fresh } = freeListings();
+// "New this week" only stands apart when it is a subset; otherwise everything shows in one grid.
+const showWeek = fresh.length > 0 && fresh.length < all.length;
+const freshSet = new Set(showWeek ? fresh.map((a) => a.slug) : []);
+const rest = all.filter((a) => !freshSet.has(a.slug));
+const cats = CATEGORIES.map((c) => ({ ...c, n: all.filter((a) => a.category === c.key).length })).filter((c) => c.n > 0);
+const creators = new Set(all.map((a) => a.creator)).size;
+const built = new Date().toISOString();
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: absolute(L('/')) },
+      { '@type': 'ListItem', position: 2, name: t('nav.free'), item: absolute(L('/free-assets/')) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: t('free.title', { n: all.length }),
+    url: absolute(L('/free-assets/')),
+    inLanguage: lang,
+    dateModified: built,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    mainEntity: { '@type': 'ItemList', numberOfItems: all.length, itemListElement: all.slice(0, 50).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: absolute(L(`/assets/${a.slug}/`)), name: a.title })) },
+  },
+];
+---
+<Base lang={lang} path="/free-assets/" title={t('free.title', { n: all.length })} description={t('free.description', { n: all.length, creators })} jsonld={ld}>
+  <ListingHero title={t('free.h1')} crumbs={[{ href: L('/'), label: t('nav.home') }, { label: t('nav.free') }]}>
+    <p>{t('free.lead', { n: all.length, creators })}</p>
+    <p class="meta">{t('free.updated', { date: fmtDate(lang, built) })}</p>
+  </ListingHero>
+  <div class="container">
+    {showWeek && (
+      <section class="section--s week" aria-labelledby="week-h">
+        <h2 id="week-h">{t('free.weekH2', { n: fresh.length })}</h2>
+        <div class="pack-grid">{fresh.map((a, i) => <AssetCard asset={a} lang={lang} eager={i < 4} />)}</div>
+      </section>
+    )}
+    <section class="section--s" aria-labelledby="all-h">
+      <h2 id="all-h">{showWeek ? t('free.allH2') : t('free.allOnlyH2', { n: all.length })}</h2>
+      <div class="cat-tools" role="group" aria-label={t('free.filter')}>
+        <button class="fchip active" type="button" data-cat="" aria-pressed="true">{t('cat.all', { n: rest.length })}</button>
+        {cats.map((c) => { const k = rest.filter((a) => a.category === c.key).length; return k > 0 && <button class="fchip" type="button" data-cat={c.key} aria-pressed="false">{t(`catg.${c.key}.name`)} {k}</button>; })}
+      </div>
+      <div class="pack-grid" id="grid">{rest.map((a, i) => <AssetCard asset={a} lang={lang} eager={!showWeek && i < 4} />)}</div>
+    </section>
+    <p class="after small">{t('free.guide')} <a class="link" href={L('/guides/free-assets-game-jam/')}>{t('free.guideLink')}</a> · <a class="link" href={L('/guides/asset-licenses/')}>{t('free.licenseLink')}</a></p>
+  </div>
+</Base>
+<style>
+  .meta { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+  .week h2, #all-h { font-size: var(--text-title); margin-bottom: var(--space-lg); }
+  .week { border-bottom: var(--rule-bar) solid var(--color-ink); padding-bottom: var(--space-2xl); }
+  .cat-tools { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); }
+  .fchip { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+  .fchip:hover { background: var(--color-paper-3); }
+  .fchip.active { background: var(--color-ink); color: var(--color-paper); }
+  .fchip:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .fchip:active { background: var(--color-ink-2); color: var(--color-paper); }
+  .after { margin-block: var(--space-2xl) 0; }
+  .pack[hidden] { display: none; }
+</style>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.cat-tools .fchip')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#grid .pack')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const want = c.dataset.cat;
+    chips.forEach((x) => { x.classList.toggle('active', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+    cards.forEach((k) => { k.hidden = Boolean(want) && k.dataset.category !== want; });
+  }));
+</script>

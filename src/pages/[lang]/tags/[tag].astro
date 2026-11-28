@@ -1,0 +1,9 @@
+---
+import View from '../../../views/Tag.astro';
+import { OTHER_LOCALES } from '../../../i18n/locales';
+import { activeTags } from '../../../data/tags';
+export function getStaticPaths() {
+  return OTHER_LOCALES.flatMap((l) => activeTags.map((x) => ({ params: { lang: l.code, tag: x.slug } })));
+}
+---
+<View lang={Astro.params.lang!} tag={Astro.params.tag!} />

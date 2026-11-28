@@ -27,7 +27,7 @@
       {
         "h": "Pensez au jeu entier, pas seulement aux personnages",
         "p": [
-          "Les équipes de jam trouvent souvent un modèle de héros et oublient tout ce qui l’entoure. Avant la jam, dressez une courte liste de courses et cochez-la au fil des [packs gratuits](/assets/) :"
+          "Les équipes de jam trouvent souvent un modèle de héros et oublient tout ce qui l’entoure. Avant la jam, dressez une courte liste de courses et cochez-la au fil des [packs gratuits](/free-assets/) :"
         ],
         "ul": [
           "Décor : sol, murs ou tiles, props, une skybox ou un arrière-plan",
@@ -65,7 +65,11 @@
         ]
       }
     ],
-    "related": ["asset-licenses", "mix-asset-packs", "3d-file-formats"],
+    "related": [
+      "asset-licenses",
+      "mix-asset-packs",
+      "3d-file-formats"
+    ],
     "cover": "games"
   },
   "asset-licenses": {
@@ -127,7 +131,11 @@
         ]
       }
     ],
-    "related": ["free-assets-game-jam", "sell-game-assets", "mix-asset-packs"],
+    "related": [
+      "free-assets-game-jam",
+      "sell-game-assets",
+      "mix-asset-packs"
+    ],
     "cover": "ui"
   },
   "mix-asset-packs": {
@@ -182,7 +190,11 @@
         ]
       }
     ],
-    "related": ["low-poly-vs-pixel-art", "3d-file-formats", "free-assets-game-jam"],
+    "related": [
+      "low-poly-vs-pixel-art",
+      "3d-file-formats",
+      "free-assets-game-jam"
+    ],
     "cover": "2d"
   },
   "low-poly-vs-pixel-art": {
@@ -232,7 +244,11 @@
         ]
       }
     ],
-    "related": ["mix-asset-packs", "3d-file-formats", "free-assets-game-jam"],
+    "related": [
+      "mix-asset-packs",
+      "3d-file-formats",
+      "free-assets-game-jam"
+    ],
     "cover": "3d"
   },
   "3d-file-formats": {
@@ -292,7 +308,11 @@
         ]
       }
     ],
-    "related": ["mix-asset-packs", "low-poly-vs-pixel-art", "free-assets-game-jam"],
+    "related": [
+      "mix-asset-packs",
+      "low-poly-vs-pixel-art",
+      "free-assets-game-jam"
+    ],
     "cover": "tools"
   },
   "sell-game-assets": {
@@ -355,7 +375,11 @@
         ]
       }
     ],
-    "related": ["asset-licenses", "free-assets-game-jam", "mix-asset-packs"],
+    "related": [
+      "asset-licenses",
+      "free-assets-game-jam",
+      "mix-asset-packs"
+    ],
     "cover": "audio"
   }
 }
