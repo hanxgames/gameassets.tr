@@ -1,0 +1,361 @@
+{
+  "free-assets-game-jam": {
+    "title": "Aset Game Gratis untuk Game Jam: Checklist 48 Jam",
+    "short": "Temukan aset gratis yang sesuai aturan jam, cantumkan kredit dengan benar, dan jaga gaya visual tetap konsisten meski dikejar waktu.",
+    "description": "Cara memakai aset game gratis di game jam: cek aturannya, pilih satu gaya, beri kredit ke kreator, dan hindari masalah impor yang menghabiskan jam-jam terakhir.",
+    "lead": "Game jam hanya memberimu dua atau tiga hari. Paket aset gratis bisa memberimu satu dunia utuh di hari pertama, asalkan kamu memilihnya dengan rencana.",
+    "sections": [
+      {
+        "h": "Baca aturan jam sebelum mengunduh apa pun",
+        "p": [
+          "Setiap jam menentukan sendiri apakah aset siap pakai boleh digunakan. Sebagian besar jam online besar menerima art dan audio pihak ketiga asalkan diberi kredit, ada yang meminta semuanya dibuat selama jam berlangsung, dan beberapa mengizinkan aset tetapi tidak mengikutsertakannya dalam penilaian art atau audio.",
+          "Cari kalimat tentang “aset”, “konten siap pakai” atau “sumber daya pihak ketiga” di halaman jam. Kalau kurang jelas, tanyakan di kanal komunitas jam sebelum waktu dimulai, bukan setelah kamu submit."
+        ]
+      },
+      {
+        "h": "Pilih satu gaya dan konsisten dengannya",
+        "p": [
+          "Cara tercepat membuat game jam terlihat jadi adalah konsistensi visual. Tentukan satu tampilan di jam pertama, misalnya low poly dengan warna flat, pixel art 3D, atau sprite pixel 16×16, lalu ambil hanya paket yang cocok dengannya.",
+          "Paket dari kreator atau seri yang sama biasanya memakai palet dan skala yang sama, jadi satu paket besar lebih baik daripada lima paket kecil. Jelajahi berdasarkan [model 3D](/category/3d-models/) atau [art 2D](/category/2d-art/) dan gunakan filter Gratis."
+        ],
+        "ul": [
+          "Satu palet atau satu tekstur bersama untuk semua model",
+          "Kepadatan piksel yang sama untuk setiap sprite",
+          "Satu font untuk seluruh antarmuka, maksimal dua"
+        ]
+      },
+      {
+        "h": "Penuhi kebutuhan seluruh game, bukan hanya karakter",
+        "p": [
+          "Tim jam sering menemukan model tokoh utama lalu melupakan semua yang ada di sekitarnya. Sebelum jam dimulai, buat daftar belanja singkat dan centang satu per satu dari [paket gratis](/assets/):"
+        ],
+        "ul": [
+          "Lingkungan: tanah, dinding atau tile, properti, skybox atau latar belakang",
+          "Karakter dan musuh, lengkap dengan animasi kalau perlu",
+          "Antarmuka: tombol, panel, ikon, dan font yang mudah dibaca ([UI](/category/ui/), [font](/category/fonts/))",
+          "Suara: beberapa efek untuk lompat, terkena serangan, mengambil item dan klik menu, plus satu musik loop ([audio](/category/audio/))",
+          "Umpan balik: percikan saat terkena serangan, debu, koin ([VFX](/category/vfx/))"
+        ]
+      },
+      {
+        "h": "Uji impor di hari nol",
+        "p": [
+          "Masalah impor adalah bencana klasik di malam terakhir: skala salah, tekstur hilang, normal terbalik. Unduh paketmu sebelum jam dimulai, masukkan satu model atau sprite sheet ke proyek kosong, lalu periksa skala, material dan titik pivot.",
+          "Untuk paket 3D, GLB biasanya format yang paling minim masalah di Godot dan tetap bisa dipakai di Unity dan Unreal dengan sedikit pengaturan. Halaman engine kami menjelaskan langkahnya untuk [Unity](/engines/unity/), [Godot](/engines/godot/) dan [Unreal Engine](/engines/unreal/), dan [panduan format 3D](/guides/3d-file-formats/) menjelaskan perbedaannya."
+        ]
+      },
+      {
+        "h": "Beri kredit ke setiap kreator",
+        "p": [
+          "Meskipun lisensinya tidak mewajibkan kredit, jam hampir selalu mengharapkannya, dan para kreator memperhatikannya. Buat file credits.txt sejak unduhan pertama: nama paket, kreator, tautan dan lisensi. Tempelkan di halaman submission dan di layar kredit dalam game.",
+          "Kalau sebuah paket berlisensi CC-BY, kredit adalah kewajiban hukum, bukan sekadar sopan santun. [Panduan lisensi](/guides/asset-licenses/) menjelaskan apa yang diminta setiap lisensi."
+        ]
+      },
+      {
+        "h": "Jadikan aset itu milikmu",
+        "p": [
+          "Juri memainkan puluhan game yang memakai paket populer yang sama. Perubahan kecil bisa membuat game-mu mudah diingat: ganti warna palet, gabungkan potongan menjadi properti baru, ubah pencahayaan dan kabut, atau tambahkan satu elemen buatan sendiri seperti karakter utama yang kamu buat sendiri.",
+          "Interpretasi tema yang kuat lebih penting daripada art yang unik. Aset gratis memungkinkanmu menghabiskan waktu untuk ide dan game feel."
+        ]
+      },
+      {
+        "h": "Setelah jam selesai",
+        "p": [
+          "Kalau game-mu mendapat respons bagus dan kamu ingin terus mengembangkannya, periksa lagi lisensinya sebelum menjualnya. Sebagian besar paket gratis mengizinkan penggunaan komersial, tetapi ada juga yang hanya untuk penggunaan pribadi. Dan kabari para kreator: pesan singkat dengan tautan ke game-mu adalah ucapan terima kasih terbaik yang bisa diterima pembuat aset."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "mix-asset-packs", "3d-file-formats"],
+    "cover": "games"
+  },
+  "asset-licenses": {
+    "title": "Lisensi Aset Game: Penjelasan CC0, CC-BY dan Royalty-Free",
+    "short": "Apa yang boleh kamu lakukan dengan lisensi CC0, CC-BY, royalty-free dan penggunaan pribadi, serta apa yang tidak boleh dilakukan dengan paket aset.",
+    "description": "Panduan lisensi aset game dengan bahasa sederhana: CC0, CC-BY, royalty-free komersial, penggunaan pribadi. Apa yang boleh dirilis, butuh kredit, dan dilarang.",
+    "lead": "Setiap paket aset punya lisensi yang dipilih kreatornya. Lima menit membaca sekarang bisa menyelamatkanmu dari menarik game dari toko di kemudian hari.",
+    "sections": [
+      {
+        "h": "Siapa yang menentukan lisensi",
+        "p": [
+          "Kreatornya. Di Game Assets, setiap halaman paket menautkan ke toko milik kreator, dan lisensinya ada di deskripsi paket atau di sebuah file di dalam unduhan. Kalau dua tempat itu berbeda, biasanya file di dalam unduhan yang berlaku, dan kamu selalu bisa bertanya langsung ke kreatornya.",
+          "Panduan ini adalah penjelasan umum, bukan nasihat hukum. Kalau uang atau proyeknya besar, baca teks lisensi yang sebenarnya."
+        ]
+      },
+      {
+        "h": "CC0 (domain publik)",
+        "p": [
+          "CC0 berarti kreator melepaskan haknya sejauh yang diizinkan hukum. Kamu boleh memakai, mengubah dan menjual aset dalam game komersial tanpa kredit. Kredit tetap dihargai, dan banyak jam tetap memintanya."
+        ]
+      },
+      {
+        "h": "CC-BY (atribusi)",
+        "p": [
+          "CC-BY memungkinkanmu memakai dan mengubah aset secara komersial, tetapi kamu wajib memberi kredit ke kreator. Kredit yang baik menyebut nama karya, kreator, tautan ke sumber dan lisensinya, serta menyebutkan jika kamu mengubahnya. Cantumkan di layar kredit game dan di halaman toko.",
+          "Waspadai variannya: CC-BY-SA memintamu membagikan aset yang sudah diubah dengan lisensi yang sama, dan CC-BY-NC melarang penggunaan komersial."
+        ]
+      },
+      {
+        "h": "Lisensi komersial royalty-free",
+        "p": [
+          "Sebagian besar paket berbayar memakai lisensi royalty-free khusus: kamu bayar sekali dan boleh memakai aset di game sebanyak apa pun, gratis atau berbayar, tanpa biaya tambahan. Kredit sering kali opsional.",
+          "Lisensi seperti ini hampir selalu menyatakan dua hal yang sama: kamu boleh memakai aset di proyekmu, dan kamu tidak boleh menjual ulang atau mendistribusikan ulang aset itu sendiri. Paket HanX Games bekerja dengan cara ini; detailnya ada di [halaman lisensi](/license/) kami."
+        ]
+      },
+      {
+        "h": "Penggunaan pribadi dan “gratis untuk non-komersial”",
+        "p": [
+          "Beberapa paket gratis hanya untuk belajar, prototipe dan jam. Itu tidak masalah untuk jam akhir pekan, tetapi kalau game-mu suatu saat mungkin dijual, diberi halaman donasi, atau memasang iklan, kamu butuh lisensi komersial atau paket lain. Banyak kreator menjual lisensi komersial untuk paket yang sama dengan harga terjangkau."
+        ]
+      },
+      {
+        "h": "Yang hampir tidak pernah diizinkan",
+        "ul": [
+          "Menjual ulang atau mengunggah ulang file aset, meski sudah diubah, sebagai paketmu sendiri",
+          "Membagikan file sumber di repositori publik atau unduhan gratis",
+          "Memakai aset untuk melatih model AI, jika lisensinya melarang hal itu",
+          "Memakai aset dalam merek dagang atau logo",
+          "Mengaku bahwa kamu yang membuat aset tersebut"
+        ],
+        "p": [
+          "Kalau game-mu open source, jangan masukkan file aset berbayar ke repositori publik dan beri tahu kontributor di mana mereka bisa mendapatkannya."
+        ]
+      },
+      {
+        "h": "Simpan catatan lisensi",
+        "p": [
+          "Untuk setiap paket yang kamu pakai, catat nama, kreator, tautan, lisensi dan tanggal unduhnya. Hanya butuh satu menit per paket, dan catatan ini menjawab setiap pertanyaan yang mungkin diajukan toko, publisher atau jam. Padukan dengan file kredit dari [checklist game jam](/guides/free-assets-game-jam/)."
+        ]
+      }
+    ],
+    "related": ["free-assets-game-jam", "sell-game-assets", "mix-asset-packs"],
+    "cover": "ui"
+  },
+  "mix-asset-packs": {
+    "title": "Cara Menggabungkan Paket Aset Tanpa Tampilan Berantakan",
+    "short": "Skala, palet, pencahayaan dan texel density: empat hal yang membuat aset dari kreator berbeda terlihat seperti satu game.",
+    "description": "Langkah praktis menggabungkan paket aset game dari kreator berbeda jadi satu gaya konsisten: skala, palet warna, pencahayaan, texel density, outline dan UI.",
+    "lead": "Sebagian besar game indie dibangun dari beberapa paket aset. Pemain tidak akan sadar, asalkan empat hal ini selaras.",
+    "sections": [
+      {
+        "h": "1. Skala",
+        "p": [
+          "Pilih satu acuan, biasanya karakter pemain atau sebuah pintu standar, lalu sesuaikan skala setiap paket dengannya. Di 3D, tentukan arti satu unit (satu meter adalah yang umum) dan atur skala impor sekali per paket, alih-alih mengubah skala objek satu per satu di scene.",
+          "Di 2D, pilih satu kepadatan piksel, misalnya 16 piksel per tile, dan jangan pernah mencampur sprite yang digambar dengan kepadatan berbeda di layer yang sama. Mengecilkan sprite 32 piksel menjadi 16 menghasilkan piksel tidak rata yang langsung tertangkap mata."
+        ]
+      },
+      {
+        "h": "2. Palet",
+        "p": [
+          "Warna adalah perekat yang paling kuat. Banyak paket low poly memakai satu tekstur palet, sehingga mengganti warnanya mudah: tukar teksturnya atau sesuaikan hue dan saturasinya sampai dua paket terasa serasi.",
+          "Untuk pixel art, petakan setiap sprite ke satu palet terbatas. Palet bersama juga memungkinkanmu mengubah suasana seluruh game, misalnya malam atau musim dingin, dalam satu langkah."
+        ]
+      },
+      {
+        "h": "3. Pencahayaan dan post-processing",
+        "p": [
+          "Satu pengaturan pencahayaan bisa menyamarkan banyak perbedaan. Gunakan warna cahaya, kekuatan bayangan dan kabut yang sama untuk semuanya, lalu tambahkan color grading ringan di atasnya. Matikan baked lighting atau ambient occlusion bawaan satu paket jika paket lain tidak memilikinya."
+        ]
+      },
+      {
+        "h": "4. Tingkat detail dan texel density",
+        "p": [
+          "Batu yang sangat detail di samping pohon sepuluh segitiga akan terlihat janggal meski warnanya cocok. Jaga anggaran poligon dan resolusi tekstur per meter tetap mirip. Kalau satu paket jauh lebih detail, gunakan untuk objek utama dan jauhkan dari objek yang lebih sederhana."
+        ]
+      },
+      {
+        "h": "Outline, shader dan material bersama",
+        "p": [
+          "Satu shader toon atau outline yang diterapkan ke semua model akan memaksa mereka masuk ke satu gaya. Hal yang sama berlaku di 2D dengan warna outline yang seragam. Jelajahi [shader dan material](/category/shaders-materials/) untuk pilihan siap pakai."
+        ]
+      },
+      {
+        "h": "Antarmuka dan audio juga penting",
+        "p": [
+          "Antarmuka flat yang bersih di atas dunia pixel yang kasar terasa seperti dua game berbeda. Pilih [UI](/category/ui/) dan [font](/category/fonts/) yang selaras dengan art-nya: font pixel untuk game pixel, panel bulat yang tebal untuk low poly yang imut. Lakukan hal yang sama dengan [audio](/category/audio/): efek chiptune berdampingan dengan musik orkestra jarang cocok."
+        ]
+      },
+      {
+        "h": "Tes cepat",
+        "p": [
+          "Ambil screenshot, perkecil menjadi thumbnail dan ubah ke grayscale. Kalau ada satu objek yang menonjol, berarti objek itu terlalu terang, terlalu detail atau ukurannya salah. Perbaiki objek itu, bukan sisa scene-nya.",
+          "Memulai dari satu seri menghindarkanmu dari sebagian besar pekerjaan ini. Paket dalam [koleksi](/collections/low-poly/) yang sama memang dirancang dengan palet, skala dan gaya yang sama."
+        ]
+      }
+    ],
+    "related": ["low-poly-vs-pixel-art", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "2d"
+  },
+  "low-poly-vs-pixel-art": {
+    "title": "Low Poly vs Pixel Art 3D: Memilih Gaya untuk Game Indie-mu",
+    "short": "Perbandingan low poly dan pixel art 3D dari segi keterbacaan, performa, suasana dan kemudahan dikembangkan.",
+    "description": "Low poly atau pixel art 3D untuk game indie-mu? Perbandingan tampilan, keterbacaan, performa, beban kerja, dan genre yang paling cocok untuk tiap gaya.",
+    "lead": "Kedua gaya ini memungkinkan tim kecil merilis game 3D yang tampak bagus. Namun nuansanya berbeda, dan perbedaan itu sebaiknya sesuai dengan game-mu.",
+    "sections": [
+      {
+        "h": "Apa itu masing-masing gaya",
+        "p": [
+          "Low poly memakai bentuk sederhana dengan sedikit poligon dan biasanya warna flat dari satu palet. Kesannya bersih, ramah dan modern.",
+          "Pixel art 3D memakai tekstur beresolusi rendah, sering 16 atau 32 piksel per unit, pada bentuk 3D sederhana dan menjaga pikselnya tetap tajam dengan point filtering. Nuansanya nostalgik dan terasa buatan tangan, seperti game klasik yang dilihat dalam 3D."
+        ]
+      },
+      {
+        "h": "Keterbacaan",
+        "p": [
+          "Low poly sangat mudah dibaca dari jarak berapa pun karena bentuk dan bidang warnanya besar. Pixel art 3D terbaca baik dari dekat dan dengan kamera top-down atau isometrik; dari jauh, teksturnya bisa berubah jadi noise, sehingga banyak game pixel membatasi jarak pandang atau memakai kabut."
+        ]
+      },
+      {
+        "h": "Performa",
+        "p": [
+          "Keduanya ringan. Paket low poly dengan satu tekstur palet bisa berbagi satu material untuk ratusan mesh, artinya draw call sangat sedikit, cocok untuk mobile dan web. Pixel art 3D memakai tekstur yang sangat kecil, jadi pemakaian memori juga tetap rendah. Keduanya tidak butuh Nanite atau pengaturan LOD yang berat."
+        ]
+      },
+      {
+        "h": "Suasana dan genre",
+        "ul": [
+          "Low poly cocok untuk game membangun yang santai, simulasi cozy, puzzle, game mobile kasual dan petualangan bergaya stylized",
+          "Pixel art 3D cocok untuk dungeon crawler, shooter retro, horor, roguelike dan apa pun yang ingin terasa klasik",
+          "Keduanya cocok untuk survival, farming dan RPG; pilih suasana yang ingin dirasakan pemain dalam sepuluh detik pertama"
+        ]
+      },
+      {
+        "h": "Mengembangkan art sendiri",
+        "p": [
+          "Cepat atau lambat kamu akan butuh objek yang tidak ada di paket mana pun. Low poly cepat dimodelkan: beberapa bentuk hasil extrude dan palet bersama. Pixel art 3D butuh model sederhana sekaligus tekstur pixel kecil, yang mudah dilukis tetapi perlu teliti agar kepadatan pikselnya sama.",
+          "Apa pun pilihanmu, ikuti aturan dari [menggabungkan paket aset](/guides/mix-asset-packs/): satu skala, satu palet, satu pengaturan pencahayaan."
+        ]
+      },
+      {
+        "h": "Coba keduanya dalam satu sore",
+        "p": [
+          "Ambil satu paket gratis untuk setiap gaya, buat blockout scene utamamu dua kali, lalu bandingkan screenshot-nya berdampingan. Mulailah dengan menjelajahi [koleksi low poly](/collections/low-poly/) dan [koleksi pixel 3D](/collections/3d-pixel/)."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "3d"
+  },
+  "3d-file-formats": {
+    "title": "GLB, FBX, OBJ atau .blend? Memilih Format 3D yang Tepat",
+    "short": "Format file 3D mana yang diimpor di Unity, Godot, Unreal dan Blender, serta cara menghindari masalah skala, material dan animasi.",
+    "description": "GLB vs FBX vs OBJ vs .blend untuk aset game: format terbaik di Unity, Godot 4, Unreal Engine dan Blender, plus solusi untuk masalah impor yang umum.",
+    "lead": "Banyak paket 3D menyertakan model yang sama dalam beberapa format. Memilih format yang tepat untuk engine-mu bisa menghemat satu malam memperbaiki material.",
+    "sections": [
+      {
+        "h": "Jawaban singkat",
+        "ul": [
+          "Godot 4: GLB",
+          "Unity: FBX, atau GLB dengan paket importer glTF",
+          "Unreal Engine: FBX (versi terbaru juga bisa mengimpor glTF)",
+          "Blender: file .blend jika tersedia, jika tidak GLB",
+          "Software lain atau pratinjau cepat: OBJ"
+        ]
+      },
+      {
+        "h": "GLB / glTF",
+        "p": [
+          "glTF adalah standar terbuka dan GLB adalah versi satu file-nya: mesh, material, tekstur, skeleton dan animasi dalam satu file. Format ini memakai satuan meter dan konvensi sumbu yang konsisten, sehingga model biasanya masuk dengan ukuran yang benar. GLB adalah pilihan bawaan di Godot dan format paling aman untuk web."
+        ]
+      },
+      {
+        "h": "FBX",
+        "p": [
+          "FBX adalah format industri yang sudah lama dipakai dan menjadi default di Unity dan Unreal. Format ini menangani skeleton dan animasi dengan baik. Kelemahannya ada di skala (sentimeter vs meter) dan material, yang sering masuk sebagai abu-abu polos. Atur faktor skala sekali di pengaturan impor dan buat satu material yang bisa dipakai ulang."
+        ]
+      },
+      {
+        "h": "OBJ",
+        "p": [
+          "OBJ sederhana dan bisa dibuka di mana saja, tetapi hanya menyimpan geometri dan material dasar: tanpa animasi, tanpa skeleton, tanpa hierarki. Gunakan untuk properti statis jika format lain tidak berhasil."
+        ]
+      },
+      {
+        "h": ".blend",
+        "p": [
+          "File sumber Blender. File ini menyimpan modifier, collection dan penanda aset, jadi ini format terbaik kalau kamu ingin mengedit model atau me-render scene. Untuk game engine, gunakan GLB atau FBX hasil ekspor, bukan file .blend mentah."
+        ]
+      },
+      {
+        "h": "Masalah impor yang umum",
+        "ul": [
+          "Model 100 kali terlalu besar atau terlalu kecil: ubah skala impor, bukan skala objek",
+          "Model terbaring miring: sumbernya memakai Z-up sementara engine-mu memakai Y-up; aktifkan konversi sumbu saat impor",
+          "Semuanya abu-abu: pasang tekstur palet atau base color ke satu material lalu pakai ulang",
+          "Tekstur pixel terlihat buram: atur filter tekstur ke point atau nearest",
+          "Permukaan tidak terlihat dari satu sisi: normal terbalik atau back-face culling; aktifkan double-sided untuk bagian yang tipis"
+        ]
+      },
+      {
+        "h": "Langkah demi langkah per engine",
+        "p": [
+          "Halaman engine kami menunjukkan langkah impor satu per satu: [Unity](/engines/unity/), [Godot 4](/engines/godot/), [Unreal Engine 5](/engines/unreal/) dan [Blender](/engines/blender/). Setiap halaman paket mencantumkan format yang disertakan, jadi periksa dulu sebelum membeli."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "low-poly-vs-pixel-art", "free-assets-game-jam"],
+    "cover": "tools"
+  },
+  "sell-game-assets": {
+    "title": "Cara Menjual Aset Game: Harga, Preview dan Halaman Paket yang Efektif",
+    "short": "Untuk kreator: cara memilih apa yang dibuat, menentukan harga, menampilkannya dengan preview yang kuat, dan membawa paketmu ke hadapan developer.",
+    "description": "Panduan praktis untuk kreator aset: memilih tema paket, harga, preview dan halaman paket yang menjual, lisensi, update, dan listing gratis di Game Assets.",
+    "lead": "Paket yang bagus bisa tidak dilirik selama berbulan-bulan. Inilah hal-hal yang mengubah folder berisi model atau sprite yang sudah jadi menjadi penjualan yang stabil.",
+    "sections": [
+      {
+        "h": "Buat apa yang sedang dicari developer",
+        "p": [
+          "Paket terkuat menyelesaikan masalah yang konkret: “dungeon modular yang lengkap”, “UI untuk game farming yang cozy”, “50 suara senjata sci-fi”. Tema yang fokus lebih mudah ditemukan dan lebih mudah dibeli daripada campuran acak.",
+          "Perhatikan apa yang dicari game developer di komunitas dan jam, serta genre apa yang sedang populer. Celahnya sering kecil dan spesifik: set properti yang belum ada, jenis animasi tertentu, atau gaya yang belum digarap siapa pun."
+        ]
+      },
+      {
+        "h": "Preview yang menjual paket",
+        "p": [
+          "Pembeli memutuskan dari sampul dan beberapa gambar pertama. Tunjukkan aset saat dipakai, di dalam scene kecil atau mock screenshot game, bukan hanya di atas latar abu-abu. Tambahkan satu gambar yang menampilkan seluruh isi paket sekaligus, serta video pendek atau GIF untuk animasi, VFX dan UI.",
+          "Untuk audio, trek preview yang memutar setiap suara secara berurutan itu wajib. Untuk font, tampilkan set karakter lengkap dan font tersebut di dalam antarmuka game."
+        ]
+      },
+      {
+        "h": "Halaman paket yang menjawab setiap pertanyaan",
+        "ul": [
+          "Apa saja isinya: jumlah, ukuran, resolusi atau durasi yang pasti",
+          "Format dan engine: misalnya GLB, FBX, PNG, WAV, dan engine mana saja yang sudah kamu uji",
+          "Detail teknis: jumlah poligon, ukuran tekstur, kepadatan piksel, rigging dan animasi",
+          "Lisensi dalam satu kalimat yang jelas, plus teks lengkapnya",
+          "Apa yang berubah di setiap update"
+        ],
+        "p": [
+          "Halaman yang jelas juga mengurangi pesan dukungan. Tulislah untuk orang yang memutuskan dalam tiga puluh detik."
+        ]
+      },
+      {
+        "h": "Harga",
+        "p": [
+          "Tentukan harga berdasarkan kegunaan, bukan jumlah jam yang dihabiskan. Paket kecil yang fokus sering laris dengan harga rendah, sementara kit besar yang lengkap bisa dihargai lebih tinggi. Paket sampel gratis atau versi starter gratis adalah salah satu cara terbaik untuk mendapatkan pengikut; mereka akan kembali saat paket berbayar berikutnya rilis.",
+          "Bundle dan diskon peluncuran efektif begitu kamu punya tiga paket terkait atau lebih."
+        ]
+      },
+      {
+        "h": "Jaga paket tetap konsisten dan diperbarui",
+        "p": [
+          "Paket yang berbagi palet, skala dan gaya dalam satu seri saling mendongkrak penjualan: pembeli satu paket kemungkinan besar akan membeli paket berikutnya. Update gratis yang menambah beberapa model atau memperbaiki masalah menunjukkan bahwa paket itu masih aktif dan membawanya kembali ke daftar “baru diperbarui”."
+        ]
+      },
+      {
+        "h": "Pilih lisensi yang jelas",
+        "p": [
+          "Nyatakan dengan gamblang apakah pembeli boleh memakai aset di game komersial, apakah kredit diwajibkan, dan bahwa menjual ulang file aset tidak diizinkan. [Panduan lisensi](/guides/asset-licenses/) menunjukkan pilihan-pilihan yang umum."
+        ]
+      },
+      {
+        "h": "Tampil di lebih banyak tempat",
+        "p": [
+          "Unggah work in progress dengan tag komunitas yang biasa dipakai, berikan paket gratis untuk game jam, dan bagikan game yang memakai asetmu. Masing-masing akan mengarahkan orang kembali ke tokomu.",
+          "Kamu juga bisa me-listing paketmu di Game Assets secara gratis, tanpa komisi: pembeli mengklik lalu membayar di halaman tokomu sendiri, dan kamu mendapat data tayangan dan klik harian di dasbor. [Mulai listing](/sell/) dalam satu menit."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "free-assets-game-jam", "mix-asset-packs"],
+    "cover": "audio"
+  }
+}

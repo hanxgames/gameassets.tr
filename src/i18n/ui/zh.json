@@ -540,5 +540,19 @@
   "nav.themeLight": "浅色主题",
   "catg.games.name": "游戏",
   "catg.games.title": "资源创作者的独立游戏",
-  "catg.games.lead": "Game Assets 创作者制作的游戏：先玩一玩，再看看它们用到的资源。"
+  "catg.games.lead": "Game Assets 创作者制作的游戏：先玩一玩，再看看它们用到的资源。",
+  "nav.guides": "指南",
+  "guides.title": "游戏开发指南：免费素材、授权许可、3D 格式与 Game Jam",
+  "guides.description": "为独立开发者和素材创作者准备的实用指南：Game Jam 免费素材、授权许可、3D 文件格式、美术风格与素材包销售。",
+  "guides.h1": "指南",
+  "guides.lead": "为用素材包做游戏的人，以及制作素材包的人，提供实用解答。",
+  "guides.forDevs": "面向游戏开发者",
+  "guides.forCreators": "面向素材创作者",
+  "guides.read": "约 {n} 分钟阅读",
+  "guides.updated": "更新于 {date}",
+  "guides.toc": "本页目录",
+  "guides.related": "继续阅读",
+  "guides.all": "全部指南",
+  "guides.ctaBrowse": "浏览素材包",
+  "guides.ctaSell": "免费上架素材包"
 }

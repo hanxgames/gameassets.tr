@@ -540,5 +540,19 @@
   "nav.themeLight": "Açık tema",
   "catg.games.name": "Oyunlar",
   "catg.games.title": "Asset Üreticilerinden Bağımsız Oyunlar",
-  "catg.games.lead": "Game Assets üreticilerinin yaptığı oyunlar: oyna, sonra o oyunlarda kullanılan asset'lere göz at."
+  "catg.games.lead": "Game Assets üreticilerinin yaptığı oyunlar: oyna, sonra o oyunlarda kullanılan asset'lere göz at.",
+  "nav.guides": "Rehberler",
+  "guides.title": "Oyun Geliştirme Rehberleri: Ücretsiz Asset, Lisans, 3D Format ve Game Jam",
+  "guides.description": "Bağımsız geliştiriciler ve asset üreticileri için açık, pratik rehberler: game jam için ücretsiz asset’ler, lisanslar, 3D dosya formatları, sanat stilleri ve paket satışı.",
+  "guides.h1": "Rehberler.",
+  "guides.lead": "Asset paketleriyle oyun yapmak ve o paketleri üretmek için pratik cevaplar.",
+  "guides.forDevs": "Oyun geliştiriciler için",
+  "guides.forCreators": "Asset üreticileri için",
+  "guides.read": "{n} dk okuma",
+  "guides.updated": "Güncelleme: {date}",
+  "guides.toc": "Bu sayfada",
+  "guides.related": "Okumaya devam et",
+  "guides.all": "Tüm rehberler",
+  "guides.ctaBrowse": "Paketlere göz at",
+  "guides.ctaSell": "Paketlerini ücretsiz listele"
 }

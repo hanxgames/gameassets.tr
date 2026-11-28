@@ -540,5 +540,19 @@
   "nav.themeLight": "Tema terang",
   "catg.games.name": "Game",
   "catg.games.title": "Game Indie dari Pembuat Aset",
-  "catg.games.lead": "Game buatan para kreator di Game Assets: mainkan, lalu lihat aset yang dipakai di dalamnya."
+  "catg.games.lead": "Game buatan para kreator di Game Assets: mainkan, lalu lihat aset yang dipakai di dalamnya.",
+  "nav.guides": "Panduan",
+  "guides.title": "Panduan Game Dev: Aset Gratis, Lisensi, Format 3D & Game Jam",
+  "guides.description": "Panduan jelas dan praktis untuk developer indie dan pembuat aset: aset gratis untuk game jam, lisensi, format file 3D, gaya visual, dan menjual paket.",
+  "guides.h1": "Panduan.",
+  "guides.lead": "Jawaban praktis untuk membuat game dengan paket aset, dan untuk para pembuatnya.",
+  "guides.forDevs": "Untuk developer game",
+  "guides.forCreators": "Untuk pembuat aset",
+  "guides.read": "{n} menit baca",
+  "guides.updated": "Diperbarui {date}",
+  "guides.toc": "Di halaman ini",
+  "guides.related": "Baca juga",
+  "guides.all": "Semua panduan",
+  "guides.ctaBrowse": "Lihat paket",
+  "guides.ctaSell": "Pajang paketmu gratis"
 }

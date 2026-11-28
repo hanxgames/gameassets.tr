@@ -1,0 +1,361 @@
+{
+  "free-assets-game-jam": {
+    "title": "Free Game Assets for Game Jams: A 48-Hour Checklist",
+    "short": "Find free assets that fit your jam’s rules, credit them properly and keep the art consistent under time pressure.",
+    "description": "How to use free game assets in a game jam: check the rules, pick one style, credit the creators, and avoid the import problems that eat your last hours.",
+    "lead": "A jam gives you two or three days. Free asset packs can give you a whole world on day one, as long as you pick them with a plan.",
+    "sections": [
+      {
+        "h": "Read the jam rules before you download anything",
+        "p": [
+          "Every jam decides for itself whether pre-made assets are allowed. Most big online jams accept third-party art and audio if you credit it, some ask you to make everything during the jam, and a few allow assets but exclude them from the art or audio ratings.",
+          "Look for a line about “assets”, “pre-made content” or “third-party resources” on the jam page. If it is unclear, ask in the jam’s community channel before the timer starts, not after you submit."
+        ]
+      },
+      {
+        "h": "Pick one style and stay inside it",
+        "p": [
+          "The fastest way to make a jam game look finished is visual consistency. Decide on one look in the first hour, for example low poly with flat colours, 3D pixel art, or 16×16 pixel sprites, and only grab packs that match it.",
+          "Packs from the same creator or series usually share a palette and scale, so one big pack beats five small ones. Browse by [3D models](/category/3d-models/) or [2D art](/category/2d-art/) and use the Free filter."
+        ],
+        "ul": [
+          "One palette or one shared texture across all models",
+          "The same pixel density for every sprite",
+          "One font for the whole interface, two at most"
+        ]
+      },
+      {
+        "h": "Cover the whole game, not only the characters",
+        "p": [
+          "Jam teams often find a hero model and forget everything around it. Before the jam, make a short shopping list and tick it off from [free packs](/assets/):"
+        ],
+        "ul": [
+          "Environment: ground, walls or tiles, props, a skybox or background",
+          "Characters and enemies, with animations if you need them",
+          "Interface: buttons, panels, icons and a readable font ([UI](/category/ui/), [fonts](/category/fonts/))",
+          "Sound: a few effects for jump, hit, pickup and menu clicks, plus one music loop ([audio](/category/audio/))",
+          "Feedback: hit sparks, dust, coins ([VFX](/category/vfx/))"
+        ]
+      },
+      {
+        "h": "Test the import on day zero",
+        "p": [
+          "Import problems are the classic last-night disaster: wrong scale, missing textures, flipped normals. Download your packs before the jam starts, drop one model or sprite sheet into an empty project and check scale, materials and pivot points.",
+          "For 3D packs, GLB is usually the least painful format in Godot and works in Unity and Unreal with a little setup. Our engine pages walk through it for [Unity](/engines/unity/), [Godot](/engines/godot/) and [Unreal Engine](/engines/unreal/), and the [3D formats guide](/guides/3d-file-formats/) explains the differences."
+        ]
+      },
+      {
+        "h": "Credit every creator",
+        "p": [
+          "Even when a license does not require credit, jams almost always expect it, and creators notice. Keep a credits.txt from the first download: pack name, creator, link and license. Paste it on your submission page and into an in-game credits screen.",
+          "If a pack is CC-BY, credit is a legal requirement, not a courtesy. The [licenses guide](/guides/asset-licenses/) explains what each license asks for."
+        ]
+      },
+      {
+        "h": "Make the assets yours",
+        "p": [
+          "Judges play dozens of games that use the same popular packs. Small changes make yours memorable: recolour the palette, combine pieces into new props, change the lighting and fog, or add one custom element such as a hand-made main character.",
+          "A strong theme twist matters more than unique art. Free assets let you spend your hours on the idea and the game feel."
+        ]
+      },
+      {
+        "h": "After the jam",
+        "p": [
+          "If the game gets a good reaction and you want to keep working on it, check the licenses again before selling it. Most free packs allow commercial use, but some are personal-use only. And tell the creators: a short message with a link to your game is the nicest thank-you an asset maker can get."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "mix-asset-packs", "3d-file-formats"],
+    "cover": "games"
+  },
+  "asset-licenses": {
+    "title": "Game Asset Licenses Explained: CC0, CC-BY and Royalty-Free",
+    "short": "What CC0, CC-BY, royalty-free and personal-use licenses let you do, and what you must never do with an asset pack.",
+    "description": "A plain-language guide to game asset licenses: CC0, CC-BY, royalty-free commercial, personal use. What you can ship, what needs credit and what is never allowed.",
+    "lead": "Every asset pack comes with a license chosen by its creator. Five minutes of reading now saves you from pulling a game from a store later.",
+    "sections": [
+      {
+        "h": "Who sets the license",
+        "p": [
+          "The creator does. On Game Assets each pack page links to the creator’s own store, and the license is in the pack description or in a file inside the download. If two places disagree, the file in the download is usually the one that counts, and you can always ask the creator.",
+          "This guide is a general explanation, not legal advice. When the money or the project is big, read the actual license text."
+        ]
+      },
+      {
+        "h": "CC0 (public domain)",
+        "p": [
+          "CC0 means the creator gave up their rights as far as the law allows. You can use, change and sell the assets in commercial games without credit. Credit is still appreciated, and many jams ask for it anyway."
+        ]
+      },
+      {
+        "h": "CC-BY (attribution)",
+        "p": [
+          "CC-BY lets you use and change the assets commercially, but you must credit the creator. A good credit names the work, the creator, links to the source and the license, and says if you changed it. Put it in your game’s credits screen and on the store page.",
+          "Watch out for variants: CC-BY-SA asks you to share your changed assets under the same license, and CC-BY-NC forbids commercial use."
+        ]
+      },
+      {
+        "h": "Royalty-free commercial licenses",
+        "p": [
+          "Most paid packs use a custom royalty-free license: you pay once and can ship the assets inside any number of games, free or paid, with no further fees. Credit is often optional.",
+          "These licenses almost always say the same two things: you can use the assets in your projects, and you cannot resell or redistribute the assets themselves. HanX Games packs work this way; the details are on our [license page](/license/)."
+        ]
+      },
+      {
+        "h": "Personal use and “free for non-commercial”",
+        "p": [
+          "Some free packs are for learning, prototypes and jams only. That is fine for a weekend jam, but if your game might ever be sold, add a donation page, or carry ads, you need a commercial license or a different pack. Many creators sell a commercial license for the same pack at a small price."
+        ]
+      },
+      {
+        "h": "What is almost never allowed",
+        "ul": [
+          "Reselling or re-uploading the asset files, even changed, as your own pack",
+          "Sharing the source files in a public repository or a free download",
+          "Using the assets to train AI models, when the license excludes it",
+          "Using the assets in trademarks or logos",
+          "Claiming you made the assets"
+        ],
+        "p": [
+          "If your game is open source, keep paid asset files out of the public repository and tell contributors where to get them."
+        ]
+      },
+      {
+        "h": "Keep a license log",
+        "p": [
+          "For every pack you use, write down the name, creator, link, license and the date you downloaded it. It takes a minute per pack and answers every question a store, publisher or jam can ask. Pair it with the credits file from the [game jam checklist](/guides/free-assets-game-jam/)."
+        ]
+      }
+    ],
+    "related": ["free-assets-game-jam", "sell-game-assets", "mix-asset-packs"],
+    "cover": "ui"
+  },
+  "mix-asset-packs": {
+    "title": "How to Mix Asset Packs Without a Messy Look",
+    "short": "Scale, palette, lighting and texel density: the four things that make assets from different creators look like one game.",
+    "description": "Practical steps to combine game asset packs from different creators into one consistent style: scale, colour palette, lighting, texel density, outlines and UI.",
+    "lead": "Most indie games are built from several packs. Players never notice, as long as four things match.",
+    "sections": [
+      {
+        "h": "1. Scale",
+        "p": [
+          "Pick a reference, usually the player character or a standard door, and scale every pack to it. In 3D, decide what one unit means (one metre is common) and fix import scale once per pack instead of scaling objects one by one in the scene.",
+          "In 2D, choose one pixel density, for example 16 pixels per tile, and never mix sprites drawn at different densities on the same layer. Scaling a 32-pixel sprite down to 16 makes uneven pixels that the eye catches at once."
+        ]
+      },
+      {
+        "h": "2. Palette",
+        "p": [
+          "Colour is the strongest glue. Many low poly packs use a single palette texture, which makes recolouring easy: swap the texture or adjust its hue and saturation until two packs feel related.",
+          "For pixel art, map every sprite to one limited palette. A shared palette also lets you change the mood of the whole game, night or winter, in a single step."
+        ]
+      },
+      {
+        "h": "3. Lighting and post-processing",
+        "p": [
+          "One lighting setup hides a lot of differences. Use the same light colour, shadow strength and fog on everything, then add a light colour grade on top. Turn off baked lighting or ambient occlusion that came with one pack if the others do not have it."
+        ]
+      },
+      {
+        "h": "4. Detail level and texel density",
+        "p": [
+          "A highly detailed rock next to a ten-triangle tree looks wrong even when the colours match. Keep the polygon budget and the texture resolution per metre similar. When one pack is far more detailed, use it for the hero objects and keep it away from the simpler ones."
+        ]
+      },
+      {
+        "h": "Shared outlines, shaders and materials",
+        "p": [
+          "A single toon or outline shader applied to every model forces them into one style. The same works in 2D with a common outline colour. Browse [shaders and materials](/category/shaders-materials/) for ready-made options."
+        ]
+      },
+      {
+        "h": "Interface and audio count too",
+        "p": [
+          "A clean flat interface on top of a gritty pixel world feels like two games. Choose [UI](/category/ui/) and [fonts](/category/fonts/) that echo the art: pixel fonts for pixel games, chunky rounded panels for cute low poly. Do the same with [audio](/category/audio/): chiptune effects next to orchestral music rarely work."
+        ]
+      },
+      {
+        "h": "The quick test",
+        "p": [
+          "Take a screenshot, shrink it to a thumbnail and make it greyscale. If one object jumps out, it is too bright, too detailed or the wrong size. Fix that object, not the rest of the scene.",
+          "Starting from one series avoids most of this work. Packs in the same [collection](/collections/low-poly/) share palette, scale and style by design."
+        ]
+      }
+    ],
+    "related": ["low-poly-vs-pixel-art", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "2d"
+  },
+  "low-poly-vs-pixel-art": {
+    "title": "Low Poly vs 3D Pixel Art: Choosing a Style for Your Indie Game",
+    "short": "How low poly and 3D pixel art compare on readability, performance, mood and how easy they are to extend.",
+    "description": "Low poly or 3D pixel art for your indie game? A comparison of look, readability, performance, workload and which genres each style suits best.",
+    "lead": "Both styles let a small team ship a good-looking 3D game. They feel different, though, and that difference should match your game.",
+    "sections": [
+      {
+        "h": "What each style is",
+        "p": [
+          "Low poly uses simple shapes with few polygons and usually flat colours from one palette. It reads as clean, friendly and modern.",
+          "3D pixel art uses low-resolution textures, often 16 or 32 pixels per unit, on simple 3D shapes and keeps the pixels sharp with point filtering. It feels nostalgic and handmade, like classic games seen in 3D."
+        ]
+      },
+      {
+        "h": "Readability",
+        "p": [
+          "Low poly is very readable at any distance because shapes and colour areas are large. 3D pixel art reads well up close and in top-down or isometric cameras; far away, textures can turn into noise, so many pixel games limit view distance or use fog."
+        ]
+      },
+      {
+        "h": "Performance",
+        "p": [
+          "Both are light. Low poly packs with a single palette texture can share one material across hundreds of meshes, which means very few draw calls, great for mobile and web. 3D pixel art uses tiny textures, so memory use stays low too. Neither needs Nanite or heavy LOD setups."
+        ]
+      },
+      {
+        "h": "Mood and genre",
+        "ul": [
+          "Low poly suits relaxing builders, cozy sims, puzzle games, casual mobile games and stylised adventure",
+          "3D pixel art suits dungeon crawlers, retro shooters, horror, roguelikes and anything that wants a classic feel",
+          "Both work for survival, farming and RPGs; pick the mood you want players to feel in the first ten seconds"
+        ]
+      },
+      {
+        "h": "Extending the art yourself",
+        "p": [
+          "Sooner or later you need an object no pack has. Low poly is quick to model: a few extruded shapes and the shared palette. 3D pixel art needs both a simple model and a small pixel texture, which is easy to paint but asks for care to match the pixel density.",
+          "Whatever you choose, keep the rules from [mixing asset packs](/guides/mix-asset-packs/): one scale, one palette, one lighting setup."
+        ]
+      },
+      {
+        "h": "Try both in an afternoon",
+        "p": [
+          "Grab one free pack in each style, block out your main scene twice and look at the screenshots side by side. Browse the [low poly collection](/collections/low-poly/) and the [3D pixel collection](/collections/3d-pixel/) to start."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "3d"
+  },
+  "3d-file-formats": {
+    "title": "GLB, FBX, OBJ or .blend? Picking the Right 3D Format",
+    "short": "Which 3D file format to import in Unity, Godot, Unreal and Blender, and how to avoid scale, material and animation problems.",
+    "description": "GLB vs FBX vs OBJ vs .blend for game assets: which format works best in Unity, Godot 4, Unreal Engine and Blender, with fixes for common import problems.",
+    "lead": "Many 3D packs ship the same models in several formats. Choosing the right one for your engine saves an evening of fixing materials.",
+    "sections": [
+      {
+        "h": "The short answer",
+        "ul": [
+          "Godot 4: GLB",
+          "Unity: FBX, or GLB with a glTF importer package",
+          "Unreal Engine: FBX (recent versions also import glTF)",
+          "Blender: the .blend file if there is one, otherwise GLB",
+          "Anything else or a quick preview: OBJ"
+        ]
+      },
+      {
+        "h": "GLB / glTF",
+        "p": [
+          "glTF is an open standard and GLB is its single-file version: meshes, materials, textures, skeletons and animations in one file. It uses metres and a consistent axis convention, so models usually arrive at the right size. It is the native choice in Godot and the safest format for web."
+        ]
+      },
+      {
+        "h": "FBX",
+        "p": [
+          "FBX is the long-time industry format and the default in Unity and Unreal. It handles skeletons and animations well. Its weak spots are scale (centimetres vs metres) and materials, which often import as plain grey. Fix the scale factor once in the import settings and create one material you reuse."
+        ]
+      },
+      {
+        "h": "OBJ",
+        "p": [
+          "OBJ is simple and opens everywhere, but it only stores geometry and basic materials: no animations, no skeletons, no hierarchy. Use it for static props when nothing else works."
+        ]
+      },
+      {
+        "h": ".blend",
+        "p": [
+          "The Blender source file. It keeps modifiers, collections and asset marks, so it is the best format if you want to edit models or render scenes. Game engines should get an exported GLB or FBX instead of the raw .blend."
+        ]
+      },
+      {
+        "h": "Common import problems",
+        "ul": [
+          "Model is 100 times too big or too small: change the import scale, not the object scale",
+          "Model lies on its side: the source used Z-up and your engine uses Y-up; enable axis conversion on import",
+          "Everything is grey: assign the palette or base-colour texture to one material and reuse it",
+          "Pixel textures look blurry: set texture filtering to point or nearest",
+          "Faces are invisible from one side: flipped normals or back-face culling; enable double-sided for thin parts"
+        ]
+      },
+      {
+        "h": "Engine step-by-step",
+        "p": [
+          "Our engine pages show the import steps one by one: [Unity](/engines/unity/), [Godot 4](/engines/godot/), [Unreal Engine 5](/engines/unreal/) and [Blender](/engines/blender/). Every pack page lists the formats included, so check it before you buy."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "low-poly-vs-pixel-art", "free-assets-game-jam"],
+    "cover": "tools"
+  },
+  "sell-game-assets": {
+    "title": "How to Sell Game Assets: Pricing, Previews and Pack Pages That Work",
+    "short": "For creators: how to choose what to make, price it, present it with strong previews and get your packs in front of developers.",
+    "description": "A practical guide for asset creators: choosing pack themes, pricing, making previews and pack pages that sell, licenses, updates, and listing on Game Assets for free.",
+    "lead": "A good pack can sit unseen for months. These are the things that turn a finished folder of models or sprites into steady sales.",
+    "sections": [
+      {
+        "h": "Make what developers are searching for",
+        "p": [
+          "The strongest packs solve a concrete problem: “a complete modular dungeon”, “UI for a cozy farming game”, “50 sci-fi weapon sounds”. A focused theme is easier to find and easier to buy than a random mix.",
+          "Look at what game developers ask for in communities and jams, and at which genres are popular. Gaps are often small and specific: a missing prop set, an animation type, a style no one covers yet."
+        ]
+      },
+      {
+        "h": "Previews sell the pack",
+        "p": [
+          "Buyers decide from the cover and the first few images. Show the assets in use, inside a small scene or a mock game screenshot, not only on a grey background. Add one image that shows everything in the pack at once, and a short video or GIF for animations, VFX and UI.",
+          "For audio, a preview track with every sound in order is essential. For fonts, show the full character set and the font inside a game interface."
+        ]
+      },
+      {
+        "h": "A pack page that answers every question",
+        "ul": [
+          "What is included: exact counts, sizes, resolutions or durations",
+          "Formats and engines: for example GLB, FBX, PNG, WAV, and which engines you tested",
+          "Technical details: polygon counts, texture size, pixel density, rigging and animations",
+          "License in one clear sentence, plus the full text",
+          "What changed in each update"
+        ],
+        "p": [
+          "A clear page also cuts support messages. Write it for someone deciding in thirty seconds."
+        ]
+      },
+      {
+        "h": "Pricing",
+        "p": [
+          "Price by usefulness, not by hours spent. Small focused packs often do well at a low price, while large complete kits can ask more. A free sample pack or a free starter version is one of the best ways to get followers; it brings people back when your next paid pack comes out.",
+          "Bundles and launch discounts work well once you have three or more related packs."
+        ]
+      },
+      {
+        "h": "Keep packs consistent and updated",
+        "p": [
+          "Packs that share a palette, scale and style across a series sell each other: a buyer of one is a likely buyer of the next. Free updates that add a few models or fix issues show the pack is alive and bring it back into “recently updated” lists."
+        ]
+      },
+      {
+        "h": "Choose a clear license",
+        "p": [
+          "Say plainly whether buyers can use the assets in commercial games, whether credit is required and that reselling the asset files is not allowed. The [licenses guide](/guides/asset-licenses/) shows the common options."
+        ]
+      },
+      {
+        "h": "Get seen in more places",
+        "p": [
+          "Post work in progress with the usual community tags, give free packs to game jams and share games that use your assets. Each one points people back to your store.",
+          "You can also list your packs on Game Assets for free, with no commission: buyers click through and pay on your own store page, and you get daily views and clicks in your dashboard. [Start listing](/sell/) in a minute."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "free-assets-game-jam", "mix-asset-packs"],
+    "cover": "audio"
+  }
+}

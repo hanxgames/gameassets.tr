@@ -540,5 +540,19 @@
   "nav.themeLight": "라이트 테마",
   "catg.games.name": "게임",
   "catg.games.title": "에셋 제작자의 인디 게임",
-  "catg.games.lead": "Game Assets 제작자들이 만든 게임을 플레이하고, 게임에 쓰인 에셋도 확인해 보세요."
+  "catg.games.lead": "Game Assets 제작자들이 만든 게임을 플레이하고, 게임에 쓰인 에셋도 확인해 보세요.",
+  "nav.guides": "가이드",
+  "guides.title": "게임 개발 가이드: 무료 에셋, 라이선스, 3D 포맷, 게임 잼",
+  "guides.description": "인디 개발자와 에셋 제작자를 위한 실용 가이드: 게임 잼용 무료 에셋, 라이선스, 3D 파일 포맷, 아트 스타일, 에셋 판매.",
+  "guides.h1": "가이드",
+  "guides.lead": "에셋 팩으로 게임을 만드는 사람과 팩을 만드는 사람을 위한 실용적인 답.",
+  "guides.forDevs": "게임 개발자용",
+  "guides.forCreators": "에셋 제작자용",
+  "guides.read": "{n}분 분량",
+  "guides.updated": "{date} 업데이트",
+  "guides.toc": "이 페이지 목차",
+  "guides.related": "이어서 읽기",
+  "guides.all": "모든 가이드",
+  "guides.ctaBrowse": "팩 둘러보기",
+  "guides.ctaSell": "무료로 팩 등록하기"
 }

@@ -540,5 +540,19 @@
   "nav.themeLight": "ライトテーマ",
   "catg.games.name": "ゲーム",
   "catg.games.title": "アセット制作者のインディーゲーム",
-  "catg.games.lead": "Game Assets のクリエイターが作ったゲーム。遊んでから、使われているアセットもチェックしよう。"
+  "catg.games.lead": "Game Assets のクリエイターが作ったゲーム。遊んでから、使われているアセットもチェックしよう。",
+  "nav.guides": "ガイド",
+  "guides.title": "ゲーム開発ガイド：無料アセット・ライセンス・3D形式・ゲームジャム",
+  "guides.description": "インディー開発者とアセット制作者のための実践ガイド。ゲームジャム向け無料アセット、ライセンス、3Dファイル形式、アートスタイル、アセット販売。",
+  "guides.h1": "ガイド",
+  "guides.lead": "アセットパックでゲームを作る人と、パックを作る人のための実践的な答え。",
+  "guides.forDevs": "ゲーム開発者向け",
+  "guides.forCreators": "アセット制作者向け",
+  "guides.read": "約{n}分で読めます",
+  "guides.updated": "{date} 更新",
+  "guides.toc": "目次",
+  "guides.related": "関連ガイド",
+  "guides.all": "すべてのガイド",
+  "guides.ctaBrowse": "パックを見る",
+  "guides.ctaSell": "無料でパックを掲載"
 }

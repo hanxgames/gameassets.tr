@@ -540,5 +540,19 @@
   "nav.themeLight": "Jasny motyw",
   "catg.games.name": "Gry",
   "catg.games.title": "Gry indie od twórców assetów",
-  "catg.games.lead": "Gry twórców z Game Assets: zagraj, a potem zobacz assety, z których powstały."
+  "catg.games.lead": "Gry twórców z Game Assets: zagraj, a potem zobacz assety, z których powstały.",
+  "nav.guides": "Poradniki",
+  "guides.title": "Poradniki gamedev: darmowe assety, licencje, formaty 3D i game jamy",
+  "guides.description": "Jasne, praktyczne poradniki dla twórców gier indie i autorów assetów: darmowe assety na game jamy, licencje, formaty 3D, style graficzne i sprzedaż paczek.",
+  "guides.h1": "Poradniki.",
+  "guides.lead": "Praktyczne odpowiedzi dla tych, którzy robią gry z paczek assetów, i dla tych, którzy je tworzą.",
+  "guides.forDevs": "Dla twórców gier",
+  "guides.forCreators": "Dla autorów assetów",
+  "guides.read": "{n} min czytania",
+  "guides.updated": "Aktualizacja: {date}",
+  "guides.toc": "Na tej stronie",
+  "guides.related": "Czytaj dalej",
+  "guides.all": "Wszystkie poradniki",
+  "guides.ctaBrowse": "Przeglądaj paczki",
+  "guides.ctaSell": "Dodaj paczki za darmo"
 }

@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import ListingHero from '../components/ListingHero.astro';
+import { guidesFor, inline, sectionId, GUIDES_UPDATED } from '../data/guides';
+import { absolute, SITE } from '../data/site';
+import { useT, href, fmtDate } from '../i18n';
+
+interface Props { lang: string; slug: string }
+const { lang, slug } = Astro.props;
+const t = useT(lang);
+const L = (p: string) => href(lang, p);
+const all = guidesFor(lang);
+const g = all.find((x) => x.slug === slug)!;
+const related = g.related.map((s) => all.find((x) => x.slug === s)).filter(Boolean) as typeof all;
+const path = `/guides/${slug}/`;
+const image = `/og/category-${g.cover}.jpg`;
+const cta = g.audience === 'creators' ? { href: L('/sell/'), label: t('guides.ctaSell') } : { href: L('/assets/'), label: t('guides.ctaBrowse') };
+// A section is a heading, its first paragraph, an optional list, then any remaining paragraphs.
+const parts = (s: (typeof g.sections)[number]) => {
+  const p = s.p ?? [];
+  return s.ul ? { before: p.slice(0, 1), after: p.slice(1) } : { before: p, after: [] as string[] };
+};
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.title,
+    description: g.description,
+    inLanguage: lang,
+    url: absolute(L(path)),
+    mainEntityOfPage: absolute(L(path)),
+    image: absolute(image),
+    datePublished: GUIDES_UPDATED,
+    dateModified: GUIDES_UPDATED,
+    author: { '@type': 'Organization', name: SITE.brand, url: absolute('/') },
+    publisher: { '@type': 'Organization', name: SITE.brand, url: absolute('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: absolute(L('/')) },
+      { '@type': 'ListItem', position: 2, name: t('nav.guides'), item: absolute(L('/guides/')) },
+      { '@type': 'ListItem', position: 3, name: g.title, item: absolute(L(path)) },
+    ],
+  },
+];
+---
+<Base lang={lang} path={path} title={g.title} description={g.description} type="article" image={image} imageAlt={g.title} jsonld={jsonld}>
+  <ListingHero title={g.title} crumbs={[{ href: L('/'), label: t('nav.home') }, { href: L('/guides/'), label: t('nav.guides') }, { label: g.title }]}>
+    <p>{g.lead}</p>
+    <p class="meta">{t('guides.read', { n: g.minutes })} · {t('guides.updated', { date: fmtDate(lang, GUIDES_UPDATED) })}</p>
+  </ListingHero>
+  <div class="container guide">
+    <nav class="toc" aria-labelledby="toc-h">
+      <p class="toc-h" id="toc-h">{t('guides.toc')}</p>
+      <ol>{g.sections.map((s, i) => <li><a href={`#${sectionId(i)}`}>{s.h}</a></li>)}</ol>
+    </nav>
+    <article class="prose body">
+      {g.sections.map((s, i) => {
+        const { before, after } = parts(s);
+        return (
+          <section aria-labelledby={sectionId(i)}>
+            <h2 id={sectionId(i)}>{s.h}</h2>
+            {before.map((p) => <p set:html={inline(p, L)} />)}
+            {s.ul && <ul>{s.ul.map((li) => <li set:html={inline(li, L)} />)}</ul>}
+            {after.map((p) => <p set:html={inline(p, L)} />)}
+          </section>
+        );
+      })}
+      <p class="cta"><a class="btn btn--primary" href={cta.href}>{cta.label}</a></p>
+    </article>
+  </div>
+  <div class="container">
+    <section class="section related" aria-labelledby="rel-h">
+      <div class="rel-head">
+        <h2 id="rel-h">{t('guides.related')}</h2>
+        <a class="link" href={L('/guides/')}>{t('guides.all')}</a>
+      </div>
+      <ul class="rel-list">
+        {related.map((r) => (
+          <li>
+            <a class="rel" href={L(`/guides/${r.slug}/`)}>
+              <span class="rel-img"><img src={`/img/categories/${r.cover}.webp`} alt="" width="630" height="500" loading="lazy" decoding="async" /></span>
+              <span class="rel-title">{r.title}</span>
+              <span class="rel-meta">{t('guides.read', { n: r.minutes })}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .meta { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+  .guide { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); padding-top: var(--space-2xl); }
+  .toc { grid-column: 1 / span 3; align-self: start; position: sticky; top: var(--space-lg); }
+  .toc-h { font: var(--display-weight) var(--text-md)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); margin-bottom: var(--space-sm); }
+  .toc ol { margin: 0; padding: 0 0 0 1.3em; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
+  .toc li::marker { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .toc a { color: var(--color-ink-2); text-decoration: none; }
+  .toc a:hover { color: var(--color-accent-2); text-decoration: underline; }
+  .toc a:focus-visible { outline: 2px solid var(--color-focus); }
+  .body { grid-column: 5 / span 8; }
+  .body section > :first-child { margin-top: 0; }
+  .body section + section { margin-top: var(--space-xl); }
+  .body h2, .toc a { word-break: auto-phrase; }
+  .body section > * + * { margin-top: var(--space-md); }
+  .cta { margin-top: var(--space-2xl); }
+  .related { border-top: var(--rule-bar) solid var(--color-ink); margin-top: var(--space-3xl); }
+  .rel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+  .rel-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+  .rel { display: grid; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); }
+  .rel-img { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); transition: box-shadow var(--dur-micro) var(--ease-out); }
+  .rel-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rel-title { font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .rel-meta { font-size: var(--text-xs); color: var(--color-muted); }
+  .rel:hover .rel-img { box-shadow: 5px 5px 0 var(--color-accent-2); }
+  .rel:hover .rel-title { color: var(--color-accent-2); }
+  .rel:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .rel:active .rel-img { box-shadow: var(--shadow-press); }
+  @media (max-width: 64rem) {
+    .toc { position: static; grid-column: 1 / -1; padding: var(--space-md); border: var(--rule-bar) solid var(--color-ink); }
+    .body { grid-column: 1 / -1; }
+  }
+  @media (max-width: 40rem) { .rel-list { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,361 @@
+{
+  "free-assets-game-jam": {
+    "title": "Asset game miễn phí cho game jam: Checklist 48 giờ",
+    "short": "Tìm asset miễn phí phù hợp luật của jam, ghi credit đúng cách và giữ phong cách hình ảnh đồng nhất khi chạy đua với thời gian.",
+    "description": "Cách dùng asset game miễn phí trong game jam: đọc luật, chọn một phong cách, ghi credit cho tác giả và tránh lỗi import ngốn mất những giờ cuối cùng.",
+    "lead": "Một game jam chỉ cho bạn hai hoặc ba ngày. Các gói asset miễn phí có thể cho bạn cả một thế giới ngay ngày đầu, miễn là bạn chọn chúng có kế hoạch.",
+    "sections": [
+      {
+        "h": "Đọc luật jam trước khi tải bất cứ thứ gì",
+        "p": [
+          "Mỗi jam tự quyết định có cho phép dùng asset làm sẵn hay không. Phần lớn các jam online lớn chấp nhận hình ảnh và âm thanh của bên thứ ba nếu bạn ghi credit, một số yêu cầu mọi thứ phải được làm trong thời gian jam, và một vài jam cho phép dùng asset nhưng loại chúng khỏi phần chấm điểm hình ảnh hoặc âm thanh.",
+          "Hãy tìm dòng nói về “asset”, “nội dung làm sẵn” hay “tài nguyên của bên thứ ba” trên trang jam. Nếu chưa rõ, hãy hỏi trong kênh cộng đồng của jam trước khi đồng hồ bắt đầu chạy, đừng đợi đến sau khi đã nộp bài."
+        ]
+      },
+      {
+        "h": "Chọn một phong cách và bám theo nó",
+        "p": [
+          "Cách nhanh nhất để game jam trông hoàn chỉnh là sự đồng nhất về hình ảnh. Hãy chốt một phong cách ngay trong giờ đầu, ví dụ low poly màu phẳng, pixel art 3D hoặc sprite pixel 16×16, và chỉ lấy những gói phù hợp với nó.",
+          "Các gói cùng tác giả hoặc cùng series thường dùng chung bảng màu và tỷ lệ, nên một gói lớn tốt hơn năm gói nhỏ. Duyệt theo [mô hình 3D](/category/3d-models/) hoặc [đồ họa 2D](/category/2d-art/) và bật bộ lọc Miễn phí."
+        ],
+        "ul": [
+          "Một bảng màu hoặc một texture dùng chung cho tất cả mô hình",
+          "Cùng mật độ pixel cho mọi sprite",
+          "Một font cho toàn bộ giao diện, tối đa hai"
+        ]
+      },
+      {
+        "h": "Lo cho cả game, không chỉ nhân vật",
+        "p": [
+          "Các team jam thường tìm được mô hình nhân vật chính rồi quên hết mọi thứ xung quanh. Trước khi jam bắt đầu, hãy lập một danh sách mua sắm ngắn và đánh dấu từng mục từ các [gói miễn phí](/assets/):"
+        ],
+        "ul": [
+          "Môi trường: mặt đất, tường hoặc tile, đạo cụ, skybox hoặc hình nền",
+          "Nhân vật và kẻ địch, kèm animation nếu cần",
+          "Giao diện: nút, panel, icon và một font dễ đọc ([UI](/category/ui/), [font](/category/fonts/))",
+          "Âm thanh: vài hiệu ứng cho nhảy, trúng đòn, nhặt đồ và click menu, cộng thêm một đoạn nhạc loop ([âm thanh](/category/audio/))",
+          "Phản hồi: tia lửa khi trúng đòn, bụi, đồng xu ([VFX](/category/vfx/))"
+        ]
+      },
+      {
+        "h": "Thử import ngay từ ngày số 0",
+        "p": [
+          "Lỗi import là thảm họa kinh điển của đêm cuối: sai tỷ lệ, mất texture, normal bị lật. Hãy tải các gói về trước khi jam bắt đầu, thả một mô hình hoặc sprite sheet vào một project trống và kiểm tra tỷ lệ, material và điểm pivot.",
+          "Với gói 3D, GLB thường là định dạng ít rắc rối nhất trong Godot và dùng được trong Unity lẫn Unreal sau một chút thiết lập. Các trang engine của chúng tôi hướng dẫn chi tiết cho [Unity](/engines/unity/), [Godot](/engines/godot/) và [Unreal Engine](/engines/unreal/), còn [hướng dẫn định dạng 3D](/guides/3d-file-formats/) giải thích sự khác biệt giữa chúng."
+        ]
+      },
+      {
+        "h": "Ghi credit cho mọi tác giả",
+        "p": [
+          "Ngay cả khi giấy phép không bắt buộc ghi credit, các jam gần như luôn mong bạn làm vậy, và tác giả cũng để ý. Hãy giữ một file credits.txt từ lần tải đầu tiên: tên gói, tác giả, đường link và giấy phép. Dán nó lên trang nộp bài và vào màn hình credit trong game.",
+          "Nếu gói dùng giấy phép CC-BY, ghi credit là yêu cầu pháp lý chứ không chỉ là phép lịch sự. [Hướng dẫn giấy phép](/guides/asset-licenses/) giải thích mỗi giấy phép yêu cầu những gì."
+        ]
+      },
+      {
+        "h": "Biến asset thành của riêng bạn",
+        "p": [
+          "Giám khảo chơi hàng chục game dùng cùng những gói asset phổ biến. Vài thay đổi nhỏ sẽ giúp game của bạn đáng nhớ hơn: đổi màu bảng màu, ghép các mảnh thành đạo cụ mới, chỉnh ánh sáng và sương mù, hoặc thêm một yếu tố tự làm như nhân vật chính do chính tay bạn tạo.",
+          "Một cách diễn giải chủ đề ấn tượng quan trọng hơn đồ họa độc đáo. Asset miễn phí giúp bạn dồn thời gian cho ý tưởng và cảm giác chơi."
+        ]
+      },
+      {
+        "h": "Sau khi jam kết thúc",
+        "p": [
+          "Nếu game nhận được phản hồi tốt và bạn muốn tiếp tục phát triển, hãy kiểm tra lại giấy phép trước khi bán. Phần lớn gói miễn phí cho phép dùng thương mại, nhưng một số chỉ dành cho mục đích cá nhân. Và hãy báo cho tác giả biết: một tin nhắn ngắn kèm link tới game của bạn là lời cảm ơn tuyệt vời nhất mà người làm asset có thể nhận được."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "mix-asset-packs", "3d-file-formats"],
+    "cover": "games"
+  },
+  "asset-licenses": {
+    "title": "Giấy phép asset game: Giải thích CC0, CC-BY và Royalty-Free",
+    "short": "Các giấy phép CC0, CC-BY, royalty-free và sử dụng cá nhân cho phép bạn làm gì, và những điều tuyệt đối không được làm với một gói asset.",
+    "description": "Hướng dẫn dễ hiểu về giấy phép asset game: CC0, CC-BY, royalty-free thương mại, sử dụng cá nhân. Gì được phát hành, gì cần credit, gì không bao giờ được phép.",
+    "lead": "Mỗi gói asset đều đi kèm một giấy phép do tác giả chọn. Năm phút đọc bây giờ giúp bạn khỏi phải gỡ game khỏi cửa hàng về sau.",
+    "sections": [
+      {
+        "h": "Ai quyết định giấy phép",
+        "p": [
+          "Tác giả. Trên Game Assets, mỗi trang gói đều liên kết tới cửa hàng riêng của tác giả, và giấy phép nằm trong phần mô tả gói hoặc trong một file bên trong bản tải về. Nếu hai nơi nói khác nhau, file trong bản tải về thường là thứ có hiệu lực, và bạn luôn có thể hỏi trực tiếp tác giả.",
+          "Hướng dẫn này chỉ là giải thích chung, không phải tư vấn pháp lý. Khi số tiền hoặc dự án lớn, hãy đọc văn bản giấy phép gốc."
+        ]
+      },
+      {
+        "h": "CC0 (phạm vi công cộng)",
+        "p": [
+          "CC0 nghĩa là tác giả đã từ bỏ quyền của mình trong phạm vi pháp luật cho phép. Bạn có thể dùng, chỉnh sửa và bán asset trong game thương mại mà không cần ghi credit. Dù vậy, ghi credit vẫn được trân trọng, và nhiều jam vẫn yêu cầu điều đó."
+        ]
+      },
+      {
+        "h": "CC-BY (ghi công)",
+        "p": [
+          "CC-BY cho phép bạn dùng và chỉnh sửa asset cho mục đích thương mại, nhưng bắt buộc phải ghi credit cho tác giả. Một credit chuẩn nêu tên tác phẩm, tác giả, link tới nguồn và giấy phép, và cho biết bạn có chỉnh sửa hay không. Hãy đặt nó trong màn hình credit của game và trên trang cửa hàng.",
+          "Cẩn thận với các biến thể: CC-BY-SA yêu cầu bạn chia sẻ asset đã chỉnh sửa theo cùng giấy phép, còn CC-BY-NC cấm dùng thương mại."
+        ]
+      },
+      {
+        "h": "Giấy phép thương mại royalty-free",
+        "p": [
+          "Phần lớn gói trả phí dùng giấy phép royalty-free riêng: bạn trả một lần và có thể đưa asset vào bao nhiêu game tùy thích, miễn phí hay trả phí, mà không mất thêm khoản phí nào. Ghi credit thường là tùy chọn.",
+          "Những giấy phép này gần như luôn nói hai điều giống nhau: bạn được dùng asset trong dự án của mình, và bạn không được bán lại hay phân phối lại chính các asset đó. Các gói của HanX Games cũng hoạt động như vậy; chi tiết có trên [trang giấy phép](/license/) của chúng tôi."
+        ]
+      },
+      {
+        "h": "Sử dụng cá nhân và “miễn phí cho mục đích phi thương mại”",
+        "p": [
+          "Một số gói miễn phí chỉ dành cho việc học, làm prototype và tham gia jam. Điều đó ổn với một jam cuối tuần, nhưng nếu game của bạn sau này có thể được bán, có trang quyên góp hoặc chạy quảng cáo, bạn cần giấy phép thương mại hoặc một gói khác. Nhiều tác giả bán giấy phép thương mại cho cùng gói đó với giá rẻ."
+        ]
+      },
+      {
+        "h": "Những điều gần như không bao giờ được phép",
+        "ul": [
+          "Bán lại hoặc tải lại các file asset, kể cả đã chỉnh sửa, dưới dạng gói của riêng bạn",
+          "Chia sẻ file nguồn trong repository công khai hoặc bản tải miễn phí",
+          "Dùng asset để huấn luyện mô hình AI, khi giấy phép loại trừ điều này",
+          "Dùng asset trong nhãn hiệu hoặc logo",
+          "Tự nhận mình là người tạo ra asset"
+        ],
+        "p": [
+          "Nếu game của bạn là mã nguồn mở, đừng đưa file asset trả phí vào repository công khai và hãy cho người đóng góp biết nơi để lấy chúng."
+        ]
+      },
+      {
+        "h": "Ghi lại nhật ký giấy phép",
+        "p": [
+          "Với mỗi gói bạn dùng, hãy ghi lại tên, tác giả, link, giấy phép và ngày tải về. Mỗi gói chỉ mất một phút, nhưng nó trả lời được mọi câu hỏi mà cửa hàng, nhà phát hành hay jam có thể đặt ra. Kết hợp nó với file credit trong [checklist game jam](/guides/free-assets-game-jam/)."
+        ]
+      }
+    ],
+    "related": ["free-assets-game-jam", "sell-game-assets", "mix-asset-packs"],
+    "cover": "ui"
+  },
+  "mix-asset-packs": {
+    "title": "Cách kết hợp nhiều gói asset mà không bị lộn xộn",
+    "short": "Tỷ lệ, bảng màu, ánh sáng và texel density: bốn yếu tố giúp asset từ nhiều tác giả khác nhau trông như cùng một game.",
+    "description": "Các bước thực tế để kết hợp gói asset game từ nhiều tác giả thành một phong cách đồng nhất: tỷ lệ, bảng màu, ánh sáng, texel density, viền và UI.",
+    "lead": "Phần lớn game indie được ghép từ nhiều gói asset. Người chơi sẽ không bao giờ nhận ra, miễn là bốn yếu tố khớp nhau.",
+    "sections": [
+      {
+        "h": "1. Tỷ lệ",
+        "p": [
+          "Chọn một vật tham chiếu, thường là nhân vật người chơi hoặc một cánh cửa tiêu chuẩn, rồi chỉnh tỷ lệ mọi gói theo nó. Trong 3D, hãy quyết định một đơn vị tương ứng với bao nhiêu (một mét là phổ biến) và chỉnh import scale một lần cho mỗi gói, thay vì scale từng vật thể trong scene.",
+          "Trong 2D, chọn một mật độ pixel, ví dụ 16 pixel mỗi tile, và đừng bao giờ trộn các sprite vẽ ở mật độ khác nhau trên cùng một layer. Thu nhỏ một sprite 32 pixel xuống 16 sẽ tạo ra các pixel không đều mà mắt nhận ra ngay."
+        ]
+      },
+      {
+        "h": "2. Bảng màu",
+        "p": [
+          "Màu sắc là chất keo mạnh nhất. Nhiều gói low poly chỉ dùng một texture bảng màu, nên đổi màu rất dễ: thay texture hoặc chỉnh hue và saturation cho đến khi hai gói trông như cùng một nhà.",
+          "Với pixel art, hãy ánh xạ mọi sprite về một bảng màu giới hạn duy nhất. Bảng màu dùng chung còn cho phép bạn đổi không khí của cả game, như ban đêm hay mùa đông, chỉ trong một bước."
+        ]
+      },
+      {
+        "h": "3. Ánh sáng và hậu kỳ",
+        "p": [
+          "Một thiết lập ánh sáng duy nhất che đi rất nhiều khác biệt. Dùng cùng màu ánh sáng, độ đậm bóng đổ và sương mù cho mọi thứ, rồi thêm một lớp color grading nhẹ bên trên. Tắt baked lighting hoặc ambient occlusion đi kèm một gói nếu các gói khác không có."
+        ]
+      },
+      {
+        "h": "4. Mức độ chi tiết và texel density",
+        "p": [
+          "Một tảng đá cực kỳ chi tiết đặt cạnh một cái cây mười tam giác sẽ trông kỳ cục dù màu có khớp. Hãy giữ ngân sách polygon và độ phân giải texture trên mỗi mét ở mức tương đương. Khi một gói chi tiết hơn hẳn, hãy dùng nó cho các vật thể chính và để nó tránh xa những mô hình đơn giản hơn."
+        ]
+      },
+      {
+        "h": "Viền, shader và material dùng chung",
+        "p": [
+          "Một shader toon hoặc outline áp dụng cho mọi mô hình sẽ ép chúng về cùng một phong cách. Trong 2D cũng vậy, với một màu viền chung. Xem qua [shader và material](/category/shaders-materials/) để có các lựa chọn làm sẵn."
+        ]
+      },
+      {
+        "h": "Giao diện và âm thanh cũng quan trọng",
+        "p": [
+          "Một giao diện phẳng gọn gàng đặt trên thế giới pixel thô ráp sẽ cho cảm giác như hai game khác nhau. Hãy chọn [UI](/category/ui/) và [font](/category/fonts/) ăn nhập với đồ họa: font pixel cho game pixel, panel tròn trịa dày dặn cho low poly dễ thương. Làm tương tự với [âm thanh](/category/audio/): hiệu ứng chiptune đi cùng nhạc giao hưởng hiếm khi hợp."
+        ]
+      },
+      {
+        "h": "Bài kiểm tra nhanh",
+        "p": [
+          "Chụp một ảnh màn hình, thu nhỏ thành thumbnail và chuyển sang thang xám. Nếu có một vật thể nổi bật hẳn lên, nó đang quá sáng, quá chi tiết hoặc sai kích thước. Hãy sửa vật thể đó, đừng sửa phần còn lại của scene.",
+          "Bắt đầu từ một series duy nhất giúp bạn tránh được phần lớn công việc này. Các gói trong cùng một [bộ sưu tập](/collections/low-poly/) được thiết kế để dùng chung bảng màu, tỷ lệ và phong cách."
+        ]
+      }
+    ],
+    "related": ["low-poly-vs-pixel-art", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "2d"
+  },
+  "low-poly-vs-pixel-art": {
+    "title": "Low poly hay pixel art 3D: Chọn phong cách cho game indie",
+    "short": "So sánh low poly và pixel art 3D về độ dễ nhìn, hiệu năng, không khí và mức độ dễ mở rộng.",
+    "description": "Low poly hay pixel art 3D cho game indie của bạn? So sánh về hình ảnh, độ dễ nhìn, hiệu năng, khối lượng công việc và thể loại phù hợp nhất với từng phong cách.",
+    "lead": "Cả hai phong cách đều giúp một team nhỏ phát hành game 3D đẹp mắt. Tuy vậy, cảm giác của chúng khác nhau, và sự khác biệt đó nên khớp với game của bạn.",
+    "sections": [
+      {
+        "h": "Mỗi phong cách là gì",
+        "p": [
+          "Low poly dùng các hình khối đơn giản với ít polygon và thường là màu phẳng từ một bảng màu. Nó mang lại cảm giác gọn gàng, thân thiện và hiện đại.",
+          "Pixel art 3D dùng texture độ phân giải thấp, thường 16 hoặc 32 pixel mỗi đơn vị, trên các hình khối 3D đơn giản và giữ pixel sắc nét bằng point filtering. Nó mang cảm giác hoài niệm và thủ công, như những game kinh điển được nhìn trong 3D."
+        ]
+      },
+      {
+        "h": "Độ dễ nhìn",
+        "p": [
+          "Low poly rất dễ nhìn ở mọi khoảng cách vì hình khối và mảng màu đều lớn. Pixel art 3D hiển thị tốt ở cự ly gần và với camera top-down hoặc isometric; ở xa, texture có thể biến thành nhiễu, nên nhiều game pixel giới hạn tầm nhìn hoặc dùng sương mù."
+        ]
+      },
+      {
+        "h": "Hiệu năng",
+        "p": [
+          "Cả hai đều nhẹ. Các gói low poly dùng một texture bảng màu duy nhất có thể chia sẻ một material cho hàng trăm mesh, nghĩa là rất ít draw call, rất hợp với mobile và web. Pixel art 3D dùng texture rất nhỏ, nên mức dùng bộ nhớ cũng thấp. Không phong cách nào cần Nanite hay thiết lập LOD phức tạp."
+        ]
+      },
+      {
+        "h": "Không khí và thể loại",
+        "ul": [
+          "Low poly hợp với game xây dựng thư giãn, mô phỏng cozy, giải đố, game mobile casual và phiêu lưu cách điệu",
+          "Pixel art 3D hợp với dungeon crawler, bắn súng retro, kinh dị, roguelike và bất cứ game nào muốn có cảm giác cổ điển",
+          "Cả hai đều hợp với sinh tồn, nông trại và RPG; hãy chọn không khí bạn muốn người chơi cảm nhận trong mười giây đầu tiên"
+        ]
+      },
+      {
+        "h": "Tự mở rộng phần đồ họa",
+        "p": [
+          "Sớm muộn gì bạn cũng cần một vật thể mà không gói nào có. Low poly dựng mô hình rất nhanh: vài hình khối extrude cùng bảng màu dùng chung. Pixel art 3D cần cả một mô hình đơn giản lẫn một texture pixel nhỏ, vẽ thì dễ nhưng phải cẩn thận để khớp mật độ pixel.",
+          "Dù chọn gì, hãy giữ các nguyên tắc từ bài [kết hợp gói asset](/guides/mix-asset-packs/): một tỷ lệ, một bảng màu, một thiết lập ánh sáng."
+        ]
+      },
+      {
+        "h": "Thử cả hai trong một buổi chiều",
+        "p": [
+          "Lấy một gói miễn phí cho mỗi phong cách, dựng blockout scene chính hai lần và đặt các ảnh chụp màn hình cạnh nhau để so sánh. Hãy bắt đầu bằng cách xem [bộ sưu tập low poly](/collections/low-poly/) và [bộ sưu tập pixel 3D](/collections/3d-pixel/)."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "3d"
+  },
+  "3d-file-formats": {
+    "title": "GLB, FBX, OBJ hay .blend? Chọn đúng định dạng 3D",
+    "short": "Nên import định dạng file 3D nào trong Unity, Godot, Unreal và Blender, và cách tránh lỗi tỷ lệ, material và animation.",
+    "description": "GLB vs FBX vs OBJ vs .blend cho asset game: định dạng nào tốt nhất trong Unity, Godot 4, Unreal Engine và Blender, kèm cách khắc phục lỗi import thường gặp.",
+    "lead": "Nhiều gói 3D cung cấp cùng một bộ mô hình ở nhiều định dạng. Chọn đúng định dạng cho engine của bạn sẽ tiết kiệm cả một buổi tối sửa material.",
+    "sections": [
+      {
+        "h": "Câu trả lời ngắn gọn",
+        "ul": [
+          "Godot 4: GLB",
+          "Unity: FBX, hoặc GLB với package importer glTF",
+          "Unreal Engine: FBX (các phiên bản mới cũng import được glTF)",
+          "Blender: file .blend nếu có, nếu không thì GLB",
+          "Phần mềm khác hoặc xem trước nhanh: OBJ"
+        ]
+      },
+      {
+        "h": "GLB / glTF",
+        "p": [
+          "glTF là một chuẩn mở và GLB là phiên bản một file của nó: mesh, material, texture, skeleton và animation trong cùng một file. Nó dùng đơn vị mét và quy ước trục nhất quán, nên mô hình thường được import đúng kích thước. Đây là lựa chọn gốc trong Godot và là định dạng an toàn nhất cho web."
+        ]
+      },
+      {
+        "h": "FBX",
+        "p": [
+          "FBX là định dạng lâu đời của ngành và là mặc định trong Unity và Unreal. Nó xử lý skeleton và animation tốt. Điểm yếu là tỷ lệ (centimet hay mét) và material, thứ thường bị import thành màu xám trơn. Hãy chỉnh hệ số scale một lần trong import settings và tạo một material để dùng lại."
+        ]
+      },
+      {
+        "h": "OBJ",
+        "p": [
+          "OBJ đơn giản và mở được ở mọi nơi, nhưng nó chỉ lưu hình học và material cơ bản: không có animation, không có skeleton, không có phân cấp. Hãy dùng nó cho đạo cụ tĩnh khi không định dạng nào khác hoạt động."
+        ]
+      },
+      {
+        "h": ".blend",
+        "p": [
+          "File nguồn của Blender. Nó giữ lại modifier, collection và đánh dấu asset, nên đây là định dạng tốt nhất nếu bạn muốn chỉnh sửa mô hình hoặc render scene. Với game engine, hãy dùng GLB hoặc FBX đã export thay vì file .blend gốc."
+        ]
+      },
+      {
+        "h": "Các lỗi import thường gặp",
+        "ul": [
+          "Mô hình to hoặc nhỏ gấp 100 lần: đổi import scale, không đổi scale của vật thể",
+          "Mô hình nằm nghiêng: file nguồn dùng Z-up còn engine của bạn dùng Y-up; bật chuyển đổi trục khi import",
+          "Mọi thứ đều xám: gán texture bảng màu hoặc base color cho một material rồi dùng lại",
+          "Texture pixel bị mờ: đặt texture filtering thành point hoặc nearest",
+          "Mặt bị vô hình từ một phía: normal bị lật hoặc back-face culling; bật double-sided cho các phần mỏng"
+        ]
+      },
+      {
+        "h": "Hướng dẫn từng bước theo engine",
+        "p": [
+          "Các trang engine của chúng tôi hướng dẫn từng bước import: [Unity](/engines/unity/), [Godot 4](/engines/godot/), [Unreal Engine 5](/engines/unreal/) và [Blender](/engines/blender/). Mỗi trang gói đều liệt kê các định dạng đi kèm, nên hãy kiểm tra trước khi mua."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "low-poly-vs-pixel-art", "free-assets-game-jam"],
+    "cover": "tools"
+  },
+  "sell-game-assets": {
+    "title": "Cách bán asset game: Định giá, ảnh preview và trang gói hiệu quả",
+    "short": "Dành cho tác giả: cách chọn thứ để làm, định giá, trình bày bằng ảnh preview ấn tượng và đưa gói asset đến tay các nhà phát triển.",
+    "description": "Hướng dẫn thực tế cho tác giả asset: chọn chủ đề gói, định giá, làm ảnh preview và trang gói bán chạy, giấy phép, cập nhật, và đăng miễn phí trên Game Assets.",
+    "lead": "Một gói tốt có thể nằm im hàng tháng trời mà không ai thấy. Đây là những điều biến một thư mục mô hình hay sprite đã hoàn thiện thành doanh số đều đặn.",
+    "sections": [
+      {
+        "h": "Làm thứ mà nhà phát triển đang tìm",
+        "p": [
+          "Những gói mạnh nhất giải quyết một vấn đề cụ thể: “một dungeon modular hoàn chỉnh”, “UI cho game nông trại cozy”, “50 âm thanh vũ khí sci-fi”. Một chủ đề tập trung dễ được tìm thấy và dễ được mua hơn một mớ lộn xộn ngẫu nhiên.",
+          "Hãy để ý xem các nhà phát triển game đang tìm gì trong cộng đồng và các jam, và thể loại nào đang thịnh hành. Khoảng trống thường nhỏ và cụ thể: một bộ đạo cụ còn thiếu, một kiểu animation, một phong cách chưa ai làm."
+        ]
+      },
+      {
+        "h": "Ảnh preview bán được gói",
+        "p": [
+          "Người mua quyết định dựa trên ảnh bìa và vài hình đầu tiên. Hãy cho thấy asset khi được sử dụng, trong một scene nhỏ hoặc một ảnh chụp game dựng thử, chứ không chỉ trên nền xám. Thêm một hình hiển thị toàn bộ nội dung gói cùng lúc, và một video ngắn hoặc GIF cho animation, VFX và UI.",
+          "Với âm thanh, một track preview phát lần lượt mọi âm thanh là điều bắt buộc. Với font, hãy hiển thị toàn bộ bộ ký tự và font đó bên trong giao diện game."
+        ]
+      },
+      {
+        "h": "Trang gói trả lời được mọi câu hỏi",
+        "ul": [
+          "Có gì bên trong: số lượng, kích thước, độ phân giải hoặc thời lượng chính xác",
+          "Định dạng và engine: ví dụ GLB, FBX, PNG, WAV, và những engine bạn đã thử",
+          "Chi tiết kỹ thuật: số polygon, kích thước texture, mật độ pixel, rigging và animation",
+          "Giấy phép trong một câu rõ ràng, kèm văn bản đầy đủ",
+          "Những gì thay đổi trong mỗi bản cập nhật"
+        ],
+        "p": [
+          "Một trang rõ ràng cũng giúp giảm tin nhắn hỗ trợ. Hãy viết cho người chỉ có ba mươi giây để quyết định."
+        ]
+      },
+      {
+        "h": "Định giá",
+        "p": [
+          "Định giá theo mức độ hữu ích, không theo số giờ bỏ ra. Các gói nhỏ tập trung thường bán tốt với giá thấp, còn các bộ kit lớn và đầy đủ có thể đặt giá cao hơn. Một gói mẫu miễn phí hoặc một phiên bản khởi đầu miễn phí là một trong những cách tốt nhất để có người theo dõi; họ sẽ quay lại khi gói trả phí tiếp theo của bạn ra mắt.",
+          "Bundle và giảm giá ra mắt rất hiệu quả khi bạn có từ ba gói liên quan trở lên."
+        ]
+      },
+      {
+        "h": "Giữ các gói đồng nhất và được cập nhật",
+        "p": [
+          "Các gói dùng chung bảng màu, tỷ lệ và phong cách trong một series sẽ kéo doanh số cho nhau: người đã mua một gói rất có thể sẽ mua gói tiếp theo. Những bản cập nhật miễn phí thêm vài mô hình hoặc sửa lỗi cho thấy gói vẫn đang được chăm chút và đưa nó trở lại danh sách “mới cập nhật”."
+        ]
+      },
+      {
+        "h": "Chọn một giấy phép rõ ràng",
+        "p": [
+          "Hãy nói thẳng người mua có được dùng asset trong game thương mại hay không, có cần ghi credit hay không, và việc bán lại file asset là không được phép. [Hướng dẫn giấy phép](/guides/asset-licenses/) trình bày các lựa chọn phổ biến."
+        ]
+      },
+      {
+        "h": "Xuất hiện ở nhiều nơi hơn",
+        "p": [
+          "Đăng quá trình làm việc kèm các tag cộng đồng quen thuộc, tặng gói miễn phí cho các game jam và chia sẻ những game dùng asset của bạn. Mỗi thứ đều dẫn người xem quay về cửa hàng của bạn.",
+          "Bạn cũng có thể đăng gói của mình trên Game Assets miễn phí, không thu hoa hồng: người mua bấm vào và thanh toán trên trang cửa hàng của chính bạn, còn bạn xem được lượt xem và lượt click hằng ngày trong bảng điều khiển. [Bắt đầu đăng](/sell/) chỉ trong một phút."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "free-assets-game-jam", "mix-asset-packs"],
+    "cover": "audio"
+  }
+}

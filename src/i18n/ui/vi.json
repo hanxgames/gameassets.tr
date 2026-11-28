@@ -540,5 +540,19 @@
   "nav.themeLight": "Giao diện sáng",
   "catg.games.name": "Trò chơi",
   "catg.games.title": "Game indie từ các nhà tạo asset",
-  "catg.games.lead": "Game do các nhà sáng tạo trên Game Assets làm ra: chơi thử, rồi xem các asset được dùng trong đó."
+  "catg.games.lead": "Game do các nhà sáng tạo trên Game Assets làm ra: chơi thử, rồi xem các asset được dùng trong đó.",
+  "nav.guides": "Hướng dẫn",
+  "guides.title": "Hướng dẫn làm game: asset miễn phí, giấy phép, định dạng 3D, game jam",
+  "guides.description": "Hướng dẫn rõ ràng, thực tế cho dev indie và người tạo asset: asset miễn phí cho game jam, giấy phép, định dạng file 3D, phong cách đồ họa và bán gói asset.",
+  "guides.h1": "Hướng dẫn.",
+  "guides.lead": "Câu trả lời thực tế cho người làm game bằng gói asset, và cho những người tạo ra chúng.",
+  "guides.forDevs": "Cho nhà phát triển game",
+  "guides.forCreators": "Cho người tạo asset",
+  "guides.read": "{n} phút đọc",
+  "guides.updated": "Cập nhật {date}",
+  "guides.toc": "Trong trang này",
+  "guides.related": "Đọc tiếp",
+  "guides.all": "Tất cả hướng dẫn",
+  "guides.ctaBrowse": "Xem các gói",
+  "guides.ctaSell": "Đăng gói miễn phí"
 }

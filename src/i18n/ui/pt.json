@@ -540,5 +540,19 @@
   "nav.themeLight": "Tema claro",
   "catg.games.name": "Jogos",
   "catg.games.title": "Jogos indie de criadores de assets",
-  "catg.games.lead": "Jogos feitos pelos criadores do Game Assets: jogue e veja os assets usados neles."
+  "catg.games.lead": "Jogos feitos pelos criadores do Game Assets: jogue e veja os assets usados neles.",
+  "nav.guides": "Guias",
+  "guides.title": "Guias de game dev: assets grátis, licenças, formatos 3D e game jams",
+  "guides.description": "Guias claros e práticos para devs indie e criadores de assets: assets grátis para game jams, licenças, formatos 3D, estilos de arte e venda de pacotes.",
+  "guides.h1": "Guias.",
+  "guides.lead": "Respostas práticas para fazer jogos com pacotes de assets, e para quem cria esses pacotes.",
+  "guides.forDevs": "Para desenvolvedores",
+  "guides.forCreators": "Para criadores de assets",
+  "guides.read": "{n} min de leitura",
+  "guides.updated": "Atualizado em {date}",
+  "guides.toc": "Nesta página",
+  "guides.related": "Continue lendo",
+  "guides.all": "Todos os guias",
+  "guides.ctaBrowse": "Ver os pacotes",
+  "guides.ctaSell": "Divulgue seus pacotes de graça"
 }

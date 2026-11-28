@@ -540,5 +540,19 @@
   "nav.themeLight": "Tema chiaro",
   "catg.games.name": "Giochi",
   "catg.games.title": "Giochi indie dei creatori di asset",
-  "catg.games.lead": "Giochi creati dagli autori su Game Assets: giocali e scopri gli asset con cui sono fatti."
+  "catg.games.lead": "Giochi creati dagli autori su Game Assets: giocali e scopri gli asset con cui sono fatti.",
+  "nav.guides": "Guide",
+  "guides.title": "Guide gamedev: asset gratis, licenze, formati 3D e game jam",
+  "guides.description": "Guide chiare e pratiche per sviluppatori indie e creatori di asset: asset gratis per le game jam, licenze, formati 3D, stili grafici e vendita di pack.",
+  "guides.h1": "Guide.",
+  "guides.lead": "Risposte pratiche per creare giochi con i pack di asset, e per chi li realizza.",
+  "guides.forDevs": "Per sviluppatori",
+  "guides.forCreators": "Per creatori di asset",
+  "guides.read": "{n} min di lettura",
+  "guides.updated": "Aggiornato il {date}",
+  "guides.toc": "In questa pagina",
+  "guides.related": "Continua a leggere",
+  "guides.all": "Tutte le guide",
+  "guides.ctaBrowse": "Sfoglia i pack",
+  "guides.ctaSell": "Pubblica i tuoi pack gratis"
 }

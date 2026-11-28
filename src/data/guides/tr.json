@@ -1,0 +1,361 @@
+{
+  "free-assets-game-jam": {
+    "title": "Game Jam İçin Ücretsiz Asset’ler: 48 Saatlik Kontrol Listesi",
+    "short": "Jam kurallarına uyan ücretsiz asset’leri bulun, yapımcılarını doğru şekilde anın ve zaman baskısı altında bile görsel tutarlılığı koruyun.",
+    "description": "Game jam’de ücretsiz asset kullanımı: kuralları kontrol edin, tek bir stil seçin, yapımcıları anın ve son saatlerinizi yiyen import sorunlarından kaçının.",
+    "lead": "Bir jam size iki üç gün verir. Ücretsiz asset paketleri ise daha ilk gün koca bir dünya sunabilir; yeter ki onları bir planla seçin.",
+    "sections": [
+      {
+        "h": "Bir şey indirmeden önce jam kurallarını okuyun",
+        "p": [
+          "Hazır asset’lere izin verilip verilmediğine her jam kendisi karar verir. Büyük online jam’lerin çoğu, kaynak gösterildiği sürece üçüncü taraf görsel ve sesleri kabul eder; bazıları her şeyi jam süresince üretmenizi ister, birkaçı da asset’lere izin verip onları görsel veya ses puanlamasının dışında tutar.",
+          "Jam sayfasında “asset”, “hazır içerik” ya da “üçüncü taraf kaynak” geçen bir satır arayın. Net değilse, oyunu gönderdikten sonra değil, sayaç başlamadan önce jam’in topluluk kanalında sorun."
+        ]
+      },
+      {
+        "h": "Tek bir stil seçin ve ona sadık kalın",
+        "p": [
+          "Bir jam oyununu bitmiş gibi göstermenin en hızlı yolu görsel tutarlılıktır. İlk saatte tek bir görünüme karar verin; örneğin düz renkli low poly, 3D pixel art ya da 16×16 pixel sprite’lar. Sonra yalnızca buna uyan paketleri alın.",
+          "Aynı yapımcının ya da aynı serinin paketleri genellikle aynı paleti ve ölçeği paylaşır; bu yüzden tek büyük paket beş küçük paketten iyidir. [3D modeller](/category/3d-models/) veya [2D grafikler](/category/2d-art/) arasında gezinin ve Ücretsiz filtresini kullanın."
+        ],
+        "ul": [
+          "Tüm modellerde tek bir palet ya da ortak bir doku",
+          "Her sprite için aynı piksel yoğunluğu",
+          "Tüm arayüz için tek font, en fazla iki"
+        ]
+      },
+      {
+        "h": "Sadece karakterleri değil, oyunun tamamını düşünün",
+        "p": [
+          "Jam ekipleri çoğu zaman bir kahraman modeli bulur ve etrafındaki her şeyi unutur. Jam’den önce kısa bir alışveriş listesi hazırlayın ve [ücretsiz paketlerden](/assets/) tek tek işaretleyin:"
+        ],
+        "ul": [
+          "Ortam: zemin, duvarlar veya tile’lar, objeler, bir skybox ya da arka plan",
+          "Karakterler ve düşmanlar, gerekiyorsa animasyonlarıyla",
+          "Arayüz: butonlar, paneller, ikonlar ve okunaklı bir font ([UI](/category/ui/), [fontlar](/category/fonts/))",
+          "Ses: zıplama, vuruş, toplama ve menü tıklamaları için birkaç efekt, artı bir müzik döngüsü ([ses](/category/audio/))",
+          "Geri bildirim: vuruş kıvılcımları, toz, altınlar ([VFX](/category/vfx/))"
+        ]
+      },
+      {
+        "h": "Import’u sıfırıncı günde test edin",
+        "p": [
+          "Import sorunları klasik son gece felaketidir: yanlış ölçek, eksik dokular, ters dönmüş normaller. Paketlerinizi jam başlamadan indirin, boş bir projeye bir model ya da sprite sheet atın ve ölçeği, materyalleri ve pivot noktalarını kontrol edin.",
+          "3D paketlerde GLB, Godot’da genellikle en az uğraştıran formattır; Unity ve Unreal’da da biraz ayarla çalışır. Motor sayfalarımız bunu [Unity](/engines/unity/), [Godot](/engines/godot/) ve [Unreal Engine](/engines/unreal/) için adım adım anlatıyor; [3D formatlar rehberi](/guides/3d-file-formats/) de aralarındaki farkları açıklıyor."
+        ]
+      },
+      {
+        "h": "Her yapımcıya kredi verin",
+        "p": [
+          "Lisans kredi istemese bile jam’ler neredeyse her zaman bunu bekler ve yapımcılar da fark eder. İlk indirmeden itibaren bir credits.txt tutun: paket adı, yapımcı, bağlantı ve lisans. Bunu hem gönderim sayfanıza hem de oyun içi kredi ekranına ekleyin.",
+          "Bir paket CC-BY ise kredi vermek nezaket değil, yasal bir zorunluluktur. [Lisanslar rehberi](/guides/asset-licenses/) her lisansın ne istediğini açıklıyor."
+        ]
+      },
+      {
+        "h": "Asset’leri kendinize ait hale getirin",
+        "p": [
+          "Jüriler aynı popüler paketleri kullanan onlarca oyun oynar. Küçük değişiklikler sizinkini akılda kalıcı yapar: paleti yeniden renklendirin, parçaları birleştirip yeni objeler oluşturun, ışığı ve sisi değiştirin ya da el yapımı bir ana karakter gibi tek bir özel öğe ekleyin.",
+          "Temaya getirdiğiniz güçlü bir yorum, özgün grafiklerden daha önemlidir. Ücretsiz asset’ler, saatlerinizi fikre ve oyun hissine ayırmanızı sağlar."
+        ]
+      },
+      {
+        "h": "Jam’den sonra",
+        "p": [
+          "Oyun iyi tepki alır ve üzerinde çalışmaya devam etmek isterseniz, satmadan önce lisansları tekrar kontrol edin. Ücretsiz paketlerin çoğu ticari kullanıma izin verir ama bazıları yalnızca kişisel kullanım içindir. Bir de yapımcılara haber verin: oyununuzun bağlantısını içeren kısa bir mesaj, bir asset yapımcısının alabileceği en güzel teşekkürdür."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "mix-asset-packs", "3d-file-formats"],
+    "cover": "games"
+  },
+  "asset-licenses": {
+    "title": "Oyun Asset Lisansları: CC0, CC-BY ve Royalty-Free Rehberi",
+    "short": "CC0, CC-BY, royalty-free ve kişisel kullanım lisansları neye izin verir, bir asset paketiyle asla ne yapmamalısınız?",
+    "description": "Oyun asset lisanslarına sade bir rehber: CC0, CC-BY, royalty-free ticari ve kişisel kullanım. Neyi yayınlayabilir, neye kredi vermeli, neyi asla yapmamalısınız?",
+    "lead": "Her asset paketi, yapımcısının seçtiği bir lisansla gelir. Şimdi beş dakika okumak, ileride bir oyunu mağazadan kaldırmak zorunda kalmaktan sizi kurtarır.",
+    "sections": [
+      {
+        "h": "Lisansı kim belirler",
+        "p": [
+          "Yapımcı belirler. Game Assets’te her paket sayfası yapımcının kendi mağazasına bağlanır; lisans paket açıklamasında ya da indirilen dosyaların içindeki bir dosyada yer alır. İki yer birbirini tutmuyorsa genellikle indirilen dosyadaki geçerlidir; yapımcıya her zaman sorabilirsiniz de.",
+          "Bu rehber genel bir açıklamadır, hukuki tavsiye değildir. Söz konusu para ya da proje büyükse lisansın asıl metnini okuyun."
+        ]
+      },
+      {
+        "h": "CC0 (kamu malı)",
+        "p": [
+          "CC0, yapımcının yasanın izin verdiği ölçüde tüm haklarından vazgeçtiği anlamına gelir. Asset’leri kredi vermeden kullanabilir, değiştirebilir ve ticari oyunlarda satabilirsiniz. Yine de kredi vermek takdir edilir ve birçok jam bunu zaten ister."
+        ]
+      },
+      {
+        "h": "CC-BY (atıf)",
+        "p": [
+          "CC-BY, asset’leri ticari olarak kullanmanıza ve değiştirmenize izin verir, ancak yapımcıyı anmanız gerekir. İyi bir kredi eserin ve yapımcının adını verir, kaynağa ve lisansa bağlantı içerir ve değişiklik yaptıysanız bunu belirtir. Bunu oyununuzun kredi ekranına ve mağaza sayfasına ekleyin.",
+          "Türevlerine dikkat edin: CC-BY-SA, değiştirdiğiniz asset’leri aynı lisansla paylaşmanızı ister; CC-BY-NC ise ticari kullanımı yasaklar."
+        ]
+      },
+      {
+        "h": "Royalty-free ticari lisanslar",
+        "p": [
+          "Ücretli paketlerin çoğu özel bir royalty-free lisans kullanır: bir kez ödersiniz ve asset’leri ücretsiz ya da ücretli, istediğiniz sayıda oyunda ek ücret ödemeden kullanırsınız. Kredi çoğu zaman isteğe bağlıdır.",
+          "Bu lisanslar neredeyse her zaman aynı iki şeyi söyler: asset’leri projelerinizde kullanabilirsiniz, ama asset’lerin kendisini yeniden satamaz veya dağıtamazsınız. HanX Games paketleri de böyle çalışır; ayrıntılar [lisans sayfamızda](/license/)."
+        ]
+      },
+      {
+        "h": "Kişisel kullanım ve “ticari olmayan kullanım için ücretsiz”",
+        "p": [
+          "Bazı ücretsiz paketler yalnızca öğrenme, prototip ve jam’ler içindir. Bir hafta sonu jam’i için sorun değil; ama oyununuz bir gün satılabilecekse, bağış sayfası eklenecekse ya da reklam içerecekse ticari bir lisansa veya başka bir pakete ihtiyacınız var. Birçok yapımcı aynı paketin ticari lisansını küçük bir ücretle satar."
+        ]
+      },
+      {
+        "h": "Neredeyse hiçbir zaman izin verilmeyenler",
+        "ul": [
+          "Asset dosyalarını, değiştirilmiş olsalar bile, kendi paketiniz olarak yeniden satmak veya yüklemek",
+          "Kaynak dosyaları herkese açık bir depoda ya da ücretsiz bir indirmede paylaşmak",
+          "Lisans bunu hariç tutuyorsa asset’leri yapay zeka modeli eğitmek için kullanmak",
+          "Asset’leri marka veya logolarda kullanmak",
+          "Asset’leri sizin yaptığınızı iddia etmek"
+        ],
+        "p": [
+          "Oyununuz açık kaynaksa, ücretli asset dosyalarını herkese açık depodan uzak tutun ve katkıda bulunanlara bunları nereden edinebileceklerini söyleyin."
+        ]
+      },
+      {
+        "h": "Bir lisans kaydı tutun",
+        "p": [
+          "Kullandığınız her paket için adını, yapımcısını, bağlantısını, lisansını ve indirme tarihini not edin. Paket başına bir dakika sürer ve bir mağazanın, yayıncının ya da jam’in sorabileceği her soruyu yanıtlar. Bunu [game jam kontrol listesindeki](/guides/free-assets-game-jam/) kredi dosyasıyla birlikte kullanın."
+        ]
+      }
+    ],
+    "related": ["free-assets-game-jam", "sell-game-assets", "mix-asset-packs"],
+    "cover": "ui"
+  },
+  "mix-asset-packs": {
+    "title": "Asset Paketlerini Karıştırmak: Dağınık Görünmeyen Bir Oyun",
+    "short": "Ölçek, palet, ışık ve texel yoğunluğu: farklı yapımcıların asset’lerini tek bir oyun gibi gösteren dört şey.",
+    "description": "Farklı yapımcıların asset paketlerini tek ve tutarlı bir stilde birleştirmek için pratik adımlar: ölçek, renk paleti, ışık, texel yoğunluğu, outline ve UI.",
+    "lead": "Çoğu indie oyun birkaç paketten oluşur. Dört şey uyuştuğu sürece oyuncular bunu hiç fark etmez.",
+    "sections": [
+      {
+        "h": "1. Ölçek",
+        "p": [
+          "Bir referans seçin, genellikle oyuncu karakteri ya da standart bir kapı, ve her paketi ona göre ölçekleyin. 3D’de bir birimin neye karşılık geldiğine karar verin (bir metre yaygındır) ve sahnede objeleri tek tek ölçeklemek yerine import ölçeğini her paket için bir kez ayarlayın.",
+          "2D’de tek bir piksel yoğunluğu seçin, örneğin tile başına 16 piksel, ve farklı yoğunluklarda çizilmiş sprite’ları asla aynı katmanda karıştırmayın. 32 piksellik bir sprite’ı 16’ya küçültmek, gözün hemen yakaladığı düzensiz pikseller oluşturur."
+        ]
+      },
+      {
+        "h": "2. Palet",
+        "p": [
+          "Renk en güçlü yapıştırıcıdır. Birçok low poly paket tek bir palet dokusu kullanır, bu da yeniden renklendirmeyi kolaylaştırır: iki paket birbiriyle akraba görünene kadar dokuyu değiştirin ya da ton ve doygunluğunu ayarlayın.",
+          "Pixel art’ta her sprite’ı tek bir sınırlı palete eşleyin. Ortak bir palet, tüm oyunun havasını, örneğin gece ya da kış, tek adımda değiştirmenizi de sağlar."
+        ]
+      },
+      {
+        "h": "3. Işık ve post-processing",
+        "p": [
+          "Tek bir ışık düzeni pek çok farkı gizler. Her şeyde aynı ışık rengini, gölge şiddetini ve sisi kullanın, ardından üstüne hafif bir color grading ekleyin. Bir paketle gelen baked ışığı ya da ambient occlusion’ı, diğerlerinde yoksa kapatın."
+        ]
+      },
+      {
+        "h": "4. Detay seviyesi ve texel yoğunluğu",
+        "p": [
+          "On üçgenlik bir ağacın yanında çok detaylı bir kaya, renkler uyuşsa bile yanlış görünür. Poligon bütçesini ve metre başına doku çözünürlüğünü birbirine yakın tutun. Bir paket çok daha detaylıysa onu ana objeler için kullanın ve daha sade olanlardan uzak tutun."
+        ]
+      },
+      {
+        "h": "Ortak outline’lar, shader’lar ve materyaller",
+        "p": [
+          "Her modele uygulanan tek bir toon ya da outline shader’ı, hepsini tek bir stile zorlar. 2D’de de ortak bir outline rengiyle aynı etki elde edilir. Hazır seçenekler için [shader ve materyallere](/category/shaders-materials/) göz atın."
+        ]
+      },
+      {
+        "h": "Arayüz ve ses de önemli",
+        "p": [
+          "Sert bir pixel dünyasının üstünde temiz, düz bir arayüz iki ayrı oyun gibi hissettirir. Grafiklerle uyumlu [UI](/category/ui/) ve [fontlar](/category/fonts/) seçin: pixel oyunlar için pixel fontlar, sevimli low poly için tombul, yuvarlak paneller. Aynısını [ses](/category/audio/) için de yapın: orkestral müziğin yanında chiptune efektler nadiren işe yarar."
+        ]
+      },
+      {
+        "h": "Hızlı test",
+        "p": [
+          "Bir ekran görüntüsü alın, küçük resim boyutuna indirin ve gri tonlamaya çevirin. Bir obje göze batıyorsa ya çok parlak, ya çok detaylı ya da yanlış boyuttadır. Sahnenin geri kalanını değil, o objeyi düzeltin.",
+          "Tek bir seriyle başlamak bu işin çoğunu ortadan kaldırır. Aynı [koleksiyondaki](/collections/low-poly/) paketler bilinçli olarak aynı paleti, ölçeği ve stili paylaşır."
+        ]
+      }
+    ],
+    "related": ["low-poly-vs-pixel-art", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "2d"
+  },
+  "low-poly-vs-pixel-art": {
+    "title": "Low Poly mi 3D Pixel Art mı? Indie Oyununuz İçin Stil Seçimi",
+    "short": "Low poly ve 3D pixel art; okunabilirlik, performans, atmosfer ve genişletme kolaylığı açısından nasıl karşılaştırılır?",
+    "description": "Indie oyununuz için low poly mi, 3D pixel art mı? Görünüm, okunabilirlik, performans, iş yükü ve her stilin en çok yakıştığı türlerin karşılaştırması.",
+    "lead": "İki stil de küçük bir ekibin iyi görünen bir 3D oyun çıkarmasını sağlar. Ama farklı hissettirirler ve bu fark oyununuza uymalı.",
+    "sections": [
+      {
+        "h": "Her stil nedir",
+        "p": [
+          "Low poly, az poligonlu basit şekiller ve genellikle tek bir paletten gelen düz renkler kullanır. Temiz, samimi ve modern görünür.",
+          "3D pixel art, basit 3D şekiller üzerinde düşük çözünürlüklü dokular kullanır, çoğu zaman birim başına 16 ya da 32 piksel, ve point filtering ile pikselleri keskin tutar. Klasik oyunları 3D’de görüyormuş gibi nostaljik ve el yapımı bir his verir."
+        ]
+      },
+      {
+        "h": "Okunabilirlik",
+        "p": [
+          "Low poly, şekiller ve renk alanları büyük olduğu için her mesafede çok okunaklıdır. 3D pixel art yakından ve top-down ya da izometrik kameralarda iyi okunur; uzaktan dokular gürültüye dönüşebilir, bu yüzden birçok pixel oyun görüş mesafesini sınırlar ya da sis kullanır."
+        ]
+      },
+      {
+        "h": "Performans",
+        "p": [
+          "İkisi de hafiftir. Tek palet dokulu low poly paketler yüzlerce mesh arasında tek bir materyali paylaşabilir; bu da çok az draw call demektir, mobil ve web için harika. 3D pixel art minicik dokular kullandığı için bellek kullanımı da düşük kalır. İkisi de Nanite’a ya da ağır LOD kurulumlarına ihtiyaç duymaz."
+        ]
+      },
+      {
+        "h": "Atmosfer ve tür",
+        "ul": [
+          "Low poly; rahatlatıcı inşa oyunlarına, cozy simülasyonlara, bulmaca oyunlarına, casual mobil oyunlara ve stilize maceralara yakışır",
+          "3D pixel art; dungeon crawler’lara, retro shooter’lara, korku oyunlarına, roguelike’lara ve klasik bir his arayan her şeye yakışır",
+          "İkisi de survival, çiftçilik ve RPG için işe yarar; oyuncuların ilk on saniyede hissetmesini istediğiniz havayı seçin"
+        ]
+      },
+      {
+        "h": "Grafikleri kendiniz genişletmek",
+        "p": [
+          "Er ya da geç hiçbir pakette olmayan bir objeye ihtiyacınız olacak. Low poly’yi modellemek hızlıdır: birkaç extrude edilmiş şekil ve ortak palet yeterli. 3D pixel art’ta hem basit bir model hem de küçük bir pixel doku gerekir; boyaması kolaydır ama piksel yoğunluğunu tutturmak dikkat ister.",
+          "Hangisini seçerseniz seçin, [asset paketlerini karıştırma](/guides/mix-asset-packs/) kurallarına uyun: tek ölçek, tek palet, tek ışık düzeni."
+        ]
+      },
+      {
+        "h": "Bir öğleden sonrada ikisini de deneyin",
+        "p": [
+          "Her stilden bir ücretsiz paket alın, ana sahnenizi iki kez kabaca kurun ve ekran görüntülerini yan yana koyun. Başlamak için [low poly koleksiyonuna](/collections/low-poly/) ve [3D pixel koleksiyonuna](/collections/3d-pixel/) göz atın."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "3d-file-formats", "free-assets-game-jam"],
+    "cover": "3d"
+  },
+  "3d-file-formats": {
+    "title": "GLB, FBX, OBJ mi .blend mi? Doğru 3D Formatı Seçmek",
+    "short": "Unity, Godot, Unreal ve Blender’a hangi 3D dosya formatını import etmeli, ölçek, materyal ve animasyon sorunlarından nasıl kaçınmalı?",
+    "description": "Oyun asset’leri için GLB, FBX, OBJ ve .blend: Unity, Godot 4, Unreal Engine ve Blender’da hangi format en iyi çalışır, yaygın import sorunları nasıl çözülür?",
+    "lead": "Birçok 3D paket aynı modelleri birkaç formatta sunar. Motorunuza uygun olanı seçmek, materyal düzeltmeyle geçecek bir akşamı kurtarır.",
+    "sections": [
+      {
+        "h": "Kısa cevap",
+        "ul": [
+          "Godot 4: GLB",
+          "Unity: FBX ya da glTF importer paketiyle GLB",
+          "Unreal Engine: FBX (yeni sürümler glTF de import eder)",
+          "Blender: varsa .blend dosyası, yoksa GLB",
+          "Diğer her şey ya da hızlı bir önizleme: OBJ"
+        ]
+      },
+      {
+        "h": "GLB / glTF",
+        "p": [
+          "glTF açık bir standarttır, GLB ise onun tek dosyalık sürümüdür: mesh’ler, materyaller, dokular, iskeletler ve animasyonlar tek dosyada. Metre birimini ve tutarlı bir eksen düzenini kullandığı için modeller genellikle doğru boyutta gelir. Godot’nun yerel tercihidir ve web için en güvenli formattır."
+        ]
+      },
+      {
+        "h": "FBX",
+        "p": [
+          "FBX, sektörün uzun süredir kullandığı format ve Unity ile Unreal’ın varsayılanıdır. İskeletleri ve animasyonları iyi taşır. Zayıf noktaları ölçek (santimetre ve metre farkı) ve materyallerdir; materyaller çoğu zaman düz gri gelir. Ölçek çarpanını import ayarlarında bir kez düzeltin ve tekrar tekrar kullanacağınız tek bir materyal oluşturun."
+        ]
+      },
+      {
+        "h": "OBJ",
+        "p": [
+          "OBJ basittir ve her yerde açılır, ama yalnızca geometriyi ve temel materyalleri saklar: animasyon yok, iskelet yok, hiyerarşi yok. Başka hiçbir şey işe yaramadığında statik objeler için kullanın."
+        ]
+      },
+      {
+        "h": ".blend",
+        "p": [
+          "Blender’ın kaynak dosyası. Modifier’ları, koleksiyonları ve asset işaretlerini korur; bu yüzden modelleri düzenlemek ya da sahne render etmek istiyorsanız en iyi formattır. Oyun motorlarına ham .blend yerine dışa aktarılmış bir GLB veya FBX verin."
+        ]
+      },
+      {
+        "h": "Yaygın import sorunları",
+        "ul": [
+          "Model 100 kat büyük ya da küçük: objenin değil, import’un ölçeğini değiştirin",
+          "Model yan yatıyor: kaynak Z-up, motorunuz Y-up kullanıyor; import sırasında eksen dönüşümünü açın",
+          "Her şey gri: palet ya da base color dokusunu tek bir materyale atayın ve onu tekrar kullanın",
+          "Pixel dokular bulanık: doku filtrelemeyi point ya da nearest yapın",
+          "Yüzeyler bir taraftan görünmüyor: ters normaller ya da back-face culling; ince parçalar için double-sided’ı açın"
+        ]
+      },
+      {
+        "h": "Motor motor adım adım",
+        "p": [
+          "Motor sayfalarımız import adımlarını tek tek gösteriyor: [Unity](/engines/unity/), [Godot 4](/engines/godot/), [Unreal Engine 5](/engines/unreal/) ve [Blender](/engines/blender/). Her paket sayfası içerdiği formatları listeler; satın almadan önce kontrol edin."
+        ]
+      }
+    ],
+    "related": ["mix-asset-packs", "low-poly-vs-pixel-art", "free-assets-game-jam"],
+    "cover": "tools"
+  },
+  "sell-game-assets": {
+    "title": "Oyun Asset’i Nasıl Satılır: Fiyat, Önizleme ve Paket Sayfası",
+    "short": "Yapımcılar için: ne üreteceğinizi seçmek, fiyatlandırmak, güçlü önizlemelerle sunmak ve paketlerinizi geliştiricilerin önüne çıkarmak.",
+    "description": "Asset yapımcıları için pratik rehber: tema seçimi, fiyatlandırma, satan önizlemeler ve paket sayfaları, lisans, güncellemeler ve Game Assets’te ücretsiz listeleme.",
+    "lead": "İyi bir paket aylarca fark edilmeden bekleyebilir. Bitmiş bir model ya da sprite klasörünü düzenli satışa dönüştüren şeyler şunlar.",
+    "sections": [
+      {
+        "h": "Geliştiricilerin aradığını üretin",
+        "p": [
+          "En güçlü paketler somut bir sorunu çözer: “eksiksiz modüler bir zindan”, “cozy bir çiftçilik oyunu için UI”, “50 bilimkurgu silah sesi”. Odaklı bir temayı bulmak da satın almak da rastgele bir karışımdan daha kolaydır.",
+          "Oyun geliştiricilerin topluluklarda ve jam’lerde ne istediğine, hangi türlerin popüler olduğuna bakın. Boşluklar çoğu zaman küçük ve spesifiktir: eksik bir obje seti, bir animasyon türü, henüz kimsenin yapmadığı bir stil."
+        ]
+      },
+      {
+        "h": "Paketi önizlemeler satar",
+        "p": [
+          "Alıcılar kapak görseline ve ilk birkaç resme bakarak karar verir. Asset’leri sadece gri bir arka planda değil, kullanımda gösterin: küçük bir sahnede ya da temsili bir oyun ekran görüntüsünde. Paketteki her şeyi bir arada gösteren bir görsel ve animasyonlar, VFX ve UI için kısa bir video ya da GIF ekleyin.",
+          "Ses için tüm sesleri sırayla çalan bir önizleme parçası şarttır. Fontlar için tüm karakter setini ve fontu bir oyun arayüzünde gösterin."
+        ]
+      },
+      {
+        "h": "Her soruyu yanıtlayan bir paket sayfası",
+        "ul": [
+          "Neler dahil: tam adetler, boyutlar, çözünürlükler ya da süreler",
+          "Formatlar ve motorlar: örneğin GLB, FBX, PNG, WAV ve hangi motorlarda test ettiğiniz",
+          "Teknik ayrıntılar: poligon sayıları, doku boyutu, piksel yoğunluğu, rig ve animasyonlar",
+          "Tek net cümlede lisans, artı tam metni",
+          "Her güncellemede nelerin değiştiği"
+        ],
+        "p": [
+          "Net bir sayfa destek mesajlarını da azaltır. Sayfayı otuz saniyede karar verecek biri için yazın."
+        ]
+      },
+      {
+        "h": "Fiyatlandırma",
+        "p": [
+          "Harcadığınız saatlere göre değil, işe yararlığa göre fiyat verin. Küçük ve odaklı paketler düşük fiyatla genellikle iyi satar; büyük ve eksiksiz kitler daha fazlasını isteyebilir. Ücretsiz bir örnek paket ya da ücretsiz bir başlangıç sürümü takipçi kazanmanın en iyi yollarından biridir; bir sonraki ücretli paketiniz çıktığında insanları geri getirir.",
+          "Birbiriyle ilişkili üç ya da daha fazla paketiniz olduğunda paket setleri (bundle) ve çıkış indirimleri iyi çalışır."
+        ]
+      },
+      {
+        "h": "Paketleri tutarlı ve güncel tutun",
+        "p": [
+          "Bir seri boyunca aynı paleti, ölçeği ve stili paylaşan paketler birbirini satar: birini alan, büyük ihtimalle bir sonrakini de alır. Birkaç model ekleyen ya da sorunları düzelten ücretsiz güncellemeler paketin yaşadığını gösterir ve onu “son güncellenenler” listelerine geri taşır."
+        ]
+      },
+      {
+        "h": "Net bir lisans seçin",
+        "p": [
+          "Alıcıların asset’leri ticari oyunlarda kullanıp kullanamayacağını, kredi gerekip gerekmediğini ve asset dosyalarının yeniden satılamayacağını açıkça yazın. [Lisanslar rehberi](/guides/asset-licenses/) yaygın seçenekleri gösteriyor."
+        ]
+      },
+      {
+        "h": "Daha fazla yerde görünün",
+        "p": [
+          "Yapım aşamasındaki işlerinizi alışılmış topluluk etiketleriyle paylaşın, game jam’lere ücretsiz paketler verin ve asset’lerinizi kullanan oyunları paylaşın. Her biri insanları mağazanıza geri yönlendirir.",
+          "Paketlerinizi Game Assets’te de ücretsiz ve komisyonsuz listeleyebilirsiniz: alıcılar tıklayıp kendi mağaza sayfanızda ödeme yapar, siz de panelinizde günlük görüntülenme ve tıklamaları görürsünüz. Bir dakikada [listelemeye başlayın](/sell/)."
+        ]
+      }
+    ],
+    "related": ["asset-licenses", "free-assets-game-jam", "mix-asset-packs"],
+    "cover": "audio"
+  }
+}

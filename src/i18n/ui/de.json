@@ -540,5 +540,19 @@
   "nav.themeLight": "Helles Design",
   "catg.games.name": "Spiele",
   "catg.games.title": "Indie-Spiele von Asset-Erstellern",
-  "catg.games.lead": "Spiele der Ersteller auf Game Assets: spiel sie und sieh dir die Assets an, mit denen sie gebaut sind."
+  "catg.games.lead": "Spiele der Ersteller auf Game Assets: spiel sie und sieh dir die Assets an, mit denen sie gebaut sind.",
+  "nav.guides": "Ratgeber",
+  "guides.title": "Gamedev-Ratgeber: Kostenlose Assets, Lizenzen, 3D-Formate & Game Jams",
+  "guides.description": "Klare, praktische Ratgeber für Indie-Entwickler und Asset-Ersteller: kostenlose Assets für Game Jams, Lizenzen, 3D-Dateiformate, Grafikstile und Pack-Verkauf.",
+  "guides.h1": "Ratgeber.",
+  "guides.lead": "Praktische Antworten zum Spielemachen mit Asset-Packs und für alle, die sie erstellen.",
+  "guides.forDevs": "Für Spieleentwickler",
+  "guides.forCreators": "Für Asset-Ersteller",
+  "guides.read": "{n} Min. Lesezeit",
+  "guides.updated": "Aktualisiert am {date}",
+  "guides.toc": "Auf dieser Seite",
+  "guides.related": "Weiterlesen",
+  "guides.all": "Alle Ratgeber",
+  "guides.ctaBrowse": "Packs ansehen",
+  "guides.ctaSell": "Packs kostenlos listen"
 }

@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import ListingHero from '../components/ListingHero.astro';
+import { guidesFor } from '../data/guides';
+import { absolute } from '../data/site';
+import { useT, href } from '../i18n';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = useT(lang);
+const L = (p: string) => href(lang, p);
+const guides = guidesFor(lang);
+const groups = [
+  { key: 'devs', label: t('guides.forDevs'), items: guides.filter((g) => g.audience === 'devs') },
+  { key: 'creators', label: t('guides.forCreators'), items: guides.filter((g) => g.audience === 'creators') },
+];
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: t('guides.title'),
+    description: t('guides.description'),
+    inLanguage: lang,
+    url: absolute(L('/guides/')),
+    mainEntity: { '@type': 'ItemList', numberOfItems: guides.length, itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: absolute(L(`/guides/${g.slug}/`)), name: g.title })) },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: absolute(L('/')) },
+      { '@type': 'ListItem', position: 2, name: t('nav.guides'), item: absolute(L('/guides/')) },
+    ],
+  },
+];
+---
+<Base lang={lang} path="/guides/" title={t('guides.title')} description={t('guides.description')} jsonld={jsonld}>
+  <ListingHero title={t('guides.h1')} crumbs={[{ href: L('/'), label: t('nav.home') }, { label: t('nav.guides') }]}>
+    <p>{t('guides.lead')}</p>
+  </ListingHero>
+  <div class="container">
+    {groups.map((grp) => (
+      <section class="section--s group">
+        <h2 class="group-head">{grp.label}</h2>
+        <ul class={`guide-grid${grp.items.length === 1 ? ' guide-grid--one' : ''}`}>
+          {grp.items.map((g, i) => (
+            <li>
+              <a class="guide-card" href={L(`/guides/${g.slug}/`)}>
+                <span class="gc-img"><img src={`/img/categories/${g.cover}.webp`} alt="" width="630" height="500" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /></span>
+                <span class="gc-body">
+                  <span class="gc-meta">{t('guides.read', { n: g.minutes })}</span>
+                  <span class="gc-title">{g.title}</span>
+                  <span class="gc-short">{g.short}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .group + .group { padding-top: var(--space-2xl); }
+  .group-head { font-size: var(--text-title); margin-bottom: var(--space-lg); }
+  .guide-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+  .guide-card { display: grid; gap: var(--space-sm); align-content: start; height: 100%; text-decoration: none; color: var(--color-ink); }
+  .gc-img { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); transition: box-shadow var(--dur-micro) var(--ease-out); }
+  .gc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gc-body { display: grid; gap: var(--space-2xs); align-content: start; }
+  .gc-meta { font-size: var(--text-xs); color: var(--color-muted); }
+  .gc-title { font: 700 var(--text-lg)/1.25 var(--font-body); text-wrap: balance; }
+  .gc-short { color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.55; }
+  .guide-card:hover .gc-img { box-shadow: 5px 5px 0 var(--color-accent-2); }
+  .guide-card:hover .gc-title { color: var(--color-accent-2); }
+  .guide-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .guide-card:active .gc-img { box-shadow: var(--shadow-press); }
+  .guide-grid--one { grid-template-columns: minmax(0, 1fr); }
+  .guide-grid--one .guide-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; }
+  .guide-grid--one .gc-title { font-size: var(--text-title); }
+  .guide-grid--one .gc-short { font-size: var(--text-md); max-width: 52ch; }
+  @media (max-width: 64rem) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) {
+    .guide-grid { grid-template-columns: minmax(0, 1fr); }
+    .guide-grid--one .guide-card { grid-template-columns: minmax(0, 1fr); }
+    .guide-grid--one .gc-title { font-size: var(--text-lg); }
+  }
+</style>
