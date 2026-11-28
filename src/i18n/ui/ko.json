@@ -588,5 +588,6 @@
   "dash.badgeHtml": "HTML (웹사이트, GitHub README)",
   "dash.badgeItch": "itch.io: 페이지 편집 화면에서 설명에 이미지를 추가해 배지를 업로드하고 위 주소로 링크하세요.",
   "dash.copy": "복사",
-  "dash.copied": "복사했습니다."
+  "dash.copied": "복사했습니다.",
+  "err.house-listed": "이 팩은 HanX 카탈로그를 통해 이미 사이트에 등록되어 있습니다."
 }

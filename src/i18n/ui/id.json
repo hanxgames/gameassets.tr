@@ -588,5 +588,6 @@
   "dash.badgeHtml": "HTML (situs web, README GitHub)",
   "dash.badgeItch": "Di itch.io: buka layar Edit halamanmu, tambahkan gambar di deskripsi, unggah lencana, lalu tautkan ke alamat di atas.",
   "dash.copy": "Salin",
-  "dash.copied": "Tersalin."
+  "dash.copied": "Tersalin.",
+  "err.house-listed": "Paket ini sudah ada di situs lewat katalog HanX."
 }

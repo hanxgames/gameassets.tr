@@ -588,5 +588,6 @@
   "dash.badgeHtml": "HTML（ウェブサイト、GitHub README）",
   "dash.badgeItch": "itch.io の場合：ページの編集画面を開き、説明文に画像を追加してバッジをアップロードし、上のアドレスにリンクしてください。",
   "dash.copy": "コピー",
-  "dash.copied": "コピーしました。"
+  "dash.copied": "コピーしました。",
+  "err.house-listed": "このパックは HanX カタログからすでにサイトに掲載されています。"
 }

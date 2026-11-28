@@ -588,5 +588,6 @@
   "dash.badgeHtml": "HTML (webs, README de GitHub)",
   "dash.badgeItch": "En itch.io: abre la edición de tu página, añade una imagen a la descripción, sube la insignia y enlázala a la dirección de arriba.",
   "dash.copy": "Copiar",
-  "dash.copied": "Copiado."
+  "dash.copied": "Copiado.",
+  "err.house-listed": "Este pack ya está en el sitio a través del catálogo de HanX."
 }

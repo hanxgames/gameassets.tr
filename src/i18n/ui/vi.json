@@ -588,5 +588,6 @@
   "dash.badgeHtml": "HTML (website, README GitHub)",
   "dash.badgeItch": "Trên itch.io: mở màn hình Edit của trang, thêm hình vào phần mô tả, tải huy hiệu lên và liên kết tới địa chỉ ở trên.",
   "dash.copy": "Sao chép",
-  "dash.copied": "Đã sao chép."
+  "dash.copied": "Đã sao chép.",
+  "err.house-listed": "Gói này đã có trên trang qua danh mục của HanX."
 }

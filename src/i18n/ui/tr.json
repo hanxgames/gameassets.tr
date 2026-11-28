@@ -588,5 +588,6 @@
   "dash.badgeHtml": "HTML (web siteleri, GitHub README)",
   "dash.badgeItch": "itch.io’da: sayfanın düzenleme ekranını aç, açıklamaya görsel ekle, rozeti yükle ve yukarıdaki adrese bağla.",
   "dash.copy": "Kopyala",
-  "dash.copied": "Kopyalandı."
+  "dash.copied": "Kopyalandı.",
+  "err.house-listed": "Bu paket HanX kataloğu üzerinden sitede zaten listeleniyor."
 }

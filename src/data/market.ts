@@ -45,13 +45,15 @@ export type Listing = Asset & {
   createdAt?: string | null;
 };
 
+// Profile text the HanX account saves in its dashboard (market.json houseProfile) overrides these defaults.
+const houseProfile = ((market as Record<string, any>).houseProfile ?? {}) as { name?: string; bio?: string; website?: string; twitter?: string };
 export const HOUSE: Creator = {
   uid: 'hanx-games',
   handle: 'hanx-games',
-  name: SITE.studio,
-  bio: '',
-  website: 'https://hanxgames.net',
-  twitter: SITE.twitter.replace('@', ''),
+  name: (typeof houseProfile.name === 'string' && houseProfile.name.trim().slice(0, 60)) || SITE.studio,
+  bio: typeof houseProfile.bio === 'string' ? houseProfile.bio.slice(0, 600) : '',
+  website: (typeof houseProfile.website === 'string' && /^https:\/\/[^\s"'<>]+$/.test(houseProfile.website) && houseProfile.website) || 'https://hanxgames.net',
+  twitter: (typeof houseProfile.twitter === 'string' && houseProfile.twitter.replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 15)) || SITE.twitter.replace('@', ''),
   avatar: '/icon-192.png',
   verified: true,
   featured: false,
@@ -76,6 +78,8 @@ const httpsUrl = (v: unknown) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]
 function fromMarket(p: MarketPack): Listing | null {
   if (!/^[a-z0-9][a-z0-9_-]{1,119}$/.test(p.id) || !httpsUrl(p.buyUrl) || !/^https:\/\/[a-z0-9_-]+\.itch\.io\//.test(p.buyUrl)) return null;
   if (houseSlugs.has(p.id)) return null; // never shadow a house URL
+  // A HanX pack added from the dashboard that the catalog already lists (same store page) would show twice.
+  if (p.creatorHandle === HOUSE.handle && houseSlugs.has(p.storeSlug)) return null;
   const cover = p.cover || { src: '', sm: '' };
   return {
     slug: p.id,

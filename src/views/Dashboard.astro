@@ -522,10 +522,15 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
 
   // ---------- add a pack ----------
   let previewUrl = '';
+  let houseAccount = false;
+  const houseIds = new Set((cfg.house as { id: string }[]).map((h) => h.id));
   $('url-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const form = e.currentTarget as HTMLFormElement;
     previewUrl = String(new FormData(form).get('url')).trim();
+    // HanX packs already on the site through the catalog: adding them again would list them twice.
+    const slug = (previewUrl.match(/\.itch\.io\/([^/?#]+)/) || [])[1];
+    if (houseAccount && slug && houseIds.has(slug)) { toast(tr('err.house-listed')); return; }
     busy(form.querySelector('button'), async () => {
       const p = await call('previewPack', { url: previewUrl });
       const pf = $<HTMLFormElement>('publish-form');
@@ -872,13 +877,15 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     show('store-done', Boolean(c.verified));
     show('store-todo', !c.verified);
     if (c.verified) $('store-ok').textContent = tr('dash.verified', { user: c.storeUser });
-    show('add', Boolean(c.verified) && c.status === 'active' && !c.house);
-    show('badge-panel', Boolean(c.verified) && c.status === 'active' && !c.house);
+    // The house account (HanX Games) gets the same tools as every creator, plus its catalog rows below.
+    houseAccount = Boolean(c.house);
+    show('add', Boolean(c.verified) && c.status === 'active');
+    show('badge-panel', Boolean(c.verified) && c.status === 'active');
     const badgeUrl = `https://gameassets.tr/creators/${c.handle}/`;
     ($('badge-url') as HTMLInputElement).value = badgeUrl;
     ($('badge-html') as HTMLTextAreaElement).value = `<a href="${badgeUrl}"><img src="https://gameassets.tr/badge/listed-light.png" alt="Listed on Game Assets" width="175" height="59"></a>`;
     show('house-note', Boolean(c.house));
-    show('profile-panel', !c.house);
+    show('profile-panel', true);
     const pf = $<HTMLFormElement>('profile-form');
     for (const k of ['displayName', 'bio', 'website', 'twitter']) {
       const input = pf.elements.namedItem(k) as HTMLInputElement;

@@ -66,12 +66,18 @@ async function main() {
       featured: Boolean(c.featured),
       createdAt: c.createdAt || null,
     }));
-  const live = new Set(publicCreators.map((c) => c.uid));
+  // The house account (HanX Games) is shown from the built-in catalog, but the packs it adds from its dashboard and
+  // its profile text are public like any creator's.
+  const houseDocs = creators.filter((c) => c.house && c.handle && c.status !== 'banned' && c.status !== 'suspended');
+  const houseProfile = houseDocs[0]
+    ? { name: houseDocs[0].displayName || '', bio: houseDocs[0].bio || '', website: houseDocs[0].website || '', twitter: houseDocs[0].twitter || '' }
+    : null;
+  const live = new Set([...publicCreators, ...houseDocs.map((c) => ({ uid: c.id }))].map((c) => c.uid));
   const publicPacks = packs
     .filter((p) => p.status === 'published' && !p.ownerHidden && !p.storeMissing && live.has(p.ownerUid))
     .map(({ ownerUid, adminNote, refreshedAt, storeMissing, ownerHidden, status, ...p }) => ({ ...p, creatorUid: ownerUid }));
   const houseHidden = overrides.filter((o) => o.hidden === true).map((o) => o.id);
-  const data = { fetchedAt: new Date().toISOString(), creators: publicCreators, packs: publicPacks, stats: statMap, houseHidden };
+  const data = { fetchedAt: new Date().toISOString(), creators: publicCreators, packs: publicPacks, stats: statMap, houseHidden, houseProfile };
   await writeFile(OUT, JSON.stringify(data, null, 1));
   console.log(`✔ market.json: ${publicCreators.length} creators, ${publicPacks.length} packs, ${stats.length} stat docs`);
 }

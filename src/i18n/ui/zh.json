@@ -588,5 +588,6 @@
   "dash.badgeHtml": "HTML（网站、GitHub README）",
   "dash.badgeItch": "在 itch.io 上：打开页面的 Edit 界面，在描述中添加图片，上传徽章并链接到上方地址。",
   "dash.copy": "复制",
-  "dash.copied": "已复制。"
+  "dash.copied": "已复制。",
+  "err.house-listed": "该素材包已通过 HanX 目录在网站上架。"
 }
