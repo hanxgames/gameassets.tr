@@ -9,8 +9,14 @@ import { readFileSync } from 'node:fs';
 const RETIRED = JSON.parse(readFileSync(new URL('./src/data/retired.json', import.meta.url), 'utf8')).assets;
 const CATALOG = new Set(JSON.parse(readFileSync(new URL('./src/data/catalog.json', import.meta.url), 'utf8')).assets.map((a) => a.slug));
 const PREFIXES = ['', '/tr', '/de', '/fr', '/es', '/it', '/pt', '/pl', '/ru', '/ja', '/ko', '/zh', '/id', '/vi'];
+// A pack the HanX account added from its dashboard ("hanx-games-<slug>") that the itch.io sync later put in the catalog
+// is shown only under the catalog URL; its old dashboard URL redirects there instead of returning 404.
+const MARKET = (() => { try { return JSON.parse(readFileSync(new URL('./src/data/market.json', import.meta.url), 'utf8')); } catch { return { packs: [] }; } })();
+const HOUSE_DUPES = (MARKET.packs || [])
+  .filter((p) => p.creatorHandle === 'hanx-games' && CATALOG.has(p.storeSlug) && p.id !== p.storeSlug)
+  .map((p) => [p.id, p.storeSlug]);
 const redirects = Object.fromEntries(
-  Object.entries(RETIRED).filter(([from, to]) => !CATALOG.has(from) && CATALOG.has(to)).flatMap(([from, to]) =>
+  [...Object.entries(RETIRED).filter(([from, to]) => !CATALOG.has(from) && CATALOG.has(to)), ...HOUSE_DUPES].flatMap(([from, to]) =>
     PREFIXES.map((p) => [`${p}/assets/${from}/`, { status: 301, destination: `${p}/assets/${to}/` }]),
   ),
 );
