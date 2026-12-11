@@ -6,7 +6,11 @@ import { readFileSync } from 'node:fs';
 // itch.io'dan kalkan paketlerin eski adresleri (Search Console 404) → yerine geçen paket; her dil öneki için yönlendirme sayfası
 // Katalogda hâlâ duran paket için yönlendirme üretilmez (sayfasıyla çakışmasın): itch'ten kalkan paket retired.json'a önceden
 // eklenebilir, günlük eşitleme onu katalogdan düşürünce yönlendirme kendiliğinden devreye girer.
-const RETIRED = JSON.parse(readFileSync(new URL('./src/data/retired.json', import.meta.url), 'utf8')).assets;
+const RETIRED_ALL = JSON.parse(readFileSync(new URL('./src/data/retired.json', import.meta.url), 'utf8'));
+const RETIRED = RETIRED_ALL.assets;
+// Removed bundles (old /bundles/<slug>/ URLs) → collection or replacement page; skipped while the bundle still exists
+const RETIRED_BUNDLES = RETIRED_ALL.bundles || {};
+const BUNDLES_LIVE = new Set((JSON.parse(readFileSync(new URL('./src/data/catalog.json', import.meta.url), 'utf8')).bundles || []).map((b) => b.slug));
 const CATALOG = new Set(JSON.parse(readFileSync(new URL('./src/data/catalog.json', import.meta.url), 'utf8')).assets.map((a) => a.slug));
 const PREFIXES = ['', '/tr', '/de', '/fr', '/es', '/it', '/pt', '/pl', '/ru', '/ja', '/ko', '/zh', '/id', '/vi'];
 // A pack the HanX account added from its dashboard ("hanx-games-<slug>") that the itch.io sync later put in the catalog
@@ -18,6 +22,10 @@ const HOUSE_DUPES = (MARKET.packs || [])
 const redirects = Object.fromEntries(
   [...Object.entries(RETIRED).filter(([from, to]) => !CATALOG.has(from) && CATALOG.has(to)), ...HOUSE_DUPES].flatMap(([from, to]) =>
     PREFIXES.map((p) => [`${p}/assets/${from}/`, { status: 301, destination: `${p}/assets/${to}/` }]),
+  ).concat(
+    Object.entries(RETIRED_BUNDLES).filter(([from]) => !BUNDLES_LIVE.has(from)).flatMap(([from, to]) =>
+      PREFIXES.map((p) => [`${p}/bundles/${from}/`, { status: 301, destination: `${p}${to}` }]),
+    ),
   ),
 );
 

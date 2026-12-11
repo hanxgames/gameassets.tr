@@ -12,5 +12,12 @@
     "low-poly-japan-park-nature-pack": "low-poly-japan-city-mega-pack",
     "low-poly-japan-neighborhood-pack": "low-poly-japan-city-mega-pack",
     "low-poly-japan-town-pack": "low-poly-japan-city-mega-pack"
-  }
+  },
+  "bundles": {
+    "christmas-christmas": "/collections/christmas/",
+    "halloween-halloween": "/collections/halloween/",
+    "japan-collection-11-pack": "/assets/low-poly-japan-city-mega-pack/",
+    "assets": "/collections/low-poly/"
+  },
+  "_note_bundles": "itch.io'dan kalkan paket setlerinin (bundle) eski /bundles/<slug>/ adresleri → yerine geçen sayfa (dil önekleri eklenir)."
 }
