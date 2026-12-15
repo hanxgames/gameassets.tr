@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import AssetCard from '../components/AssetCard.astro';
 import { SITE, bundles, absolute, bundleSavings } from '../data/site';
+import featured from '../data/featured.json';
 import { CATEGORIES, listings, inCategory, popular, mostClicked, freeListings, newest, activeCreators, showcaseCreators, listingsBy } from '../data/market';
 import { useT, href, bundleLabel } from '../i18n';
 
@@ -16,7 +17,10 @@ const PER_TAB = 15;
 const bare = (s: string) => s.replace(/[.。!！]+$/u, '');
 
 // Showcase: each creator's most popular pack is the card image.
-const showcase = showcaseCreators.map((c) => ({ c, cover: (popular.find((l) => l.creator === c.handle) ?? listingsBy(c.handle)[0])?.cover, n: listingsBy(c.handle).length }));
+// featured.json "creatorCovers" can pin a pack per creator (e.g. a seasonal one for HanX Games).
+const pinned = ((featured as any).creatorCovers ?? {}) as Record<string, string>;
+const coverOf = (h: string) => (listingsBy(h).find((l) => l.slug === pinned[h]) ?? popular.find((l) => l.creator === h) ?? listingsBy(h)[0])?.cover;
+const showcase = showcaseCreators.map((c) => ({ c, cover: coverOf(c.handle), n: listingsBy(c.handle).length }));
 const cats = CATEGORIES.map((c) => ({ ...c, n: inCategory(c.key).length }));
 const tabs = [
   { id: 'popular', label: t('sort.popular'), list: popular, more: L('/assets/') },
