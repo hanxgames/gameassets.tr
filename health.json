@@ -1,12 +1,91 @@
 {
-  "checkedAt": "2026-12-07T18:11:59.304Z",
-  "durationSec": 126,
+  "checkedAt": "2026-12-15T00:24:02.335Z",
+  "durationSec": 730,
   "counts": {
-    "pages": 2646,
+    "pages": 2842,
     "images": 806,
     "itch": 40
   },
   "problems": [],
-  "skipped": [],
+  "skipped": [
+    {
+      "type": "itch",
+      "slug": "yardshift-industrial-3d-asset-pack",
+      "url": "https://hanx-games.itch.io/yardshift-industrial-3d-asset-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-world-landmarks-mega-pack",
+      "url": "https://hanx-games.itch.io/low-poly-world-landmarks-mega-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-swat-pack",
+      "url": "https://hanx-games.itch.io/low-poly-swat-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-park-nature-pack",
+      "url": "https://hanx-games.itch.io/low-poly-park-nature-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-city-pack",
+      "url": "https://hanx-games.itch.io/low-poly-city-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "3d-pixel-medieval-town-pack",
+      "url": "https://hanx-games.itch.io/3d-pixel-medieval-town-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "3d-pixel-farm-village-pack",
+      "url": "https://hanx-games.itch.io/3d-pixel-farm-village-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-halloween-neighborhood-pack",
+      "url": "https://hanx-games.itch.io/low-poly-halloween-neighborhood-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-halloween-village-pack",
+      "url": "https://hanx-games.itch.io/low-poly-halloween-village-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-halloween-traffic-pack",
+      "url": "https://hanx-games.itch.io/low-poly-halloween-traffic-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-christmas-school-pack",
+      "url": "https://hanx-games.itch.io/low-poly-christmas-school-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-christmas-park-nature-pack",
+      "url": "https://hanx-games.itch.io/low-poly-christmas-park-nature-pack",
+      "status": 429
+    },
+    {
+      "type": "itch",
+      "slug": "low-poly-christmas-traffic-pack",
+      "url": "https://hanx-games.itch.io/low-poly-christmas-traffic-pack",
+      "status": 429
+    }
+  ],
   "newOnItch": []
 }
