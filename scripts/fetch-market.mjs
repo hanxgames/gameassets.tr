@@ -44,6 +44,23 @@ async function list(collection) {
   return out;
 }
 
+// Creators without an uploaded avatar get the one from their public store profile, read at build time.
+async function storeAvatar(user) {
+  try {
+    const res = await fetch(`https://itch.io/profile/${encodeURIComponent(user)}`, {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; gameassets.tr build)' },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return '';
+    const html = await res.text();
+    const tag = (html.match(/<img[^>]*class="avatar"[^>]*>/) || [])[0] || '';
+    const src = (tag.match(/src="(https:\/\/img\.itch\.zone\/[^"]+)"/) || [])[1] || '';
+    return src.replace(/&amp;/g, '&');
+  } catch {
+    return '';
+  }
+}
+
 async function main() {
   const [creators, packs, stats, overrides] = await Promise.all([list('creators'), list('packs'), list('stats'), list('houseOverrides')]);
   const today = Math.floor(Date.now() / 864e5);
@@ -76,10 +93,21 @@ async function main() {
   const publicPacks = packs
     .filter((p) => p.status === 'published' && !p.ownerHidden && !p.storeMissing && live.has(p.ownerUid))
     .map(({ ownerUid, adminNote, refreshedAt, storeMissing, ownerHidden, status, ...p }) => ({ ...p, creatorUid: ownerUid }));
+  const storeUserOf = (c) =>
+    creators.find((d) => d.id === c.uid)?.storeUser || packs.find((p) => p.ownerUid === c.uid && p.storeUser)?.storeUser || '';
+  const missing = publicCreators.filter((c) => !c.avatar && storeUserOf(c));
+  for (let i = 0; i < missing.length; i += 4)
+    await Promise.all(missing.slice(i, i + 4).map(async (c) => (c.avatar = await storeAvatar(storeUserOf(c)))));
+  // The house studio's avatar comes from its store profile too (catalog.json "profile").
+  if (houseProfile) {
+    const catalog = JSON.parse(await readFile(path.join(ROOT, 'src', 'data', 'catalog.json'), 'utf8'));
+    const houseUser = houseDocs[0].storeUser || (String(catalog.profile || '').match(/^https:\/\/([a-z0-9_-]+)\.itch\.io/) || [])[1];
+    if (houseUser) houseProfile.avatar = await storeAvatar(houseUser);
+  }
   const houseHidden = overrides.filter((o) => o.hidden === true).map((o) => o.id);
   const data = { fetchedAt: new Date().toISOString(), creators: publicCreators, packs: publicPacks, stats: statMap, houseHidden, houseProfile };
   await writeFile(OUT, JSON.stringify(data, null, 1));
-  console.log(`✔ market.json: ${publicCreators.length} creators, ${publicPacks.length} packs, ${stats.length} stat docs`);
+  console.log(`✔ market.json: ${publicCreators.length} creators (${publicCreators.filter((c) => c.avatar).length} with avatar), ${publicPacks.length} packs, ${stats.length} stat docs`);
 }
 
 main().catch(async (e) => {

@@ -34,7 +34,7 @@ const ld = {
               {packs.slice(0, 3).map((p) => <img src={p.cover.sm} alt="" width="630" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer" />)}
             </div>
             <div class="creator-body">
-              {c.avatar && <img class="avatar" src={c.avatar} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" />}
+              {c.avatar ? <img class="avatar" src={c.avatar} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" /> : <span class="avatar avatar--blank" aria-hidden="true">{[...c.name.trim()][0]?.toLocaleUpperCase() || '?'}</span>}
               <div>
                 <h2><a href={L(`/creators/${c.handle}/`)}>{c.name}</a></h2>
                 <p class="small">{t('creator.packsN', { n: packs.length })}{tot.views > 0 && <>, {t('pack.views', { n: fmtNum(lang, tot.views) })}</>}</p>
@@ -69,4 +69,6 @@ const ld = {
   .after { margin-top: var(--space-3xl); }
   @media (max-width: 60rem) { .creator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 40rem) { .creator-grid { grid-template-columns: minmax(0, 1fr); } }
+  /* No uploaded or store avatar: the creator's initial on a flat tile, same frame as a real avatar. */
+  .avatar--blank { display: grid; place-items: center; flex: none; box-sizing: border-box; background: var(--color-accent-2); color: var(--color-on-accent-2); font-family: var(--font-display); font-size: calc(56px * 0.5); line-height: 1; }
 </style>

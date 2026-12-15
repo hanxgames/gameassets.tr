@@ -46,7 +46,7 @@ export type Listing = Asset & {
 };
 
 // Profile text the HanX account saves in its dashboard (market.json houseProfile) overrides these defaults.
-const houseProfile = ((market as Record<string, any>).houseProfile ?? {}) as { name?: string; bio?: string; website?: string; twitter?: string };
+const houseProfile = ((market as Record<string, any>).houseProfile ?? {}) as { name?: string; bio?: string; website?: string; twitter?: string; avatar?: string };
 export const HOUSE: Creator = {
   uid: 'hanx-games',
   handle: 'hanx-games',
@@ -54,7 +54,7 @@ export const HOUSE: Creator = {
   bio: typeof houseProfile.bio === 'string' ? houseProfile.bio.slice(0, 600) : '',
   website: (typeof houseProfile.website === 'string' && /^https:\/\/[^\s"'<>]+$/.test(houseProfile.website) && houseProfile.website) || 'https://hanxgames.net',
   twitter: (typeof houseProfile.twitter === 'string' && houseProfile.twitter.replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 15)) || SITE.twitter.replace('@', ''),
-  avatar: '/icon-192.png',
+  avatar: (typeof houseProfile.avatar === 'string' && /^https:\/\/img\.itch\.zone\/[^\s"'<>]+$/.test(houseProfile.avatar) && houseProfile.avatar) || '/icon-192.png',
   verified: true,
   featured: false,
   createdAt: '2025-01-01T00:00:00.000Z',
