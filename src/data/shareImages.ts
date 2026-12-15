@@ -3,10 +3,12 @@
  * src/data/share.json lists them; without it (a local build that skipped the script) nothing is linked.
  */
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
+// From the project root: at build time import.meta.url points into the bundle, not src/data.
 let made: Record<string, string> = {};
 try {
-  made = JSON.parse(readFileSync(new URL('./share.json', import.meta.url), 'utf8'));
+  made = JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'data', 'share.json'), 'utf8'));
 } catch {
   made = {};
 }
