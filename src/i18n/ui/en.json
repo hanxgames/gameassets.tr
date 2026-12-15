@@ -589,5 +589,7 @@
   "dash.badgeItch": "On itch.io: open your page’s Edit screen, add an image to the description, upload the badge and link it to the address above.",
   "dash.copy": "Copy",
   "dash.copied": "Copied.",
-  "err.house-listed": "This pack is already on the site through the HanX catalog."
+  "err.house-listed": "This pack is already on the site through the HanX catalog.",
+  "home.catsBtn": "Categories",
+  "home.creatorsH2": "Featured creators"
 }

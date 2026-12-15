@@ -168,6 +168,13 @@ export const creatorOfWeek: Creator = (() => {
   const scored = [...(pool.length ? pool : activeCreators)].sort((a, b) => creatorScore(b, 'v7') - creatorScore(a, 'v7') || creatorScore(b, 'v') - creatorScore(a, 'v'));
   return activeCreators.find((c) => c.featured) ?? scored[0] ?? HOUSE;
 })();
+/** Home page showcase: HanX Games first, then the creators picked in featured.json "creators", then the most viewed. */
+export const showcaseCreators: Creator[] = (() => {
+  const pool = activeCreators.filter((c) => !c.house);
+  const picks = (((featured as any).creators as string[]) || []).map((h) => pool.find((c) => c.handle === h)).filter(Boolean) as Creator[];
+  const rest = pool.filter((c) => !picks.includes(c)).sort((a, b) => creatorScore(b, 'v') - creatorScore(a, 'v'));
+  return [HOUSE, ...picks, ...rest].slice(0, 5);
+})();
 export const creatorTotals = (c: Creator) => ({
   packs: listingsBy(c.handle).length,
   views: creatorScore(c, 'v'),

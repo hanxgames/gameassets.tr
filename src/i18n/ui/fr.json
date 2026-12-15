@@ -589,5 +589,7 @@
   "dash.badgeItch": "Sur itch.io : ouvrez l’écran Edit de votre page, ajoutez une image dans la description, importez le badge et liez-le à l’adresse ci-dessus.",
   "dash.copy": "Copier",
   "dash.copied": "Copié.",
-  "err.house-listed": "Ce pack est déjà sur le site via le catalogue HanX."
+  "err.house-listed": "Ce pack est déjà sur le site via le catalogue HanX.",
+  "home.catsBtn": "Catégories",
+  "home.creatorsH2": "Créateurs à la une"
 }

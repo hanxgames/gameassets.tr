@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import AssetCard from '../components/AssetCard.astro';
 import { SITE, bundles, absolute, bundleSavings } from '../data/site';
-import { CATEGORIES, listings, inCategory, popular, mostClicked, freeListings, newest, activeCreators } from '../data/market';
+import { CATEGORIES, listings, inCategory, popular, mostClicked, freeListings, newest, activeCreators, showcaseCreators, listingsBy } from '../data/market';
 import { useT, href, bundleLabel } from '../i18n';
 
 interface Props { lang: string }
@@ -15,6 +15,8 @@ const PER_TAB = 15;
 // Tab names reuse the section titles, minus their closing punctuation.
 const bare = (s: string) => s.replace(/[.。!！]+$/u, '');
 
+// Showcase: each creator's most popular pack is the card image.
+const showcase = showcaseCreators.map((c) => ({ c, cover: (popular.find((l) => l.creator === c.handle) ?? listingsBy(c.handle)[0])?.cover, n: listingsBy(c.handle).length }));
 const cats = CATEGORIES.map((c) => ({ ...c, n: inCategory(c.key).length }));
 const tabs = [
   { id: 'popular', label: t('sort.popular'), list: popular, more: L('/assets/') },
@@ -49,16 +51,24 @@ const itemList = {
     </div>
   </section>
 
-  <section class="mk-cats" aria-labelledby="cats-h">
+  <section class="mk-show" aria-labelledby="show-h">
     <div class="container">
-      <h2 id="cats-h" class="visually-hidden">{t('home.catsH2')}</h2>
-      <ul class="cat-row">
-        {cats.map((c) => (
+      <div class="mk-show-head">
+        <h2 id="show-h">{t('home.creatorsH2')}</h2>
+        <a class="link" href={L('/creators/')}>{t('nav.creators')} →</a>
+      </div>
+      <ul class="show-row">
+        {showcase.map(({ c, cover, n }, i) => (
           <li>
-            <a class="cat" href={L(`/category/${c.slug}/`)}>
-              <span class="cat-img"><img src={`/img/categories/${c.key}.webp`} alt="" width="630" height="500" loading="eager" decoding="async" /></span>
-              <span class="cat-name">{t(`catg.${c.key}.name`)}</span>
-              {c.n > 0 && <span class="cat-n">{t('home.catN', { n: c.n })}</span>}
+            <a class={`show${i === 0 ? ' show--first' : ''}`} href={L(`/creators/${c.handle}/`)}>
+              <span class="show-img">{cover && <img src={cover.sm} alt="" width="630" height="500" loading="eager" decoding="async" referrerpolicy="no-referrer" />}</span>
+              <span class="show-body">
+                {c.avatar ? <img class="show-av" src={c.avatar} alt="" width="48" height="48" referrerpolicy="no-referrer" /> : <span class="show-av show-av--blank" aria-hidden="true">{[...c.name.trim()][0]?.toLocaleUpperCase() || '?'}</span>}
+                <span class="show-text">
+                  <span class="show-name">{c.name}</span>
+                  <span class="show-n">{t('creator.packsN', { n })}</span>
+                </span>
+              </span>
             </a>
           </li>
         ))}
@@ -70,10 +80,29 @@ const itemList = {
     <div class="container">
       <h2 id="packs-h" class="visually-hidden">{t('nav.allPacks')}</h2>
       <div class="mk-bar">
+        <div class="mk-left">
         <div class="mk-tabs" role="tablist" aria-label={t('nav.allPacks')}>
           {tabs.map((x, i) => (
             <button type="button" role="tab" id={`tab-${x.id}`} aria-controls={`panel-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-more={x.more}>{x.label}</button>
           ))}
+        </div>
+        <details class="mk-catmenu" id="mk-catmenu">
+          <summary>{t('home.catsBtn')}</summary>
+          <div class="mk-catpanel">
+            <h3 class="visually-hidden">{t('home.catsH2')}</h3>
+            <ul class="cat-row">
+              {cats.map((c) => (
+                <li>
+                  <a class="cat" href={L(`/category/${c.slug}/`)}>
+                    <span class="cat-img"><img src={`/img/categories/${c.key}.webp`} alt="" width="630" height="500" loading="lazy" decoding="async" /></span>
+                    <span class="cat-name">{t(`catg.${c.key}.name`)}</span>
+                    {c.n > 0 && <span class="cat-n">{t('home.catN', { n: c.n })}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
         </div>
         <a class="link mk-all" id="mk-all" href={tabs[0]?.more ?? L('/assets/')}>{t('home.seeAll', { packs: nPacks })}</a>
       </div>
@@ -142,6 +171,12 @@ const itemList = {
       if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
     });
   });
+  // Categories menu: close on Escape or a click outside it.
+  const menu = document.getElementById('mk-catmenu') as HTMLDetailsElement | null;
+  if (menu) {
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+  }
 </script>
 
 <style>
@@ -154,24 +189,53 @@ const itemList = {
   .mk-search input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 0; }
   @media (max-width: 60rem) { .mk-top-grid { grid-template-columns: minmax(0, 1fr); align-items: start; } }
 
-  .mk-cats { padding-bottom: var(--space-xl); }
+  .mk-show { padding-bottom: var(--space-xl); }
+  .mk-show-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-sm); }
+  .mk-show-head h2 { font-size: var(--text-xl); overflow-wrap: break-word; min-width: 0; }
+  .show-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); }
+  .show { display: grid; height: 100%; text-decoration: none; color: var(--color-ink); border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-2); transition: box-shadow var(--dur-micro) var(--ease-out); }
+  .show-img { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-bottom: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); }
+  .show-img img { width: 100%; height: 100%; object-fit: cover; }
+  .show-body { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm); min-width: 0; }
+  .show-av { width: 48px; height: 48px; flex: none; object-fit: cover; border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper); }
+  .show-av--blank { display: grid; place-items: center; box-sizing: border-box; background: var(--color-accent-2); color: var(--color-on-accent-2); font: var(--display-weight) 24px/1 var(--font-display); }
+  .show-text { display: grid; gap: 2px; min-width: 0; }
+  .show-name { font: var(--display-weight) var(--text-md)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); overflow-wrap: break-word; }
+  .show-n { font-size: var(--text-xs); color: var(--color-muted); }
+  .show--first { background: var(--color-accent); }
+  .show--first .show-n { color: var(--color-accent-ink); }
+  .show:hover { box-shadow: 5px 5px 0 var(--color-accent-2); }
+  .show:hover .show-name { color: var(--color-accent-2); }
+  .show:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .show:active { box-shadow: none; }
+  @media (max-width: 75rem) {
+    .show-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 13rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
+    .show-row > li { scroll-snap-align: start; }
+  }
+
+  .mk-catmenu { position: static; }
+  .mk-catmenu summary { list-style: none; display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; cursor: pointer; }
+  .mk-catmenu summary::-webkit-details-marker { display: none; }
+  .mk-catmenu summary::after { content: '▾'; transition: transform var(--dur-micro) var(--ease-out); }
+  .mk-catmenu[open] summary::after { transform: rotate(180deg); }
+  .mk-catmenu summary:hover { background: var(--color-paper-2); color: var(--color-ink); }
+  .mk-catmenu summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .mk-catpanel { position: absolute; left: 0; right: 0; top: calc(100% + var(--space-xs)); z-index: 20; padding: var(--space-md); background: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); }
   .cat-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--space-sm); }
   .cat { display: grid; gap: var(--space-2xs); text-decoration: none; }
   .cat-img { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); transition: box-shadow var(--dur-micro) var(--ease-out); }
   .cat-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cat-name { font: var(--display-weight) var(--text-md)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); overflow-wrap: break-word; min-width: 0; }
+  .cat-name { font: var(--display-weight) var(--text-sm)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); overflow-wrap: break-word; min-width: 0; }
   .cat-n { font-size: var(--text-xs); color: var(--color-muted); }
-  .cat:hover .cat-img { box-shadow: 5px 5px 0 var(--color-accent-2); }
+  .cat:hover .cat-img { box-shadow: 4px 4px 0 var(--color-accent-2); }
   .cat:hover .cat-name { color: var(--color-accent-2); }
   .cat:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-  .cat:active .cat-img { box-shadow: none; }
-  @media (max-width: 75rem) {
-    .cat-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 8.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
-    .cat-row > li { scroll-snap-align: start; }
-  }
+  @media (max-width: 60rem) { .cat-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .cat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   .mk-packs { padding-block: var(--space-md) var(--space-2xl); border-top: var(--rule-bar) solid var(--color-ink); }
-  .mk-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+  .mk-bar { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+  .mk-left { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
   .mk-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
   .mk-tabs button { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
   .mk-tabs button:hover { background: var(--color-paper-2); }

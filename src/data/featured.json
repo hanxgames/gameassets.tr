@@ -1,5 +1,11 @@
 {
   "heroPack": "low-poly-japan-city-mega-pack",
   "heroBundle": "216846",
-  "rail": []
+  "rail": [],
+  "creators": [
+    "quaternius",
+    "kaykit",
+    "chequered-ink",
+    "pixel-frog"
+  ]
 }

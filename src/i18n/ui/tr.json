@@ -589,5 +589,7 @@
   "dash.badgeItch": "itch.io’da: sayfanın düzenleme ekranını aç, açıklamaya görsel ekle, rozeti yükle ve yukarıdaki adrese bağla.",
   "dash.copy": "Kopyala",
   "dash.copied": "Kopyalandı.",
-  "err.house-listed": "Bu paket HanX kataloğu üzerinden sitede zaten listeleniyor."
+  "err.house-listed": "Bu paket HanX kataloğu üzerinden sitede zaten listeleniyor.",
+  "home.catsBtn": "Kategoriler",
+  "home.creatorsH2": "Öne çıkan üreticiler"
 }
