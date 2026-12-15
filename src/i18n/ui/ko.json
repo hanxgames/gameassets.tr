@@ -591,5 +591,8 @@
   "dash.copied": "복사했습니다.",
   "err.house-listed": "이 팩은 HanX 카탈로그를 통해 이미 사이트에 등록되어 있습니다.",
   "home.catsBtn": "카테고리",
-  "home.creatorsH2": "추천 크리에이터"
+  "home.creatorsH2": "추천 크리에이터",
+  "social.asImage": "이미지로 공유",
+  "social.tall": "세로",
+  "social.wide": "가로"
 }

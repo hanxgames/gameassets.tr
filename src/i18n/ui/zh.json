@@ -591,5 +591,8 @@
   "dash.copied": "已复制。",
   "err.house-listed": "该素材包已通过 HanX 目录在网站上架。",
   "home.catsBtn": "分类",
-  "home.creatorsH2": "精选创作者"
+  "home.creatorsH2": "精选创作者",
+  "social.asImage": "以图片分享",
+  "social.tall": "竖版",
+  "social.wide": "横版"
 }

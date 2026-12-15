@@ -591,5 +591,8 @@
   "dash.copied": "Tersalin.",
   "err.house-listed": "Paket ini sudah ada di situs lewat katalog HanX.",
   "home.catsBtn": "Kategori",
-  "home.creatorsH2": "Kreator pilihan"
+  "home.creatorsH2": "Kreator pilihan",
+  "social.asImage": "Bagikan sebagai gambar",
+  "social.tall": "Vertikal",
+  "social.wide": "Horizontal"
 }

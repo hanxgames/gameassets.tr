@@ -591,5 +591,8 @@
   "dash.copied": "コピーしました。",
   "err.house-listed": "このパックは HanX カタログからすでにサイトに掲載されています。",
   "home.catsBtn": "カテゴリー",
-  "home.creatorsH2": "注目のクリエイター"
+  "home.creatorsH2": "注目のクリエイター",
+  "social.asImage": "画像でシェア",
+  "social.tall": "縦",
+  "social.wide": "横"
 }

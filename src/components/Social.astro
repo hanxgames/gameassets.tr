@@ -6,8 +6,8 @@
  */
 import Icon from './Icon.astro';
 import { useT } from '../i18n';
-interface Props { lang: string; url: string; text: string; slug?: string; image?: string }
-const { lang, url, text, slug, image } = Astro.props;
+interface Props { lang: string; url: string; text: string; slug?: string; image?: string; images?: { wide: string; tall: string } | null }
+const { lang, url, text, slug, image, images } = Astro.props;
 const t = useT(lang);
 const u = encodeURIComponent(url);
 const tx = encodeURIComponent(text);
@@ -33,6 +33,13 @@ const nets = [
     <button class="sbtn sq" type="button" data-native aria-label={t('social.more')} title={t('social.more')} hidden><Icon name="share" /></button>
   </div>
   <span class="small copied" role="status" data-copied-msg></span>
+  {images && slug && (
+    <div class="img-share" role="group" aria-label={t('social.asImage')}>
+      <span class="small img-label">{t('social.asImage')}</span>
+      <a class="sbtn" href={images.tall} download={`${slug}-gameassets-tall.jpg`}><Icon name="download" />{t('social.tall')}<span class="dim">4:5</span></a>
+      <a class="sbtn" href={images.wide} download={`${slug}-gameassets-wide.jpg`}><Icon name="download" />{t('social.wide')}<span class="dim">1.91:1</span></a>
+    </div>
+  )}
 </div>
 
 <style>
@@ -47,6 +54,9 @@ const nets = [
   .sbtn[data-react='dl'][aria-pressed='true'] { background: var(--color-accent-2); color: var(--color-on-accent-2); }
   .sbtn[hidden] { display: none; }
   .copied:empty { display: none; }
+  .img-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); width: 100%; }
+  .img-label { flex-basis: 100%; color: var(--color-muted); }
+  .img-share .dim { opacity: 0.6; font-size: var(--text-xs); }
 </style>
 
 <script>

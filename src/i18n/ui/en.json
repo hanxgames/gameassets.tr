@@ -591,5 +591,8 @@
   "dash.copied": "Copied.",
   "err.house-listed": "This pack is already on the site through the HanX catalog.",
   "home.catsBtn": "Categories",
-  "home.creatorsH2": "Featured creators"
+  "home.creatorsH2": "Featured creators",
+  "social.asImage": "Share as an image",
+  "social.tall": "Vertical",
+  "social.wide": "Horizontal"
 }

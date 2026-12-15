@@ -591,5 +591,8 @@
   "dash.copied": "Copiado.",
   "err.house-listed": "Este pacote já está no site pelo catálogo da HanX.",
   "home.catsBtn": "Categorias",
-  "home.creatorsH2": "Criadores em destaque"
+  "home.creatorsH2": "Criadores em destaque",
+  "social.asImage": "Compartilhar como imagem",
+  "social.tall": "Vertical",
+  "social.wide": "Horizontal"
 }

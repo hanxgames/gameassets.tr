@@ -591,5 +591,8 @@
   "dash.copied": "Скопировано.",
   "err.house-listed": "Этот пак уже есть на сайте через каталог HanX.",
   "home.catsBtn": "Категории",
-  "home.creatorsH2": "Избранные авторы"
+  "home.creatorsH2": "Избранные авторы",
+  "social.asImage": "Поделиться картинкой",
+  "social.tall": "Вертикальная",
+  "social.wide": "Горизонтальная"
 }

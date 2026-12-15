@@ -591,5 +591,8 @@
   "dash.copied": "Kopyalandı.",
   "err.house-listed": "Bu paket HanX kataloğu üzerinden sitede zaten listeleniyor.",
   "home.catsBtn": "Kategoriler",
-  "home.creatorsH2": "Öne çıkan üreticiler"
+  "home.creatorsH2": "Öne çıkan üreticiler",
+  "social.asImage": "Görsel olarak paylaş",
+  "social.tall": "Dikey",
+  "social.wide": "Yatay"
 }

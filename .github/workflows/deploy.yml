@@ -63,6 +63,28 @@ jobs:
       - name: Read marketplace data
         run: npm run market
 
+      # Share images (public/share, about 50 MB) are not in git. The cache keeps them between runs,
+      # so only new or changed packs are drawn. A failure here never stops the deploy.
+      - name: Restore share images
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            public/share
+            src/data/share.json
+          key: share-${{ github.run_id }}
+          restore-keys: share-
+      - name: Draw share images
+        run: npm run share
+        env:
+          SHARE_OPTIONAL: '1'
+      - name: Save share images
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            public/share
+            src/data/share.json
+          key: share-${{ github.run_id }}
+
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

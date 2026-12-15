@@ -8,3 +8,5 @@ dist/
 admin-panel/
 functions/node_modules/
 *-debug.log
+public/share/
+src/data/share.json

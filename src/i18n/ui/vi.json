@@ -591,5 +591,8 @@
   "dash.copied": "Đã sao chép.",
   "err.house-listed": "Gói này đã có trên trang qua danh mục của HanX.",
   "home.catsBtn": "Danh mục",
-  "home.creatorsH2": "Nhà sáng tạo nổi bật"
+  "home.creatorsH2": "Nhà sáng tạo nổi bật",
+  "social.asImage": "Chia sẻ dạng ảnh",
+  "social.tall": "Dọc",
+  "social.wide": "Ngang"
 }

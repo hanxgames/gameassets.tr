@@ -591,5 +591,8 @@
   "dash.copied": "Kopiert.",
   "err.house-listed": "Dieses Pack ist über den HanX-Katalog bereits auf der Seite.",
   "home.catsBtn": "Kategorien",
-  "home.creatorsH2": "Ausgewählte Creator"
+  "home.creatorsH2": "Ausgewählte Creator",
+  "social.asImage": "Als Bild teilen",
+  "social.tall": "Hochformat",
+  "social.wide": "Querformat"
 }
