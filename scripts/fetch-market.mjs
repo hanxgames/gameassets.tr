@@ -45,20 +45,30 @@ async function list(collection) {
 }
 
 // Creators without an uploaded avatar get the one from their public store profile, read at build time.
+// The store rate-limits bursts (429), so requests run one at a time and retry with a growing pause.
 async function storeAvatar(user) {
-  try {
-    const res = await fetch(`https://itch.io/profile/${encodeURIComponent(user)}`, {
-      headers: { 'user-agent': 'Mozilla/5.0 (compatible; gameassets.tr build)' },
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!res.ok) return '';
-    const html = await res.text();
-    const tag = (html.match(/<img[^>]*class="avatar"[^>]*>/) || [])[0] || '';
-    const src = (tag.match(/src="(https:\/\/img\.itch\.zone\/[^"]+)"/) || [])[1] || '';
-    return src.replace(/&amp;/g, '&');
-  } catch {
-    return '';
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 4000 * attempt));
+    try {
+      const res = await fetch(`https://itch.io/profile/${encodeURIComponent(user)}`, {
+        headers: { 'user-agent': 'Mozilla/5.0 (compatible; gameassets.tr build)' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (res.status === 429 || res.status >= 500) continue;
+      if (!res.ok) return '';
+      return avatarFrom(await res.text());
+    } catch {
+      // network hiccup: retry
+    }
   }
+  console.warn(`! avatar for ${user} not fetched`);
+  return '';
+}
+
+function avatarFrom(html) {
+  const tag = (html.match(/<img[^>]*class="avatar"[^>]*>/) || [])[0] || '';
+  const src = (tag.match(/src="(https:\/\/img\.itch\.zone\/[^"]+)"/) || [])[1] || '';
+  return src.replace(/&amp;/g, '&');
 }
 
 async function main() {
@@ -96,8 +106,10 @@ async function main() {
   const storeUserOf = (c) =>
     creators.find((d) => d.id === c.uid)?.storeUser || packs.find((p) => p.ownerUid === c.uid && p.storeUser)?.storeUser || '';
   const missing = publicCreators.filter((c) => !c.avatar && storeUserOf(c));
-  for (let i = 0; i < missing.length; i += 4)
-    await Promise.all(missing.slice(i, i + 4).map(async (c) => (c.avatar = await storeAvatar(storeUserOf(c)))));
+  for (const c of missing) {
+    c.avatar = await storeAvatar(storeUserOf(c));
+    await new Promise((r) => setTimeout(r, 700));
+  }
   // The house studio's avatar comes from its store profile too (catalog.json "profile").
   if (houseProfile) {
     const catalog = JSON.parse(await readFile(path.join(ROOT, 'src', 'data', 'catalog.json'), 'utf8'));
