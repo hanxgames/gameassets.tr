@@ -19,6 +19,14 @@ const MARKET = (() => { try { return JSON.parse(readFileSync(new URL('./src/data
 const HOUSE_DUPES = (MARKET.packs || [])
   .filter((p) => p.creatorHandle === 'hanx-games' && CATALOG.has(p.storeSlug) && p.id !== p.storeSlug)
   .map((p) => [p.id, p.storeSlug]);
+// Third-party (community) pack and creator pages are indexed in English only: their other-language copies are thin
+// (Search Console "crawled/discovered, not indexed"), so they carry noindex (Base enOnly) and stay out of the sitemap.
+const EN_ONLY = new RegExp(
+  '/(assets/(' + (MARKET.packs || []).map((p) => p.id).filter((id) => /^[a-z0-9_-]+$/.test(id) && !CATALOG.has(id)).join('|') +
+  ')|creators/(' + (MARKET.creators || []).map((c) => c.handle).filter((h) => /^[a-z0-9-]+$/.test(h) && h !== 'hanx-games').join('|') + '))/$',
+);
+const LOCALE_PREFIX = new RegExp('^https://gameassets\\.tr/(' + PREFIXES.filter(Boolean).map((p) => p.slice(1)).join('|') + ')/');
+const enOnlyPage = (url) => EN_ONLY.test(url);
 const redirects = Object.fromEntries(
   [...Object.entries(RETIRED).filter(([from, to]) => !CATALOG.has(from) && CATALOG.has(to)), ...HOUSE_DUPES].flatMap(([from, to]) =>
     PREFIXES.map((p) => [`${p}/assets/${from}/`, { status: 301, destination: `${p}/assets/${to}/` }]),
@@ -37,7 +45,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404') && !page.includes('/dashboard/'),
+      filter: (page) => !page.includes('/404') && !page.includes('/dashboard/') && !(enOnlyPage(page) && LOCALE_PREFIX.test(page)),
       changefreq: 'weekly',
       i18n: {
         defaultLocale: 'en',
@@ -48,6 +56,7 @@ export default defineConfig({
         else if (item.url.includes('/assets/') || item.url.includes('/bundles/') || item.url.includes('/category/')) item.priority = 0.9;
         else item.priority = 0.7;
         item.lastmod = new Date().toISOString();
+        if (enOnlyPage(item.url)) delete item.links;
         return item;
       },
     }),

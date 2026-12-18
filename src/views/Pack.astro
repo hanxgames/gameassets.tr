@@ -94,6 +94,7 @@ const shareImg = shareImages(a.slug);
   type="product"
   price={{ amount: a.priceValue, currency: 'USD' }}
   jsonld={[productLd, breadcrumb]}
+  enOnly={community}
 >
   <Fragment slot="head"><link rel="preload" as="image" href={a.cover.src} fetchpriority="high" /></Fragment>
   <div class="container" data-track-view={a.slug}>
