@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-17T04:07:08.211Z",
+  "syncedAt": "2026-12-18T04:21:02.718Z",
   "profile": "https://hanx-games.itch.io/",
   "assets": [
     {
@@ -27,17 +27,35 @@
       "formats": [
         "PNG"
       ],
-      "price": "$7.99",
-      "priceValue": 7.99,
-      "originalPrice": null,
+      "price": "$3.99",
+      "priceValue": 3.99,
+      "originalPrice": "$7.99",
       "originalPriceValue": 7.99,
-      "sale": null,
+      "sale": {
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
+      },
       "published": "2026-12-06T20:47:00.000Z",
       "updated": "2026-12-06T20:47:00.000Z",
       "url": "https://hanx-games.itch.io/yardshift-industrial-3d-asset-pack",
       "buyUrl": "https://hanx-games.itch.io/yardshift-industrial-3d-asset-pack/purchase",
-      "bundleIds": [],
-      "bundleRefs": [],
+      "bundleIds": [
+        "238512",
+        "238512"
+      ],
+      "bundleRefs": [
+        {
+          "id": "238512",
+          "path": "winter-sale-2026"
+        },
+        {
+          "id": "238512",
+          "path": "winter-sale-2026"
+        }
+      ],
       "cover": {
         "src": "/img/assets/yardshift-industrial-3d-asset-pack/c3d9f55818.webp",
         "sm": "/img/assets/yardshift-industrial-3d-asset-pack/c3d9f55818-sm.webp",
@@ -1190,33 +1208,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$1.16",
-      "priceValue": 1.16,
+      "price": "$0.64",
+      "priceValue": 0.64,
       "originalPrice": "$1.29",
       "originalPriceValue": 1.29,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:18:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-rpg-items-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-rpg-items-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -1313,33 +1331,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$1.16",
-      "priceValue": 1.16,
+      "price": "$0.64",
+      "priceValue": 0.64,
       "originalPrice": "$1.29",
       "originalPriceValue": 1.29,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:18:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-medieval-town-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-medieval-town-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -1432,33 +1450,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$1.16",
-      "priceValue": 1.16,
+      "price": "$0.64",
+      "priceValue": 0.64,
       "originalPrice": "$1.29",
       "originalPriceValue": 1.29,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:19:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-dungeon-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-dungeon-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -1521,7 +1539,7 @@
       "itchTitle": "3D Pixel Farm & Village Pack - HanX Assets",
       "headline": "🚜 Pixel Farm & Village Pack — 108 game-ready 3D pixel art models",
       "shortDescription": "Cozy 3D pixel art farm and village: barn, crops in 3 stages, animals, tools and villagers.",
-      "descriptionHtml": "<h3>🚜 Pixel Farm &amp; Village Pack &mdash; 108 game-ready 3D pixel art models</h3>\r\n<p>Bring a cozy countryside to your game: a red barn, farmhouse, cottages, silo and a windmill with a separate spinning rotor, eight crops in three growth stages, seamless 4 m ground tiles, fences, 16 animal poses, a vintage tractor and villagers (4 rigged, 7 posed). Every model is <strong>low poly with crisp pixel-art textures</strong> at a consistent <strong>16 pixels per meter</strong>, so all HanX Pixel packs share the same look and scale and mix seamlessly.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Buildings (15):</strong> Building Barn, Building Farmhouse, Building Cottage Thatch, Building Cottage Tile, Building Silo, Building Windmill, Building Windmill Tower, Building Windmill Sails, Building Chicken Coop, Building Stable, Building Hay Shed, Building Greenhouse, Building Well, Building Market Stall, Building Tool Shed</li>\r\n<li><strong>Crops (24):</strong> Crop Wheat Sprout, Crop Wheat Growing, Crop Wheat Ripe, Crop Corn Sprout, Crop Corn Growing, Crop Corn Ripe, Crop Carrot Sprout, Crop Carrot Growing, Crop Carrot Ripe, Crop Pumpkin Sprout, Crop Pumpkin Growing, Crop Pumpkin Ripe, Crop Cabbage Sprout, Crop Cabbage Growing, Crop Cabbage Ripe, Crop Tomato Sprout, Crop Tomato Growing, Crop Tomato Ripe, Crop Sunflower Sprout, Crop Sunflower Growing, Crop Sunflower Ripe, Crop Potato Sprout, Crop Potato Growing, Crop Potato Ripe</li>\r\n<li><strong>Produce (4):</strong> Produce Apple Crate, Produce Vegetable Basket, Produce Pumpkin, Produce Grain Sack</li>\r\n<li><strong>Ground (7):</strong> Ground Grass, Ground Path, Ground Path Corner, Ground Tilled, Ground Tilled Watered, Ground Crop Rows, Ground Pond</li>\r\n<li><strong>Fences (6):</strong> Fence Wood, Fence Wood Corner, Fence Wood Gate, Fence Picket, Fence Stone Wall, Fence Hedge</li>\r\n<li><strong>Animals (16):</strong> Animal Cow, Animal Cow Graze, Animal Pig, Animal Pig Lie, Animal Chicken, Animal Chicken Peck, Animal Sheep, Animal Sheep Graze, Animal Horse, Animal Horse Graze, Animal Duck, Animal Duck Swim, Animal Dog, Animal Dog Sit, Animal Cat Sit, Animal Cat Sleep</li>\r\n<li><strong>Vehicles (3):</strong> Vehicle Tractor, Vehicle Hay Wagon, Vehicle Wheelbarrow</li>\r\n<li><strong>Props (13):</strong> Prop Hay Bale, Prop Hay Bale Round, Prop Hay Bale Stack, Prop Scarecrow, Prop Trough, Prop Milk Can, Prop Barrel, Prop Crate, Prop Beehive, Prop Bench, Prop Mailbox, Prop Signpost, Prop Water Pump</li>\r\n<li><strong>Tools (4):</strong> Tool Pitchfork, Tool Shovel, Tool Hoe, Tool Watering Can</li>\r\n<li><strong>Nature (5):</strong> Nature Tree Apple, Nature Tree Oak, Nature Tree Pine, Nature Bush, Nature Flowers</li>\r\n<li><strong>Characters (4):</strong> Char Farmer, Char Farmer Woman, Char Child, Char Elder</li>\r\n<li><strong>Posed Characters (7):</strong> Char Farmer Walk, Char Farmer Carry Hoe, Char Farmer Woman Basket, Char Farmer Woman Watering, Char Child Wave, Char Child Run, Char Elder Sit</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ</strong> + <strong>Blender .blend</strong> (all models marked as Assets for the Asset Browser)</li>\r\n<li>Real-world scale in meters (16 px = 1 m), pivot at the base, clean English names</li>\r\n<li>Super light: 10–390 triangles per model &mdash; great for mobile, web and big scenes</li>\r\n<li>Each model has its own small PNG texture (16×16 up to 512×512), made for nearest-neighbor filtering; lamps, screens and fire glow via emission maps</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts, sizes and engine import tips</li>\r\n<li><strong>4 rigged villagers</strong> (21-bone humanoid, Unity Humanoid / Godot BoneMap names, T-pose) + 7 posed</li>\r\n<li>Windmill with a separate rotor (Windmill_Sails) for spinning animation</li>\r\n<li>8 crops in 3 growth stages, centered on 1 m plots; seamless 4 m ground tiles</li>\r\n</ul>\r\n<h3>🧩 The HanX Pixel series</h3>\r\n<p>Same pixel density, same scale, same grid:\r\n<a rel=\"noopener\" href=\"/assets/3d-pixel-rpg-items-pack/\">RPG Items</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-dungeon-pack/\">Dungeon</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-city-pack/\">City</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-swat-pack/\">SWAT</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-nature-pack/\">Nature</a> · <strong>Farm &amp; Village</strong> · <a rel=\"noopener\" href=\"/assets/3d-pixel-medieval-town-pack/\">Medieval Town</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-home-interior-pack/\">Home Interior</a></p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/3d-pixel-farm-village-pack/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">gameassets.tr</a></p>",
+      "descriptionHtml": "<h3>🚜 Pixel Farm &amp; Village Pack &mdash; 108 game-ready 3D pixel art models</h3>\r\n<p>Bring a cozy countryside to your game: a red barn, farmhouse, cottages, silo and a windmill with a separate spinning rotor, eight crops in three growth stages, seamless 4 m ground tiles, fences, 16 animal poses, a vintage tractor and villagers (4 rigged, 7 posed). Every model is <strong>low poly with crisp pixel-art textures</strong> at a consistent <strong>16 pixels per meter</strong>, so all HanX Pixel packs share the same look and scale and mix seamlessly.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Buildings (15):</strong> Building Barn, Building Farmhouse, Building Cottage Thatch, Building Cottage Tile, Building Silo, Building Windmill, Building Windmill Tower, Building Windmill Sails, Building Chicken Coop, Building Stable, Building Hay Shed, Building Greenhouse, Building Well, Building Market Stall, Building Tool Shed</li>\r\n<li><strong>Crops (24):</strong> Crop Wheat Sprout, Crop Wheat Growing, Crop Wheat Ripe, Crop Corn Sprout, Crop Corn Growing, Crop Corn Ripe, Crop Carrot Sprout, Crop Carrot Growing, Crop Carrot Ripe, Crop Pumpkin Sprout, Crop Pumpkin Growing, Crop Pumpkin Ripe, Crop Cabbage Sprout, Crop Cabbage Growing, Crop Cabbage Ripe, Crop Tomato Sprout, Crop Tomato Growing, Crop Tomato Ripe, Crop Sunflower Sprout, Crop Sunflower Growing, Crop Sunflower Ripe, Crop Potato Sprout, Crop Potato Growing, Crop Potato Ripe</li>\r\n<li><strong>Produce (4):</strong> Produce Apple Crate, Produce Vegetable Basket, Produce Pumpkin, Produce Grain Sack</li>\r\n<li><strong>Ground (7):</strong> Ground Grass, Ground Path, Ground Path Corner, Ground Tilled, Ground Tilled Watered, Ground Crop Rows, Ground Pond</li>\r\n<li><strong>Fences (6):</strong> Fence Wood, Fence Wood Corner, Fence Wood Gate, Fence Picket, Fence Stone Wall, Fence Hedge</li>\r\n<li><strong>Animals (16):</strong> Animal Cow, Animal Cow Graze, Animal Pig, Animal Pig Lie, Animal Chicken, Animal Chicken Peck, Animal Sheep, Animal Sheep Graze, Animal Horse, Animal Horse Graze, Animal Duck, Animal Duck Swim, Animal Dog, Animal Dog Sit, Animal Cat Sit, Animal Cat Sleep</li>\r\n<li><strong>Vehicles (3):</strong> Vehicle Tractor, Vehicle Hay Wagon, Vehicle Wheelbarrow</li>\r\n<li><strong>Props (13):</strong> Prop Hay Bale, Prop Hay Bale Round, Prop Hay Bale Stack, Prop Scarecrow, Prop Trough, Prop Milk Can, Prop Barrel, Prop Crate, Prop Beehive, Prop Bench, Prop Mailbox, Prop Signpost, Prop Water Pump</li>\r\n<li><strong>Tools (4):</strong> Tool Pitchfork, Tool Shovel, Tool Hoe, Tool Watering Can</li>\r\n<li><strong>Nature (5):</strong> Nature Tree Apple, Nature Tree Oak, Nature Tree Pine, Nature Bush, Nature Flowers</li>\r\n<li><strong>Characters (4):</strong> Char Farmer, Char Farmer Woman, Char Child, Char Elder</li>\r\n<li><strong>Posed Characters (7):</strong> Char Farmer Walk, Char Farmer Carry Hoe, Char Farmer Woman Basket, Char Farmer Woman Watering, Char Child Wave, Char Child Run, Char Elder Sit</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ</strong> + <strong>Blender .blend</strong> (all models marked as Assets for the Asset Browser)</li>\r\n<li>Real-world scale in meters (16 px = 1 m), pivot at the base, clean English names</li>\r\n<li>Super light: 10–390 triangles per model &mdash; great for mobile, web and big scenes</li>\r\n<li>Each model has its own small PNG texture (16×16 up to 512×512), made for nearest-neighbor filtering; lamps, screens and fire glow via emission maps</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts, sizes and engine import tips</li>\r\n<li><strong>4 rigged villagers</strong> (21-bone humanoid, Unity Humanoid / Godot BoneMap names, T-pose) + 7 posed</li>\r\n<li>Windmill with a separate rotor (Windmill_Sails) for spinning animation</li>\r\n<li>8 crops in 3 growth stages, centered on 1 m plots; seamless 4 m ground tiles</li>\r\n</ul>\r\n<h3>🧩 The HanX Pixel series</h3>\r\n<p>Same pixel density, same scale, same grid:\r\n<a rel=\"noopener\" href=\"/assets/3d-pixel-rpg-items-pack/\">RPG Items</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-dungeon-pack/\">Dungeon</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-city-pack/\">City</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-swat-pack/\">SWAT</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-nature-pack/\">Nature</a> · <strong>Farm &amp; Village</strong> · <a rel=\"noopener\" href=\"/assets/3d-pixel-medieval-town-pack/\">Medieval Town</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-home-interior-pack/\">Home Interior</a></p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/3d-pixel-farm-village-pack/\" referrerpolicy=\"origin\" rel=\"nofollow noopener\">gameassets.tr</a></p>",
       "series": "3d-pixel",
       "modelCount": 108,
       "triangles": {
@@ -1555,33 +1573,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$1.07",
-      "priceValue": 1.07,
+      "price": "$0.59",
+      "priceValue": 0.59,
       "originalPrice": "$1.19",
       "originalPriceValue": 1.19,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:19:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-farm-village-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-farm-village-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -1674,33 +1692,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$1.34",
-      "priceValue": 1.34,
+      "price": "$0.74",
+      "priceValue": 0.74,
       "originalPrice": "$1.49",
       "originalPriceValue": 1.49,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:19:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-swat-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-swat-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -1789,33 +1807,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$1.16",
-      "priceValue": 1.16,
+      "price": "$0.64",
+      "priceValue": 0.64,
       "originalPrice": "$1.29",
       "originalPriceValue": 1.29,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:20:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-city-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-city-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -1874,7 +1892,7 @@
       "itchTitle": "3D Pixel Home Interior Pack - HanX Assets",
       "headline": "🛋️ Pixel Home Interior Pack — 94 game-ready 3D pixel art models",
       "shortDescription": "Cozy 3D pixel art home interior: furniture for every room, decor, pets and residents.",
-      "descriptionHtml": "<h3>🛋️ Pixel Home Interior Pack &mdash; 94 game-ready 3D pixel art models</h3>\r\n<p>Build cozy homes in crisp 3D pixel art: a modular room kit on a 4 m grid (floors, wallpapered walls, windows with curtains, doors and cut-away walls) plus 75+ pieces of furniture and decor for the living room, bedroom, kitchen, bathroom and laundry. Houseplants, a cat and a dog, and rigged residents with sitting, gaming, reading and sleeping poses bring every room to life &mdash; perfect for life-sim, room-decoration and dollhouse games. Every model is <strong>low poly with crisp pixel-art textures</strong> at a consistent <strong>16 pixels per meter</strong>, so all HanX Pixel packs share the same look and scale and mix seamlessly.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Room Kit (19):</strong> Floor Wood, Floor Parquet, Floor Tile Checker, Floor Tile Bath, Floor Carpet, Wall Plain, Wall Stripes, Wall Floral, Wall Tiled, Wall Brick, Wall Window, Wall Window Curtains, Wall Window Stripes, Wall Door, Wall Doorway, Wall Low, Wall Low Doorway, Wall Corner, Wall Corner Low</li>\r\n<li><strong>Living Room (13):</strong> Sofa Rose, Sofa Teal, Armchair, Coffee Table, Side Table, TV, TV Stand, Bookshelf, Fireplace, Floor Lamp, Table Lamp, Game Console, Speaker</li>\r\n<li><strong>Bedroom (13):</strong> Bed Single, Bed Double, Bunk Bed, Wardrobe, Dresser, Nightstand, Desk, Office Chair, PC Setup, Mirror Standing, Clothes Rack, Toy Box, Plush Bear</li>\r\n<li><strong>Kitchen &amp; Dining (15):</strong> Kitchen Counter, Kitchen Counter Corner, Kitchen Sink, Stove Oven, Fridge, Microwave, Kitchen Wall Cabinet, Dining Table, Dining Chair, Bar Stool, Fruit Bowl, Cooking Pot, Kettle, Coffee Machine, Trash Can</li>\r\n<li><strong>Bathroom &amp; Laundry (7):</strong> Bathtub, Shower, Toilet, Vanity Sink, Towel Rack, Washing Machine, Laundry Basket</li>\r\n<li><strong>Decor (8):</strong> Rug Large, Rug Round, Painting Landscape, Painting Abstract, Wall Clock, Wall Shelf, Vase Flowers, Candles</li>\r\n<li><strong>Pets &amp; Plants (10):</strong> Plant Monstera, Plant Snake, Plant Cactus, Plant Succulent, Pet Bed, Aquarium, Cat Sitting, Cat Sleeping, Dog Standing, Dog Sitting</li>\r\n<li><strong>Characters (9):</strong> Char Woman, Char Man, Char Grandma, Char Woman Sit, Char Woman Mug, Char Man Wave, Char Man Game, Char Man Sleep, Char Grandma Read</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ</strong> + <strong>Blender .blend</strong> (all models marked as Assets for the Asset Browser)</li>\r\n<li>Real-world scale in meters (16 px = 1 m), pivot at the base, clean English names</li>\r\n<li>Super light: 10–286 triangles per model &mdash; great for mobile, web and big scenes</li>\r\n<li>Each model has its own small PNG texture (16×16 up to 128×128), made for nearest-neighbor filtering; lamps, screens and fire glow via emission maps</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts, sizes and engine import tips</li>\r\n<li>Modular room kit: walls snap on a 4 m grid, 3 m high; low cut-away walls for dollhouse views</li>\r\n<li>Seats are built for the included sitting poses (seat height 0.31 m)</li>\r\n<li>3 rigged residents (21-bone humanoid) + 6 posed: sitting, gaming, reading, holding a mug, waving, sleeping</li>\r\n</ul>\r\n<h3>🧩 The HanX Pixel series</h3>\r\n<p>Same pixel density, same scale, same grid:\r\n<a rel=\"noopener\" href=\"/assets/3d-pixel-rpg-items-pack/\">RPG Items</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-dungeon-pack/\">Dungeon</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-city-pack/\">City</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-swat-pack/\">SWAT</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-nature-pack/\">Nature</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-farm-village-pack/\">Farm &amp; Village</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-medieval-town-pack/\">Medieval Town</a> · <strong>Home Interior</strong></p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/3d-pixel-home-interior-pack/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">gameassets.tr</a></p>",
+      "descriptionHtml": "<h3>🛋️ Pixel Home Interior Pack &mdash; 94 game-ready 3D pixel art models</h3>\r\n<p>Build cozy homes in crisp 3D pixel art: a modular room kit on a 4 m grid (floors, wallpapered walls, windows with curtains, doors and cut-away walls) plus 75+ pieces of furniture and decor for the living room, bedroom, kitchen, bathroom and laundry. Houseplants, a cat and a dog, and rigged residents with sitting, gaming, reading and sleeping poses bring every room to life &mdash; perfect for life-sim, room-decoration and dollhouse games. Every model is <strong>low poly with crisp pixel-art textures</strong> at a consistent <strong>16 pixels per meter</strong>, so all HanX Pixel packs share the same look and scale and mix seamlessly.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Room Kit (19):</strong> Floor Wood, Floor Parquet, Floor Tile Checker, Floor Tile Bath, Floor Carpet, Wall Plain, Wall Stripes, Wall Floral, Wall Tiled, Wall Brick, Wall Window, Wall Window Curtains, Wall Window Stripes, Wall Door, Wall Doorway, Wall Low, Wall Low Doorway, Wall Corner, Wall Corner Low</li>\r\n<li><strong>Living Room (13):</strong> Sofa Rose, Sofa Teal, Armchair, Coffee Table, Side Table, TV, TV Stand, Bookshelf, Fireplace, Floor Lamp, Table Lamp, Game Console, Speaker</li>\r\n<li><strong>Bedroom (13):</strong> Bed Single, Bed Double, Bunk Bed, Wardrobe, Dresser, Nightstand, Desk, Office Chair, PC Setup, Mirror Standing, Clothes Rack, Toy Box, Plush Bear</li>\r\n<li><strong>Kitchen &amp; Dining (15):</strong> Kitchen Counter, Kitchen Counter Corner, Kitchen Sink, Stove Oven, Fridge, Microwave, Kitchen Wall Cabinet, Dining Table, Dining Chair, Bar Stool, Fruit Bowl, Cooking Pot, Kettle, Coffee Machine, Trash Can</li>\r\n<li><strong>Bathroom &amp; Laundry (7):</strong> Bathtub, Shower, Toilet, Vanity Sink, Towel Rack, Washing Machine, Laundry Basket</li>\r\n<li><strong>Decor (8):</strong> Rug Large, Rug Round, Painting Landscape, Painting Abstract, Wall Clock, Wall Shelf, Vase Flowers, Candles</li>\r\n<li><strong>Pets &amp; Plants (10):</strong> Plant Monstera, Plant Snake, Plant Cactus, Plant Succulent, Pet Bed, Aquarium, Cat Sitting, Cat Sleeping, Dog Standing, Dog Sitting</li>\r\n<li><strong>Characters (9):</strong> Char Woman, Char Man, Char Grandma, Char Woman Sit, Char Woman Mug, Char Man Wave, Char Man Game, Char Man Sleep, Char Grandma Read</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ</strong> + <strong>Blender .blend</strong> (all models marked as Assets for the Asset Browser)</li>\r\n<li>Real-world scale in meters (16 px = 1 m), pivot at the base, clean English names</li>\r\n<li>Super light: 10–286 triangles per model &mdash; great for mobile, web and big scenes</li>\r\n<li>Each model has its own small PNG texture (16×16 up to 128×128), made for nearest-neighbor filtering; lamps, screens and fire glow via emission maps</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts, sizes and engine import tips</li>\r\n<li>Modular room kit: walls snap on a 4 m grid, 3 m high; low cut-away walls for dollhouse views</li>\r\n<li>Seats are built for the included sitting poses (seat height 0.31 m)</li>\r\n<li>3 rigged residents (21-bone humanoid) + 6 posed: sitting, gaming, reading, holding a mug, waving, sleeping</li>\r\n</ul>\r\n<h3>🧩 The HanX Pixel series</h3>\r\n<p>Same pixel density, same scale, same grid:\r\n<a rel=\"noopener\" href=\"/assets/3d-pixel-rpg-items-pack/\">RPG Items</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-dungeon-pack/\">Dungeon</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-city-pack/\">City</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-swat-pack/\">SWAT</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-nature-pack/\">Nature</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-farm-village-pack/\">Farm &amp; Village</a> · <a rel=\"noopener\" href=\"/assets/3d-pixel-medieval-town-pack/\">Medieval Town</a> · <strong>Home Interior</strong></p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/3d-pixel-home-interior-pack/\" referrerpolicy=\"origin\" rel=\"nofollow noopener\">gameassets.tr</a></p>",
       "series": "3d-pixel",
       "modelCount": 94,
       "triangles": {
@@ -1908,33 +1926,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$1.07",
-      "priceValue": 1.07,
+      "price": "$0.59",
+      "priceValue": 0.59,
       "originalPrice": "$1.19",
       "originalPriceValue": 1.19,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:20:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-home-interior-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-home-interior-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2027,33 +2045,33 @@
         "BLEND",
         "PNG"
       ],
-      "price": "$0.90",
-      "priceValue": 0.9,
+      "price": "$0.50",
+      "priceValue": 0.5,
       "originalPrice": "$1.00",
       "originalPriceValue": 1,
       "sale": {
-        "id": "215986",
-        "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-        "rate": 10,
-        "ends": "2027-02-04T20:59:00.000Z",
-        "starts": "2026-11-04T20:09:00.000Z"
+        "id": "238512",
+        "title": "Winter Sale 2026",
+        "rate": 50,
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:20:00.000Z",
       "url": "https://hanx-games.itch.io/3d-pixel-nature-pack",
       "buyUrl": "https://hanx-games.itch.io/3d-pixel-nature-pack/purchase",
       "bundleIds": [
-        "215986",
-        "215986"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "215986",
-          "path": "hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2142,11 +2160,11 @@
       "originalPrice": "$2.99",
       "originalPriceValue": 2.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:21:00.000Z",
@@ -2260,28 +2278,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:21:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-city-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-city-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2374,28 +2392,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:21:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-shop-market-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-shop-market-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2480,28 +2498,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:21:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-construction-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-construction-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2560,7 +2578,7 @@
       "itchTitle": "Low Poly Halloween Village Pack - HanX Assets",
       "headline": "🌽 Low Poly Halloween Village Pack — 34 game-ready models",
       "shortDescription": "34 low poly haunted farm models: jack-o'-lantern barn, bat-sail windmill, monster silo, scarecrows and a corn maze.",
-      "descriptionHtml": "<h3>🌽 Low Poly Halloween Village Pack &mdash; 34 game-ready models</h3>\r\n<p>Turn the countryside into a haunted farm: a red barn with a giant jack-o&#x27;-lantern face and a monster-mouth door, a windmill with bat-wing sails and an eyeball hub, a farmhouse crowned by a witch hat, a silo that grins with fangs and tentacles, a zombie chicken coop and a tentacle outhouse &mdash; plus a skeleton-driven tractor, pumpkin trailers, coffin carts, three scarecrows, ghost bees, slime troughs, corn-maze walls, pumpkin fields, farm fences, eyeball trees and modular dirt-road tiles. All models share <strong>one material and one palette texture</strong>, so a whole scene can be batched into a single draw call &mdash; and every HanX Halloween pack mixes with the others.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Farm Buildings (6):</strong> Barn Jack-o&#x27;-Lantern, Windmill Bat Sails, Farmhouse Witch Roof, Chicken Coop Zombie, Outhouse Tentacle, Silo Monster</li>\r\n<li><strong>Farm Props (11):</strong> Tractor Haunted, Trailer Pumpkins, Cart Coffins, Haystack Monster, Hay Bale Pyramid, Beehive Ghost Bees, Water Trough Slime, Firewood Skulls, Milk Cans Potion, Lantern Pole Jack-o&#x27;-Lantern, Signpost Haunted Farm</li>\r\n<li><strong>Scarecrows &amp; Creatures (4):</strong> Scarecrow Pumpkin Head, Scarecrow Skeleton, Scarecrow Witch, Chicken Zombie</li>\r\n<li><strong>Fields &amp; Corn Maze (4):</strong> Corn Maze Wall Straight, Corn Maze Wall Corner, Corn Maze Entrance, Pumpkin Field Row</li>\r\n<li><strong>Fences (2):</strong> Fence Farm Rail, Fence Farm Gate</li>\r\n<li><strong>Nature (2):</strong> Tree Orchard Eyeballs, Tree Barren Bats</li>\r\n<li><strong>Ground (5):</strong> Ground Farm Grass, Ground Farm Field, Ground Farm Road Straight, Ground Farm Road Corner, Ground Farm Road T</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ + Blender .blend</strong> (all models marked as Assets for the Asset Browser, with catalogs)</li>\r\n<li>Real-world scale in meters, pivot at the base, clean English names</li>\r\n<li>Low poly: 192–5,002 triangles per model</li>\r\n<li>One 1024×1024 palette texture + roughness/metal and emission maps (windows, eyes, lanterns and slime glow)</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts and sizes</li>\r\n</ul>\r\n<h3>🧩 The HanX Halloween series</h3>\r\n<p>Same palette, same scale, same 8 m grid: Neighborhood · School · Gas Station · Hospital · City · <strong>Village</strong> · Shop &amp; Market · Park &amp; Nature · Traffic · Construction. Get them all in the <strong>HanX Halloween Bundle</strong>.</p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/low-poly-halloween-village-pack/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">gameassets.tr</a></p>",
+      "descriptionHtml": "<h3>🌽 Low Poly Halloween Village Pack &mdash; 34 game-ready models</h3>\r\n<p>Turn the countryside into a haunted farm: a red barn with a giant jack-o&#x27;-lantern face and a monster-mouth door, a windmill with bat-wing sails and an eyeball hub, a farmhouse crowned by a witch hat, a silo that grins with fangs and tentacles, a zombie chicken coop and a tentacle outhouse &mdash; plus a skeleton-driven tractor, pumpkin trailers, coffin carts, three scarecrows, ghost bees, slime troughs, corn-maze walls, pumpkin fields, farm fences, eyeball trees and modular dirt-road tiles. All models share <strong>one material and one palette texture</strong>, so a whole scene can be batched into a single draw call &mdash; and every HanX Halloween pack mixes with the others.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Farm Buildings (6):</strong> Barn Jack-o&#x27;-Lantern, Windmill Bat Sails, Farmhouse Witch Roof, Chicken Coop Zombie, Outhouse Tentacle, Silo Monster</li>\r\n<li><strong>Farm Props (11):</strong> Tractor Haunted, Trailer Pumpkins, Cart Coffins, Haystack Monster, Hay Bale Pyramid, Beehive Ghost Bees, Water Trough Slime, Firewood Skulls, Milk Cans Potion, Lantern Pole Jack-o&#x27;-Lantern, Signpost Haunted Farm</li>\r\n<li><strong>Scarecrows &amp; Creatures (4):</strong> Scarecrow Pumpkin Head, Scarecrow Skeleton, Scarecrow Witch, Chicken Zombie</li>\r\n<li><strong>Fields &amp; Corn Maze (4):</strong> Corn Maze Wall Straight, Corn Maze Wall Corner, Corn Maze Entrance, Pumpkin Field Row</li>\r\n<li><strong>Fences (2):</strong> Fence Farm Rail, Fence Farm Gate</li>\r\n<li><strong>Nature (2):</strong> Tree Orchard Eyeballs, Tree Barren Bats</li>\r\n<li><strong>Ground (5):</strong> Ground Farm Grass, Ground Farm Field, Ground Farm Road Straight, Ground Farm Road Corner, Ground Farm Road T</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ + Blender .blend</strong> (all models marked as Assets for the Asset Browser, with catalogs)</li>\r\n<li>Real-world scale in meters, pivot at the base, clean English names</li>\r\n<li>Low poly: 192–5,002 triangles per model</li>\r\n<li>One 1024×1024 palette texture + roughness/metal and emission maps (windows, eyes, lanterns and slime glow)</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts and sizes</li>\r\n</ul>\r\n<h3>🧩 The HanX Halloween series</h3>\r\n<p>Same palette, same scale, same 8 m grid: Neighborhood · School · Gas Station · Hospital · City · <strong>Village</strong> · Shop &amp; Market · Park &amp; Nature · Traffic · Construction. Get them all in the <strong>HanX Halloween Bundle</strong>.</p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/low-poly-halloween-village-pack/\" referrerpolicy=\"origin\" rel=\"nofollow noopener\">gameassets.tr</a></p>",
       "series": "halloween",
       "modelCount": 34,
       "triangles": {
@@ -2598,28 +2616,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:22:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-village-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-village-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2708,28 +2726,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:22:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-school-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-school-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2822,28 +2840,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:22:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-hospital-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-hospital-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -2936,28 +2954,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:22:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-gas-station-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-gas-station-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -3012,7 +3030,7 @@
       "itchTitle": "Low Poly Halloween Traffic Pack - HanX Assets",
       "headline": "🚦 Low Poly Halloween Traffic Pack — 37 game-ready models",
       "shortDescription": "Haunted Highway: modular roads, a hearse, ghost bus, monster truck, eyeball traffic lights and spooky signs.",
-      "descriptionHtml": "<h3>🚦 Low Poly Halloween Traffic Pack &mdash; 37 game-ready models</h3>\r\n<p>Pave a haunted highway: modular 8 m roads with a crosswalk made of bones, a hearse with a coffin on the roof, a floating ghost bus, a monster truck with tentacles in the bed, a pumpkin carriage, a BOO-LICE car with a bat siren, a skeleton taxi and an I SCREAM van &mdash; plus eyeball traffic lights, ZOMBIE XING and 666 speed signs, candy-corn cones, a coffin bus stop and a fire hydrant with fangs. Road surface at height 0, sidewalks raised 10 cm. All models share <strong>one material and one palette texture</strong>, so a whole scene can be batched into a single draw call &mdash; and every HanX Halloween pack mixes with the others.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Vehicles (7):</strong> Hearse Haunted, Ghost Bus, Monster Truck, Pumpkin Carriage, Police Car Bat Siren, Taxi Skeleton Driver, Ice Scream Van</li>\r\n<li><strong>Roads (7):</strong> Road Straight, Road Corner, Road T Junction, Road Crossroad, Road Crosswalk Bones, Road Dead End, Sidewalk Plaza</li>\r\n<li><strong>Signals &amp; Signs (7):</strong> Traffic Light Eyeball, Traffic Light Arm, Sign Zombie Xing, Sign Stop Bitten, Sign Speed Limit 666, Sign Dead End, Sign Street Names</li>\r\n<li><strong>Street Props (11):</strong> Traffic Cone Candy Corn, Barrier Road Closed, Bus Shelter Coffin, Manhole Tentacle, Hydrant Fanged, Street Lamp Haunted, Parking Meter Skull, Newspaper Box Daily Ghoul, Speed Bump Bones, Traffic Drum Pumpkin, Guardrail Bones</li>\r\n<li><strong>Halloween Extras (5):</strong> Tree Dead Large, Tree Autumn Orange, Bush Autumn, Jack-o&#x27;-Lantern Happy, Pumpkin Pile</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ + Blender .blend</strong> (all models marked as Assets for the Asset Browser, with catalogs)</li>\r\n<li>Real-world scale in meters, pivot at the base, clean English names</li>\r\n<li>Low poly: 80–3,086 triangles per model</li>\r\n<li>One 1024×1024 palette texture + roughness/metal and emission maps (windows, eyes, lanterns and slime glow)</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts and sizes</li>\r\n</ul>\r\n<h3>🧩 The HanX Halloween series</h3>\r\n<p>Same palette, same scale, same 8 m grid: Neighborhood · School · Gas Station · Hospital · City · Village · Shop &amp; Market · Park &amp; Nature · <strong>Traffic</strong> · Construction. Get them all in the <strong>HanX Halloween Bundle</strong>.</p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/low-poly-halloween-traffic-pack/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">gameassets.tr</a></p>",
+      "descriptionHtml": "<h3>🚦 Low Poly Halloween Traffic Pack &mdash; 37 game-ready models</h3>\r\n<p>Pave a haunted highway: modular 8 m roads with a crosswalk made of bones, a hearse with a coffin on the roof, a floating ghost bus, a monster truck with tentacles in the bed, a pumpkin carriage, a BOO-LICE car with a bat siren, a skeleton taxi and an I SCREAM van &mdash; plus eyeball traffic lights, ZOMBIE XING and 666 speed signs, candy-corn cones, a coffin bus stop and a fire hydrant with fangs. Road surface at height 0, sidewalks raised 10 cm. All models share <strong>one material and one palette texture</strong>, so a whole scene can be batched into a single draw call &mdash; and every HanX Halloween pack mixes with the others.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Vehicles (7):</strong> Hearse Haunted, Ghost Bus, Monster Truck, Pumpkin Carriage, Police Car Bat Siren, Taxi Skeleton Driver, Ice Scream Van</li>\r\n<li><strong>Roads (7):</strong> Road Straight, Road Corner, Road T Junction, Road Crossroad, Road Crosswalk Bones, Road Dead End, Sidewalk Plaza</li>\r\n<li><strong>Signals &amp; Signs (7):</strong> Traffic Light Eyeball, Traffic Light Arm, Sign Zombie Xing, Sign Stop Bitten, Sign Speed Limit 666, Sign Dead End, Sign Street Names</li>\r\n<li><strong>Street Props (11):</strong> Traffic Cone Candy Corn, Barrier Road Closed, Bus Shelter Coffin, Manhole Tentacle, Hydrant Fanged, Street Lamp Haunted, Parking Meter Skull, Newspaper Box Daily Ghoul, Speed Bump Bones, Traffic Drum Pumpkin, Guardrail Bones</li>\r\n<li><strong>Halloween Extras (5):</strong> Tree Dead Large, Tree Autumn Orange, Bush Autumn, Jack-o&#x27;-Lantern Happy, Pumpkin Pile</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ + Blender .blend</strong> (all models marked as Assets for the Asset Browser, with catalogs)</li>\r\n<li>Real-world scale in meters, pivot at the base, clean English names</li>\r\n<li>Low poly: 80–3,086 triangles per model</li>\r\n<li>One 1024×1024 palette texture + roughness/metal and emission maps (windows, eyes, lanterns and slime glow)</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts and sizes</li>\r\n</ul>\r\n<h3>🧩 The HanX Halloween series</h3>\r\n<p>Same palette, same scale, same 8 m grid: Neighborhood · School · Gas Station · Hospital · City · Village · Shop &amp; Market · Park &amp; Nature · <strong>Traffic</strong> · Construction. Get them all in the <strong>HanX Halloween Bundle</strong>.</p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/low-poly-halloween-traffic-pack/\" referrerpolicy=\"origin\" rel=\"nofollow noopener\">gameassets.tr</a></p>",
       "series": "halloween",
       "modelCount": 37,
       "triangles": {
@@ -3050,28 +3068,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:23:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-traffic-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-traffic-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -3160,28 +3178,28 @@
       "originalPrice": "$1.99",
       "originalPriceValue": 1.99,
       "sale": {
-        "id": "238516",
-        "title": "Halloween Asset Packs — 50% Off",
+        "id": "238512",
+        "title": "Winter Sale 2026",
         "rate": 50,
-        "ends": "2026-12-17T18:00:00.000Z",
-        "starts": "2026-12-15T19:57:00.000Z"
+        "ends": "2027-01-05T18:00:00.000Z",
+        "starts": "2026-12-17T18:00:00.000Z"
       },
       "published": null,
       "updated": "2026-11-21T19:23:00.000Z",
       "url": "https://hanx-games.itch.io/low-poly-halloween-park-nature-pack",
       "buyUrl": "https://hanx-games.itch.io/low-poly-halloween-park-nature-pack/purchase",
       "bundleIds": [
-        "238516",
-        "238516"
+        "238512",
+        "238512"
       ],
       "bundleRefs": [
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         },
         {
-          "id": "238516",
-          "path": "halloween-asset-packs-50-off"
+          "id": "238512",
+          "path": "winter-sale-2026"
         }
       ],
       "cover": {
@@ -4157,7 +4175,7 @@
       "itchTitle": "Low Poly Christmas Hospital Pack - HanX Assets",
       "headline": "🎄 Low Poly Christmas Hospital Pack — 35 game-ready models",
       "shortDescription": "35 low poly Christmas hospital models: St. Nick's Hospital, reindeer ambulance, festive patients and snowy tiles.",
-      "descriptionHtml": "<h3>🎄 Low Poly Christmas Hospital Pack &mdash; 35 game-ready models</h3>\r\n<p>Welcome to St. Nick&#x27;s Hospital: a three-storey hospital wrapped like a giant present, with a gold ribbon, a huge bow and a candy-cane cross on the snowy roof, and Santa stuck upside down in the air vent. The ER has candy-cane columns and a glowing canopy, the ambulance has antlers and a red nose, and Santa&#x27;s sleigh lands on the helipad. There is a toy repair ward, an igloo first-aid clinic, a snowman on a stretcher, an elf in a hospital bed, a gift-wrapped wheelchair, an IV pole hung with ornaments, candy-cane crutches, a gingerbread first-aid kit, a hot cocoa machine, a candy medicine cabinet and modular snowy tiles. All models share <strong>one material and one palette texture</strong>, so a whole scene can be batched into a single draw call &mdash; and every HanX Christmas pack mixes with the others.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Buildings (5):</strong> St. Nick&#x27;s Hospital, Emergency Room Entrance, Toy Repair Ward, Igloo First-Aid Clinic, Sleigh Helipad</li>\r\n<li><strong>Vehicles (3):</strong> Reindeer Ambulance, Paramedic Snowmobile, Ambulance Sleigh</li>\r\n<li><strong>Patients &amp; Equipment (12):</strong> Stretcher with Snowman Patient, Gift-Wrapped Wheelchair, IV Pole with Ornaments, Candy Cane Crutches, Gingerbread First-Aid Kit, Hot Cocoa Machine, Hospital Bed with Elf Patient, Candy Medicine Cabinet, Bandaged Nutcracker, Teddy Bear Patient, Peppermint Oxygen Tanks, Giant Freezing Thermometer</li>\r\n<li><strong>Exterior Props (8):</strong> Snowy Hospital Bench, Star Streetlight, St. Nick&#x27;s Hospital Sign, Sleigh Parking Sign, Candy Cane Parking Barrier, Get-Well Presents, Snowman Doctor, Hospital Christmas Tree</li>\r\n<li><strong>Nature (2):</strong> Snowy Pine, Snowy Hedge with Lights</li>\r\n<li><strong>Ground (5):</strong> Ground Snowy Lawn, Ground Snowy Parking, Ground Candy Cross Plaza, Ground Plowed Road, Ground Shoveled Path</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ + Blender .blend</strong> (all models marked as Assets for the Asset Browser, with catalogs)</li>\r\n<li>Real-world scale in meters, pivot at the base, clean English names</li>\r\n<li>Low poly: 224–5,808 triangles per model</li>\r\n<li>One 1024×1024 palette texture + roughness/metal and emission maps (windows, fairy lights, ornaments and lanterns glow)</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts and sizes</li>\r\n</ul>\r\n<h3>🧩 The HanX Christmas series</h3>\r\n<p>Same palette, same scale, same 8 m grid: Neighborhood · School · Gas Station · <strong>Hospital</strong> · City · Village · Shop &amp; Market · Park &amp; Nature · Traffic · Construction. Get them all in the <strong>HanX Christmas Bundle</strong>.</p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/low-poly-christmas-hospital-pack/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">gameassets.tr</a></p>",
+      "descriptionHtml": "<h3>🎄 Low Poly Christmas Hospital Pack &mdash; 35 game-ready models</h3>\r\n<p>Welcome to St. Nick&#x27;s Hospital: a three-storey hospital wrapped like a giant present, with a gold ribbon, a huge bow and a candy-cane cross on the snowy roof, and Santa stuck upside down in the air vent. The ER has candy-cane columns and a glowing canopy, the ambulance has antlers and a red nose, and Santa&#x27;s sleigh lands on the helipad. There is a toy repair ward, an igloo first-aid clinic, a snowman on a stretcher, an elf in a hospital bed, a gift-wrapped wheelchair, an IV pole hung with ornaments, candy-cane crutches, a gingerbread first-aid kit, a hot cocoa machine, a candy medicine cabinet and modular snowy tiles. All models share <strong>one material and one palette texture</strong>, so a whole scene can be batched into a single draw call &mdash; and every HanX Christmas pack mixes with the others.</p>\r\n<h3>✨ What&#x27;s inside</h3>\r\n<ul>\r\n<li><strong>Buildings (5):</strong> St. Nick&#x27;s Hospital, Emergency Room Entrance, Toy Repair Ward, Igloo First-Aid Clinic, Sleigh Helipad</li>\r\n<li><strong>Vehicles (3):</strong> Reindeer Ambulance, Paramedic Snowmobile, Ambulance Sleigh</li>\r\n<li><strong>Patients &amp; Equipment (12):</strong> Stretcher with Snowman Patient, Gift-Wrapped Wheelchair, IV Pole with Ornaments, Candy Cane Crutches, Gingerbread First-Aid Kit, Hot Cocoa Machine, Hospital Bed with Elf Patient, Candy Medicine Cabinet, Bandaged Nutcracker, Teddy Bear Patient, Peppermint Oxygen Tanks, Giant Freezing Thermometer</li>\r\n<li><strong>Exterior Props (8):</strong> Snowy Hospital Bench, Star Streetlight, St. Nick&#x27;s Hospital Sign, Sleigh Parking Sign, Candy Cane Parking Barrier, Get-Well Presents, Snowman Doctor, Hospital Christmas Tree</li>\r\n<li><strong>Nature (2):</strong> Snowy Pine, Snowy Hedge with Lights</li>\r\n<li><strong>Ground (5):</strong> Ground Snowy Lawn, Ground Snowy Parking, Ground Candy Cross Plaza, Ground Plowed Road, Ground Shoveled Path</li>\r\n</ul>\r\n<h3>🎮 Game-ready</h3>\r\n<ul>\r\n<li><strong>GLB, FBX, OBJ + Blender .blend</strong> (all models marked as Assets for the Asset Browser, with catalogs)</li>\r\n<li>Real-world scale in meters, pivot at the base, clean English names</li>\r\n<li>Low poly: 224–5,808 triangles per model</li>\r\n<li>One 1024×1024 palette texture + roughness/metal and emission maps (windows, fairy lights, ornaments and lanterns glow)</li>\r\n<li>Works in Godot, Unity, Unreal, Blender, three.js and any engine that reads glTF/FBX/OBJ</li>\r\n<li>512 px preview image of every model and a README with triangle counts and sizes</li>\r\n</ul>\r\n<h3>🧩 The HanX Christmas series</h3>\r\n<p>Same palette, same scale, same 8 m grid: Neighborhood · School · Gas Station · <strong>Hospital</strong> · City · Village · Shop &amp; Market · Park &amp; Nature · Traffic · Construction. Get them all in the <strong>HanX Christmas Bundle</strong>.</p>\r\n<h3>📜 License</h3>\r\n<p>Use in unlimited personal and commercial projects (games, apps, videos, client work). No attribution required. Please don&#x27;t resell or redistribute the assets themselves. Full text in LICENSE.txt.</p>\r\n\r\n<p>🌐 More packs, engine guides (Unity, Godot, Unreal, Blender) and bundles: <a rel=\"noopener\" href=\"https://gameassets.tr/assets/low-poly-christmas-hospital-pack/\" referrerpolicy=\"origin\" rel=\"nofollow noopener\">gameassets.tr</a></p>",
       "series": "christmas",
       "modelCount": 35,
       "triangles": {
@@ -4254,43 +4272,25 @@
   ],
   "bundles": [
     {
-      "id": "215986",
-      "url": "https://itch.io/s/215986/hanx-pixel-launch-sale-8-pack-3d-pixel-art-bundle",
-      "title": "HanX Pixel Launch Sale: 8-Pack 3D Pixel Art Bundle",
-      "description": "Launch week for the HanX Pixel series: 8 packs, 669 low poly 3D pixel art models with crisp 16 px/m textures (GLB, FBX, OBJ, Blend). Grab them one by one or get the whole bundle.",
-      "starts": "2026-11-04T20:09:00.000Z",
-      "bundlePrice": "$7.49",
-      "bundlePriceValue": 7.49,
-      "regularPrice": "$10.03",
-      "regularPriceValue": 10.03,
-      "rate": 10,
-      "members": [
-        "3d-pixel-nature-pack",
-        "3d-pixel-home-interior-pack",
-        "3d-pixel-city-pack",
-        "3d-pixel-swat-pack",
-        "3d-pixel-farm-village-pack",
-        "3d-pixel-dungeon-pack",
-        "3d-pixel-medieval-town-pack",
-        "3d-pixel-rpg-items-pack"
-      ],
-      "slug": "pixel",
-      "ends": "2027-02-04T20:59:00.000Z",
-      "og": "/og/bundle-pixel.jpg",
-      "modelCount": 669
-    },
-    {
-      "id": "238516",
-      "url": "https://itch.io/s/238516/halloween-asset-packs-50-off",
-      "title": "Halloween Asset Packs — 50% Off",
+      "id": "238512",
+      "url": "https://itch.io/s/238512/winter-sale-2026",
+      "title": "Winter Sale 2026",
       "description": "",
-      "starts": "2026-12-15T19:57:00.000Z",
-      "bundlePrice": "$10.40",
-      "bundlePriceValue": 10.4,
-      "regularPrice": "$20.90",
-      "regularPriceValue": 20.9,
+      "starts": "2026-12-17T18:00:00.000Z",
+      "bundlePrice": "$63.10",
+      "bundlePriceValue": 63.1,
+      "regularPrice": "$126.48",
+      "regularPriceValue": 126.48,
       "rate": 50,
       "members": [
+        "low-poly-traffic-pack",
+        "low-poly-village-pack",
+        "low-poly-city-pack",
+        "low-poly-school-pack",
+        "low-poly-shop-market-pack",
+        "low-poly-construction-pack",
+        "low-poly-park-nature-pack",
+        "low-poly-gas-station-pack",
         "low-poly-halloween-neighborhood-pack",
         "low-poly-halloween-city-pack",
         "low-poly-halloween-shop-market-pack",
@@ -4300,12 +4300,34 @@
         "low-poly-halloween-school-pack",
         "low-poly-halloween-hospital-pack",
         "low-poly-halloween-gas-station-pack",
-        "low-poly-halloween-traffic-pack"
+        "low-poly-halloween-traffic-pack",
+        "low-poly-swat-pack",
+        "low-poly-christmas-construction-pack",
+        "3d-pixel-nature-pack",
+        "3d-pixel-home-interior-pack",
+        "3d-pixel-city-pack",
+        "3d-pixel-swat-pack",
+        "3d-pixel-farm-village-pack",
+        "low-poly-christmas-school-pack",
+        "low-poly-christmas-hospital-pack",
+        "3d-pixel-dungeon-pack",
+        "3d-pixel-medieval-town-pack",
+        "3d-pixel-rpg-items-pack",
+        "low-poly-christmas-neighborhood-pack",
+        "low-poly-christmas-city-pack",
+        "low-poly-christmas-shop-market-pack",
+        "low-poly-christmas-gas-station-pack",
+        "low-poly-christmas-traffic-pack",
+        "low-poly-christmas-village-pack",
+        "low-poly-christmas-park-nature-pack",
+        "low-poly-japan-city-mega-pack",
+        "low-poly-world-landmarks-mega-pack",
+        "yardshift-industrial-3d-asset-pack"
       ],
-      "slug": "halloween-asset-packs-50-off",
-      "ends": "2026-12-17T18:00:00.000Z",
-      "og": "/og/bundle-halloween-asset-packs-50-off.jpg",
-      "modelCount": 396
+      "slug": "winter",
+      "ends": "2027-01-05T18:00:00.000Z",
+      "og": "/og/bundle-winter.jpg",
+      "modelCount": 2539
     }
   ]
 }
