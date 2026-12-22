@@ -13,6 +13,7 @@ export const SITE = {
   itch: catalog.profile,
   twitter: '@Hanxgames_',
   twitterUrl: 'https://x.com/Hanxgames_',
+  discordUrl: 'https://discord.gg/hanxgames',
   tagline: 'Game Assets from Indie Creators: 3D, 2D, UI, Audio & More',
   description:
     'Game assets from independent creators: 3D models, 2D art, UI, audio, VFX, shaders, fonts and tools for Unity, Godot, Unreal and Blender.',

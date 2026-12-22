@@ -9,8 +9,8 @@
  * Images are only redrawn when their inputs change (src/data/share.json keeps a hash per pack);
  * CI keeps public/share between runs with actions/cache.
  *
- *   node scripts/share-images.mjs          all packs
- *   node scripts/share-images.mjs --home   also redraw public/og/home.jpg
+ *   node scripts/share-images.mjs
+ * The site's own link preview (public/og/gameassets.jpg) is drawn by scripts/share-home.py.
  */
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -202,23 +202,6 @@ async function wide(p, cover) {
   return compose(W, H, { bg, fg }, cover, box);
 }
 
-/** Home link preview: the wordmark over four covers. */
-async function home(covers) {
-  const W = 1200, H = 630;
-  const wm = wordmark(W / 2, 54, 92, true);
-  const cw = 262, ch = 208, gap = 28;
-  const x0 = (W - (cw * 4 + gap * 3)) / 2, y = 276;
-  const frames = covers.map((_, i) => frame(x0 + i * (cw + gap), y, cw, ch, 8, 10)).join('');
-  const layers = [];
-  for (let i = 0; i < covers.length; i++) {
-    if (!covers[i]) continue;
-    layers.push({ input: await sharp(covers[i]).resize(cw, ch, { fit: 'cover' }).toBuffer(), left: Math.round(x0 + i * (cw + gap)), top: y });
-  }
-  const fg = svgDoc(W, H, wm.svg + `<rect x="${W / 2 - 70}" y="548" width="140" height="6" fill="${LIME}"/>`, false);
-  layers.push({ input: Buffer.from(fg), left: 0, top: 0 });
-  return sharp(Buffer.from(svgDoc(W, H, frames))).composite(layers).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
-}
-
 async function packs() {
   const catalog = JSON.parse(await readFile(path.join(ROOT, 'src', 'data', 'catalog.json'), 'utf8'));
   const market = JSON.parse(await readFile(path.join(ROOT, 'src', 'data', 'market.json'), 'utf8').catch(() => '{"creators":[],"packs":[]}'));
@@ -259,13 +242,6 @@ async function main() {
   await writeFile(MANIFEST, JSON.stringify(next));
   console.log(`✔ share images: ${made} drawn, ${kept} unchanged, ${failed} skipped`);
 
-  if (process.argv.includes('--home')) {
-    const pick = ['low-poly-christmas-neighborhood-pack', 'quaternius-downtown-city-megakit', 'kaykit-bits-bundle-2', 'chequered-ink-2d-platformer-pack'];
-    const bySlug = Object.fromEntries(list.map((p) => [p.slug, p]));
-    const picks = pick.map((s) => bySlug[s]).filter(Boolean).slice(0, 4);
-    await writeFile(path.join(ROOT, 'public', 'og', 'home.jpg'), await home(await Promise.all(picks.map((p) => coverBuffer(p.cover)))));
-    console.log('✔ og/home.jpg');
-  }
 }
 
 main().catch((e) => {

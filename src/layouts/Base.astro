@@ -25,7 +25,7 @@ interface Props {
   /** Product-specific OG price tags */
   price?: { amount: number; currency: string };
 }
-const { title, description, lang = DEFAULT_LOCALE, path = '/', localized = true, image = '/og/home.jpg', imageAlt, type = 'website', jsonld = [], noindex: noindexProp = false, enOnly = false, price } = Astro.props;
+const { title, description, lang = DEFAULT_LOCALE, path = '/', localized = true, image = '/og/gameassets.jpg', imageAlt, type = 'website', jsonld = [], noindex: noindexProp = false, enOnly = false, price } = Astro.props;
 const noindex = noindexProp || (enOnly && lang !== DEFAULT_LOCALE);
 const t = useT(lang);
 const loc = localeOf(lang);
@@ -51,7 +51,7 @@ const org = {
   alternateName: [SITE.brand, SITE.name],
   url: SITE.url,
   logo: absolute('/icon-512.png'),
-  sameAs: ['https://hanxgames.net/', SITE.itch, SITE.twitterUrl],
+  sameAs: ['https://hanxgames.net/', SITE.itch, SITE.twitterUrl, SITE.discordUrl],
 };
 const website = {
   '@context': 'https://schema.org',
@@ -234,6 +234,7 @@ const campaignHref = campaign.link ? (campaign.link.startsWith('/') ? localePath
               <li><a href={L('/privacy/')}>{t('footer.privacy')}</a></li>
               <li><a href={L('/terms/')}>{t('footer.terms')}</a></li>
               <li><a href={SITE.twitterUrl} target="_blank" rel="noopener">X (Twitter)</a></li>
+              <li><a href={SITE.discordUrl} target="_blank" rel="noopener">Discord</a></li>
             </ul>
           </div>
           <div>
