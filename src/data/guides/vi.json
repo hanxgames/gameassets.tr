@@ -1,4 +1,62 @@
 {
+  "where-to-get-game-assets": {
+    "title": "Tìm asset game ở đâu? So sánh các trang miễn phí và trả phí",
+    "short": "Những nơi tốt nhất để tìm asset game miễn phí và trả phí, và điều cần kiểm tra trước khi tải.",
+    "description": "Tìm asset game ở đâu năm 2026: trang CC0 miễn phí, gói indie, cửa hàng cho Unity, Godot và Unreal, cùng năm điều cần kiểm tra trước khi tải.",
+    "lead": "Không có một trang asset nào tốt nhất cho tất cả. Lựa chọn phụ thuộc vào engine, ngân sách và mức độ độc đáo bạn muốn cho game.",
+    "sections": [
+      {
+        "h": "Câu trả lời ngắn gọn",
+        "ul": [
+          "Miễn phí, giấy phép đơn giản: Kenney, [Quaternius](/creators/quaternius/) và [KayKit](/creators/kaykit/)",
+          "Miễn phí, giấy phép đa dạng: OpenGameArt",
+          "Gói indie giá mềm, đủ phong cách: itch.io",
+          "Gói lớn, công cụ và hệ thống hoàn chỉnh: Unity Asset Store và Fab, cửa hàng cho Unreal Engine",
+          "So sánh gói indie theo phong cách, engine và giá: Game Assets"
+        ]
+      },
+      {
+        "h": "Các trang asset miễn phí",
+        "p": [
+          "Kenney, Quaternius và KayKit phát hành phần lớn gói theo CC0, nên bạn có thể dùng trong game thương mại mà không cần ghi nguồn. OpenGameArt có kho rất lớn, nhưng mỗi tác phẩm có giấy phép riêng, hãy đọc kỹ từng lần. [Trang asset miễn phí](/free-assets/) của chúng tôi liệt kê các gói miễn phí từ nhà sáng tạo độc lập và được cập nhật mỗi ngày."
+        ]
+      },
+      {
+        "h": "Cửa hàng và chợ trả phí",
+        "p": [
+          "Cửa hàng của engine mạnh nhất về công cụ, shader và hệ thống hoàn chỉnh dành riêng cho một engine. Nhà sáng tạo độc lập thường bán trên itch.io, nơi nhiều gói rẻ hơn một ly cà phê và có định dạng mở như GLB, FBX hay PNG dùng được trong mọi engine. Nếu cần nhiều gói cùng phong cách, mua theo bundle còn rẻ hơn nữa."
+        ]
+      },
+      {
+        "h": "Năm điều cần kiểm tra trước khi tải",
+        "ul": [
+          "Giấy phép: dùng thương mại, ghi nguồn và có được sửa file không",
+          "Định dạng: GLB cho Godot, FBX cho Unity và Unreal, PNG cho 2D",
+          "Phong cách: tỉ lệ, bảng màu và kích thước pixel gần với những gì bạn đã có",
+          "Nội dung: danh sách đầy đủ mô hình, sprite hoặc âm thanh, không chỉ một ảnh bìa",
+          "Cập nhật: bản cập nhật gần đây hoặc bình luận được trả lời cho thấy nhà sáng tạo vẫn hoạt động"
+        ]
+      },
+      {
+        "h": "Game Assets hoạt động thế nào",
+        "p": [
+          "Trang này không trực tiếp bán file. Chúng tôi tập hợp các gói của nhà sáng tạo độc lập để bạn so sánh ở một nơi: [mô hình 3D](/category/3d-models/), [đồ họa 2D](/category/2d-art/), [UI](/category/ui/), [âm thanh](/category/audio/) và hơn nữa, hoặc theo engine: [Unity](/engines/unity/), [Godot](/engines/godot/) và [Unreal](/engines/unreal/). Bạn luôn tải hoặc mua trên trang cửa hàng của chính nhà sáng tạo, và tiền đến tay họ."
+        ]
+      },
+      {
+        "h": "Cách bắt đầu đơn giản",
+        "p": [
+          "Chọn một gói nền tảng đáp ứng phần lớn màn chơi đầu tiên, rồi mới tìm những thứ còn thiếu. Hai hoặc ba gói cùng bộ trông đẹp hơn mười gói gom từ khắp nơi. Hướng dẫn [kết hợp các gói asset](/guides/mix-asset-packs/) chỉ cách ghép nhiều nguồn với nhau, còn [hướng dẫn về giấy phép](/guides/asset-licenses/) giải thích các điều khoản."
+        ]
+      }
+    ],
+    "related": [
+      "free-assets-game-jam",
+      "asset-licenses",
+      "mix-asset-packs"
+    ],
+    "cover": "3d"
+  },
   "free-assets-game-jam": {
     "title": "Asset game miễn phí cho game jam: Checklist 48 giờ",
     "short": "Tìm asset miễn phí phù hợp luật của jam, ghi credit đúng cách và giữ phong cách hình ảnh đồng nhất khi chạy đua với thời gian.",
@@ -252,7 +310,7 @@
     "cover": "3d"
   },
   "3d-file-formats": {
-    "title": "GLB, FBX, OBJ hay .blend? Chọn đúng định dạng 3D",
+    "title": "GLB, FBX, OBJ và .blend khác nhau thế nào? Nên dùng định dạng 3D nào",
     "short": "Nên import định dạng file 3D nào trong Unity, Godot, Unreal và Blender, và cách tránh lỗi tỷ lệ, material và animation.",
     "description": "GLB vs FBX vs OBJ vs .blend cho asset game: định dạng nào tốt nhất trong Unity, Godot 4, Unreal Engine và Blender, kèm cách khắc phục lỗi import thường gặp.",
     "lead": "Nhiều gói 3D cung cấp cùng một bộ mô hình ở nhiều định dạng. Chọn đúng định dạng cho engine của bạn sẽ tiết kiệm cả một buổi tối sửa material.",
@@ -289,6 +347,16 @@
         "h": ".blend",
         "p": [
           "File nguồn của Blender. Nó giữ lại modifier, collection và đánh dấu asset, nên đây là định dạng tốt nhất nếu bạn muốn chỉnh sửa mô hình hoặc render scene. Với game engine, hãy dùng GLB hoặc FBX đã export thay vì file .blend gốc."
+        ]
+      },
+      {
+        "h": "GLB và FBX: so sánh nhanh",
+        "ul": [
+          "**File:** GLB chứa mesh, material, texture và hoạt ảnh trong một file. FBX thường đi kèm một thư mục texture riêng.",
+          "**Material:** material của GLB dùng được ngay sau khi import. Material của FBX thường phải thiết lập lại trong engine.",
+          "**Hoạt ảnh:** cả hai đều lưu bộ xương và clip. FBX là lựa chọn phổ biến khi làm hoạt ảnh trong Unity và Unreal.",
+          "**Engine:** Godot 4 hợp với GLB. Unity và Unreal chạy mượt nhất với FBX.",
+          "**GLB và .blend:** giữ file .blend để chỉnh sửa mô hình, và xuất GLB cho game."
         ]
       },
       {

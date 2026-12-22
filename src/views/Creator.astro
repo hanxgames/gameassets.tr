@@ -14,7 +14,8 @@ const packs = popular.filter((l) => l.creator === c.handle);
 const tot = creatorTotals(c);
 const path = `/creators/${c.handle}/`;
 const bio = c.house ? t('about.lead') : c.bio;
-const desc = bio ? t('creator.description', { n: packs.length, name: c.name, bio: bio.slice(0, 120) }) : t('creator.descriptionNoBio', { n: packs.length, name: c.name });
+const free = packs.filter((l) => !l.priceValue).length;
+const desc = bio && free > 0 && !c.house ? t('creator.descriptionFree', { n: packs.length, free, name: c.name, bio: bio.slice(0, 110) }) : bio ? t('creator.description', { n: packs.length, name: c.name, bio: bio.slice(0, 120) }) : t('creator.descriptionNoBio', { n: packs.length, name: c.name });
 const website = c.website && /^https?:\/\//.test(c.website) ? c.website : '';
 const twitter = c.twitter ? c.twitter.replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '') : '';
 const ld = [
@@ -43,7 +44,7 @@ const ld = [
   },
 ];
 ---
-<Base lang={lang} path={path} title={t('creator.metaTitle', { name: c.name })} description={desc} image={packs[0]?.cover.src?.startsWith('/') ? packs[0].cover.src : undefined} jsonld={ld} noindex={packs.length === 0} enOnly={!c.house}>
+<Base lang={lang} path={path} title={t('creator.metaTitle', { name: c.name, n: packs.length })} description={desc} image={packs[0]?.cover.src?.startsWith('/') ? packs[0].cover.src : undefined} jsonld={ld} noindex={packs.length === 0} enOnly={!c.house}>
   <header class="listing-head">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={L('/')}>{t('nav.home')}</a></li><li><a href={L('/creators/')}>{t('nav.creators')}</a></li><li><span aria-current="page">{c.name}</span></li></ol></nav>

@@ -1,4 +1,62 @@
 {
+  "where-to-get-game-assets": {
+    "title": "Di Mana Mencari Aset Game? Situs Gratis dan Berbayar",
+    "short": "Tempat terbaik untuk mencari aset game gratis dan berbayar, serta hal yang perlu diperiksa sebelum mengunduh.",
+    "description": "Tempat mencari aset game di 2026: situs CC0 gratis, paket indie, toko untuk Unity, Godot, dan Unreal, serta lima pemeriksaan sebelum mengunduh.",
+    "lead": "Tidak ada satu situs aset yang terbaik untuk semua orang. Pilihannya bergantung pada engine, anggaran, dan seberapa unik tampilan game yang Anda inginkan.",
+    "sections": [
+      {
+        "h": "Jawaban singkat",
+        "ul": [
+          "Gratis dengan lisensi sederhana: Kenney, [Quaternius](/creators/quaternius/), dan [KayKit](/creators/kaykit/)",
+          "Gratis dengan lisensi beragam: OpenGameArt",
+          "Paket indie terjangkau dalam segala gaya: itch.io",
+          "Paket besar, tool, dan sistem lengkap: Unity Asset Store dan Fab, toko untuk Unreal Engine",
+          "Paket indie yang bisa dibandingkan menurut gaya, engine, dan harga: Game Assets"
+        ]
+      },
+      {
+        "h": "Situs aset gratis",
+        "p": [
+          "Kenney, Quaternius, dan KayKit merilis sebagian besar paketnya dengan CC0, jadi Anda bisa memakainya di game komersial tanpa kredit. OpenGameArt punya arsip yang sangat besar, tetapi setiap karya punya lisensi sendiri, jadi baca setiap kali. [Halaman aset gratis](/free-assets/) kami memuat paket gratis dari kreator independen dan diperbarui setiap hari."
+        ]
+      },
+      {
+        "h": "Toko dan marketplace berbayar",
+        "p": [
+          "Toko engine paling kuat untuk tool, shader, dan sistem lengkap yang dibuat khusus satu engine. Kreator independen sering berjualan di itch.io; banyak paketnya lebih murah dari secangkir kopi dan hadir dalam format terbuka seperti GLB, FBX, atau PNG yang jalan di engine apa pun. Jika butuh beberapa paket dengan gaya sama, bundel membuat harganya lebih murah lagi."
+        ]
+      },
+      {
+        "h": "Lima pemeriksaan sebelum mengunduh",
+        "ul": [
+          "Lisensi: penggunaan komersial, kredit, dan izin mengubah file",
+          "Format: GLB untuk Godot, FBX untuk Unity dan Unreal, PNG untuk 2D",
+          "Gaya: skala, palet, dan ukuran piksel mendekati aset yang sudah Anda miliki",
+          "Isi: daftar lengkap model, sprite, atau suara, bukan hanya gambar sampul",
+          "Pembaruan: update terbaru atau komentar yang dijawab menandakan kreatornya masih aktif"
+        ]
+      },
+      {
+        "h": "Cara kerja Game Assets",
+        "p": [
+          "Situs ini tidak menjual file sendiri. Kami mengumpulkan paket dari kreator independen agar Anda bisa membandingkannya di satu tempat: [model 3D](/category/3d-models/), [seni 2D](/category/2d-art/), [UI](/category/ui/), [audio](/category/audio/), dan lainnya, atau menurut engine: [Unity](/engines/unity/), [Godot](/engines/godot/), dan [Unreal](/engines/unreal/). Unduhan dan pembelian selalu di halaman toko kreator, dan uangnya masuk ke mereka."
+        ]
+      },
+      {
+        "h": "Cara mudah untuk mulai",
+        "p": [
+          "Pilih satu paket dasar yang mencakup sebagian besar level pertama Anda, baru cari yang masih kurang. Dua atau tiga paket dari satu seri terlihat lebih baik daripada sepuluh paket dari mana-mana. Panduan [memadukan paket aset](/guides/mix-asset-packs/) menunjukkan cara menyatukan berbagai sumber, dan [panduan lisensi](/guides/asset-licenses/) menjelaskan ketentuannya."
+        ]
+      }
+    ],
+    "related": [
+      "free-assets-game-jam",
+      "asset-licenses",
+      "mix-asset-packs"
+    ],
+    "cover": "3d"
+  },
   "free-assets-game-jam": {
     "title": "Aset Game Gratis untuk Game Jam: Checklist 48 Jam",
     "short": "Temukan aset gratis yang sesuai aturan jam, cantumkan kredit dengan benar, dan jaga gaya visual tetap konsisten meski dikejar waktu.",
@@ -252,7 +310,7 @@
     "cover": "3d"
   },
   "3d-file-formats": {
-    "title": "GLB, FBX, OBJ atau .blend? Memilih Format 3D yang Tepat",
+    "title": "GLB vs FBX vs OBJ vs .blend: Format 3D Mana yang Dipakai?",
     "short": "Format file 3D mana yang diimpor di Unity, Godot, Unreal dan Blender, serta cara menghindari masalah skala, material dan animasi.",
     "description": "GLB vs FBX vs OBJ vs .blend untuk aset game: format terbaik di Unity, Godot 4, Unreal Engine dan Blender, plus solusi untuk masalah impor yang umum.",
     "lead": "Banyak paket 3D menyertakan model yang sama dalam beberapa format. Memilih format yang tepat untuk engine-mu bisa menghemat satu malam memperbaiki material.",
@@ -289,6 +347,16 @@
         "h": ".blend",
         "p": [
           "File sumber Blender. File ini menyimpan modifier, collection dan penanda aset, jadi ini format terbaik kalau kamu ingin mengedit model atau me-render scene. Untuk game engine, gunakan GLB atau FBX hasil ekspor, bukan file .blend mentah."
+        ]
+      },
+      {
+        "h": "GLB vs FBX: perbandingan singkat",
+        "ul": [
+          "**File:** GLB menyimpan mesh, material, tekstur, dan animasi dalam satu file. FBX sering datang dengan folder tekstur terpisah.",
+          "**Material:** material GLB siap dipakai setelah diimpor. Material FBX biasanya perlu diatur ulang di engine.",
+          "**Animasi:** keduanya menyimpan skeleton dan klip. FBX lazim dipakai untuk animasi di Unity dan Unreal.",
+          "**Engine:** Godot 4 lebih cocok dengan GLB. Unity dan Unreal paling lancar dengan FBX.",
+          "**GLB vs .blend:** simpan .blend untuk mengedit model, lalu ekspor GLB untuk game."
         ]
       },
       {

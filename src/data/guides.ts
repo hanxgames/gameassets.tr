@@ -9,8 +9,11 @@ type Raw = Omit<Guide, 'slug' | 'audience' | 'minutes'>;
 const files = import.meta.glob<Record<string, Raw>>('./guides/*.json', { eager: true, import: 'default' });
 
 /** Display order on the hub. */
-export const GUIDE_SLUGS = ['free-assets-game-jam', 'asset-licenses', '3d-file-formats', 'low-poly-vs-pixel-art', 'mix-asset-packs', 'sell-game-assets'] as const;
-export const GUIDES_UPDATED = '2026-11-28';
+export const GUIDE_SLUGS = ['where-to-get-game-assets', 'free-assets-game-jam', 'asset-licenses', '3d-file-formats', 'low-poly-vs-pixel-art', 'mix-asset-packs', 'sell-game-assets'] as const;
+const PUBLISHED: Record<string, string> = { 'where-to-get-game-assets': '2026-12-22' };
+const UPDATED: Record<string, string> = { '3d-file-formats': '2026-12-22' };
+export const guidePublished = (slug: string) => PUBLISHED[slug] ?? '2026-11-28';
+export const guideUpdated = (slug: string) => UPDATED[slug] ?? guidePublished(slug);
 const CREATOR_GUIDES = new Set(['sell-game-assets']);
 const CJK = new Set(['ja', 'zh', 'ko']);
 

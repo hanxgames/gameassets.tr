@@ -33,7 +33,7 @@ const search = [a.title, a.shortDescription, short, a.series, creator?.name, ...
     {onSale && <span class="stamp">-{a.sale?.rate ?? Math.round((1 - a.priceValue / a.originalPriceValue) * 100)}%</span>}
     {compact && <span class:list={['price-tag', { free: !a.priceValue }]}>{price}{onSale && <s class="was">{a.originalPrice}</s>}</span>}
   </div>
-  <H><a href={href(lang, `/assets/${a.slug}/`)}>{a.title}</a></H>
+  <H><a href={href(lang, `/assets/${a.slug}/`)} lang="en">{a.title}</a></H>
   {creator && <p class="by small"><a href={href(lang, `/creators/${creator.handle}/`)}>{t('card.by', { name: creator.name })}</a></p>}
   {!compact && (
     <>

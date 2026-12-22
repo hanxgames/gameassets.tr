@@ -3,12 +3,13 @@ import { tagPageFor } from '../data/tags';
 import Base from '../layouts/Base.astro';
 import AssetCard from '../components/AssetCard.astro';
 import BuyButton from '../components/BuyButton.astro';
+import PackFacts from '../components/PackFacts.astro';
 import Countdown from '../components/Countdown.astro';
 import Social from '../components/Social.astro';
 import { shareImages } from '../data/shareImages';
 import Comments from '../components/Comments.astro';
 import { SITE, ENGINES, assets, bundlesFor, bundleSavings, absolute, digitalShipping, digitalReturns, validSince, type Asset, type EngineKey } from '../data/site';
-import { creatorByHandle, categoryByKey, listingsBy, inCategory, statOf, HOUSE, type Listing } from '../data/market';
+import { creatorByHandle, categoryByKey, listingsBy, inCategory, statOf, similarTo, HOUSE, type Listing } from '../data/market';
 import { useT, href, safeJson, packText, packDescription, packSeoTitle, packSeoDescription, fmtDate, fmtNum, bundleLabel } from '../i18n';
 
 interface Props { lang: string; asset: Listing }
@@ -83,6 +84,8 @@ const breadcrumb = {
   ],
 };
 const shareImg = shareImages(a.slug);
+// Same themes across the whole marketplace (shared store tags), without the packs already listed above.
+const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
 ---
 <Base
   lang={lang}
@@ -115,7 +118,7 @@ const shareImg = shareImages(a.slug);
           <ul class="thumbs" aria-label={t('pack.shots', { title: a.title })}>
             {gallery.map((g, i) => (
               <li><button class={`thumb ${i === 0 ? 'active' : ''}`} type="button" data-index={i} data-src={g.src} aria-label={t('pack.showImage', { i: i + 1, n: gallery.length })}>
-                <img src={g.sm} alt="" loading="lazy" decoding="async" width="160" height="120" referrerpolicy="no-referrer" />
+                <img src={g.sm} alt={`${t('pack.shotAlt', { title: a.title })} ${i + 1}`} loading="lazy" decoding="async" width="160" height="120" referrerpolicy="no-referrer" />
               </button></li>
             ))}
           </ul>
@@ -123,7 +126,7 @@ const shareImg = shareImages(a.slug);
       </div>
 
       <div class="buy">
-        <h1>{a.title}</h1>
+        <h1 lang="en">{a.title}</h1>
         <p class="byline">{byPre}<a class="link" href={L(`/creators/${creator.handle}/`)}>{creator.name}</a>{byPost}</p>
         {headline && <p class="lead">{headline.replace(/[.。]$/, '')}{lang === 'ja' || lang === 'zh' ? '。' : '.'}</p>}
         <p class="buy-price"><span class="price-figure">{priceLabel}</span>{onSale && <span class="was">{a.originalPrice}</span>}</p>
@@ -160,12 +163,14 @@ const shareImg = shareImages(a.slug);
       </article>
       <aside class="side">
         <h2>{t('pack.tags')}</h2>
-        <ul class="tags">{(a.tags as string[]).map((tag) => { const page = tagPageFor(tag); return <li><a href={page ? L(`/tags/${page}/`) : `${L('/assets/')}?q=${encodeURIComponent(tag.replace(/-/g, ' '))}`}>{tag.replace(/-/g, ' ')}</a></li>; })}</ul>
+        <ul class="tags">{(a.tags as string[]).map((tag) => { const page = tagPageFor(tag); return <li><a href={page ? L(`/tags/${page}/`) : `${L('/assets/')}?q=${encodeURIComponent(tag.replace(/-/g, ' '))}`} rel={page ? undefined : 'nofollow'}>{tag.replace(/-/g, ' ')}</a></li>; })}</ul>
         {!community && engines.length > 0 && <h2>{t('pack.quickStart')}</h2>}
         {!community && engines.slice(0, 3).map((e) => <p><strong>{ENGINES[e].name}.</strong> {t(`engine.${e}.how`)}</p>)}
         <BuyButton asset={a} lang={lang} block label={a.priceValue ? t('pack.getFor', { price: a.price }) : t('buy.free')} />
       </aside>
     </section>
+
+    {!community && <PackFacts lang={lang} asset={a} />}
 
     <Comments lang={lang} slug={a.slug} />
 
@@ -173,6 +178,12 @@ const shareImg = shareImages(a.slug);
       <section class="section">
         <div class="section-head"><h2>{community ? t('pack.moreFrom', { name: creator.name }) : t('pack.related')}</h2><p><a class="link" href={L('/assets/')}>{t('pack.seeAll')}</a></p></div>
         <div class="pack-grid">{related.map((r) => <AssetCard asset={r} lang={lang} />)}</div>
+      </section>
+    )}
+    {similar.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>{t('pack.similar')}</h2></div>
+        <div class="pack-grid">{similar.map((r) => <AssetCard asset={r} lang={lang} />)}</div>
       </section>
     )}
   </div>

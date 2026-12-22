@@ -1,4 +1,62 @@
 {
+  "where-to-get-game-assets": {
+    "title": "游戏素材去哪里找？免费与付费素材网站对比",
+    "short": "寻找免费和付费游戏素材的好去处，以及下载前要检查什么。",
+    "description": "2026 年去哪里找游戏素材：免费 CC0 网站、独立创作者素材包、适用于 Unity、Godot 和 Unreal 的商店，以及下载前的五项检查。",
+    "lead": "没有哪个素材网站适合所有人。该选哪里，取决于你的引擎、预算，以及你希望游戏有多独特。",
+    "sections": [
+      {
+        "h": "简短回答",
+        "ul": [
+          "免费且授权简单：Kenney、[Quaternius](/creators/quaternius/) 和 [KayKit](/creators/kaykit/)",
+          "免费但授权各不相同：OpenGameArt",
+          "价格实惠、风格齐全的独立素材包：itch.io",
+          "大型素材包、工具和完整系统：Unity Asset Store，以及面向 Unreal Engine 的 Fab",
+          "按风格、引擎和价格对比独立素材包：Game Assets"
+        ]
+      },
+      {
+        "h": "免费素材网站",
+        "p": [
+          "Kenney、Quaternius 和 KayKit 的大部分素材包采用 CC0 授权，可以用于商业游戏且无需署名。OpenGameArt 的资源库非常庞大，但每件作品的授权都不同，每次都要看清楚。我们的[免费素材页面](/free-assets/)收录独立创作者的免费素材包，每天更新。"
+        ]
+      },
+      {
+        "h": "付费商店和市场",
+        "p": [
+          "引擎商店的强项是工具、着色器和专为某一引擎制作的完整系统。独立创作者多在 itch.io 上销售，许多素材包比一杯咖啡还便宜，并提供 GLB、FBX 或 PNG 等任何引擎都能用的格式。如果需要同一风格的多个素材包，捆绑包还能更省钱。"
+        ]
+      },
+      {
+        "h": "下载前的五项检查",
+        "ul": [
+          "授权：能否商用、是否需要署名、能否修改文件",
+          "格式：Godot 用 GLB，Unity 和 Unreal 用 FBX，2D 用 PNG",
+          "风格：比例、配色和像素尺寸是否接近你已有的素材",
+          "内容：有完整的模型、精灵图或音效清单，而不只是一张封面",
+          "维护：近期有更新或回复评论，说明创作者仍在维护"
+        ]
+      },
+      {
+        "h": "Game Assets 如何运作",
+        "p": [
+          "本站不直接出售文件，而是汇集独立创作者的素材包，让你在一个地方对比：[3D 模型](/category/3d-models/)、[2D 美术](/category/2d-art/)、[UI](/category/ui/)、[音频](/category/audio/)等，也可以按引擎浏览 [Unity](/engines/unity/)、[Godot](/engines/godot/) 和 [Unreal](/engines/unreal/)。下载和购买始终在创作者自己的商店页面完成，收入归创作者所有。"
+        ]
+      },
+      {
+        "h": "简单的入门方法",
+        "p": [
+          "先选一个能覆盖第一关大部分内容的基础素材包，然后再找缺少的部分。同一系列的两三个素材包，比从各处拼凑的十个更好看。[混搭素材包指南](/guides/mix-asset-packs/)介绍如何统一不同来源的素材，[授权指南](/guides/asset-licenses/)则解释各种使用条款。"
+        ]
+      }
+    ],
+    "related": [
+      "free-assets-game-jam",
+      "asset-licenses",
+      "mix-asset-packs"
+    ],
+    "cover": "3d"
+  },
   "free-assets-game-jam": {
     "title": "Game Jam 免费游戏素材：48 小时清单",
     "short": "找到符合 Game Jam 规则的免费素材，正确署名，并在时间压力下保持美术风格统一。",
@@ -252,7 +310,7 @@
     "cover": "3d"
   },
   "3d-file-formats": {
-    "title": "GLB、FBX、OBJ 还是 .blend？3D 格式怎么选",
+    "title": "GLB、FBX、OBJ 和 .blend 的区别：该用哪种 3D 格式",
     "short": "在 Unity、Godot、Unreal 和 Blender 中该导入哪种 3D 格式，以及如何避免比例、材质和动画问题。",
     "description": "游戏素材该用 GLB、FBX、OBJ 还是 .blend？Unity、Godot 4、Unreal Engine 和 Blender 各自适用的格式，附常见导入问题解决方法。",
     "lead": "很多 3D 素材包会以多种格式提供同一批模型。为你的引擎选对格式，能省下一整晚修材质的时间。",
@@ -289,6 +347,16 @@
         "h": ".blend",
         "p": [
           "Blender 的源文件。它保留修改器、集合和资产标记，所以如果你想编辑模型或渲染场景，它是最好的格式。游戏引擎则应该使用导出的 GLB 或 FBX，而不是直接用原始 .blend 文件。"
+        ]
+      },
+      {
+        "h": "GLB 与 FBX 快速对比",
+        "ul": [
+          "**文件：** GLB 把网格、材质、贴图和动画放在一个文件里。FBX 往往另带一个贴图文件夹。",
+          "**材质：** GLB 的材质导入后即可使用。FBX 的材质通常要在引擎里重新设置。",
+          "**动画：** 两者都能保存骨骼和动画片段。在 Unity 和 Unreal 中做动画，常用 FBX。",
+          "**引擎：** Godot 4 更适合 GLB，Unity 和 Unreal 用 FBX 最顺畅。",
+          "**GLB 与 .blend：** 保留 .blend 用于编辑模型，导出 GLB 给游戏使用。"
         ]
       },
       {

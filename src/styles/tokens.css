@@ -13,7 +13,7 @@
   --color-ink: oklch(20% 0.070 145); --color-ink-2: oklch(30% 0.060 145); --color-muted: oklch(42% 0.050 145);
   --color-rule: oklch(28% 0.28 350); --color-accent: oklch(82% 0.20 130); --color-accent-2: oklch(28% 0.28 350);
   --color-accent-ink: oklch(20% 0.070 145); --color-focus: oklch(28% 0.28 350);
-  --font-display: "Big Shoulders Display", Impact, sans-serif; --font-body: "Golos Text", system-ui, sans-serif;
+  --font-display: "Big Shoulders Display", Impact, sans-serif; --font-body: "GA Breve", "Golos Text", system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --radius-card: 2px; --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: 4px 4px 0 var(--color-ink);
   --tracking-display: 0.015em; --display-weight: 800;

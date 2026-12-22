@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ListingHero from '../components/ListingHero.astro';
 import AssetCard from '../components/AssetCard.astro';
+import LandingNote from '../components/LandingNote.astro';
 import { absolute, SITE } from '../data/site';
 import { inTag, tagName, activeTags } from '../data/tags';
 import { useT, href } from '../i18n';
@@ -39,7 +40,7 @@ const ld = [
   },
 ];
 ---
-<Base lang={lang} path={path} image={cover} imageAlt={title} title={t('tag.metaTitle', { title, n: list.length })} description={t('tag.description', { n: list.length, name, free, creators })} jsonld={ld}>
+<Base lang={lang} path={path} image={cover} imageAlt={title} title={t(free > 0 ? 'tag.metaTitleFree' : 'tag.metaTitle', { title, n: list.length, free })} description={t('tag.description', { n: list.length, name, free, creators })} jsonld={ld}>
   <ListingHero title={title} crumbs={[{ href: L('/'), label: t('nav.home') }, { href: L('/tags/'), label: t('nav.tags') }, { label: name }]}>
     <p>{t('tag.lead', { n: list.length, name, free, creators })}</p>
   </ListingHero>
@@ -50,6 +51,7 @@ const ld = [
       {free < list.length && <button class="fchip" type="button" data-price="paid" aria-pressed="false">{t('cat.paid')} {list.length - free}</button>}
     </div>
     <div class="pack-grid" id="grid">{list.map((a, i) => <AssetCard asset={a} lang={lang} eager={i < 4} headingLevel="h2" />)}</div>
+    <LandingNote lang={lang} id={`tag:${tag}`} />
     <nav class="others" aria-label={t('tag.others')}>
       <p class="small">{t('tag.others')}</p>
       <ul>{others.map((o) => <li><a href={L(`/tags/${o.slug}/`)}>{tagName(o.slug, lang)} <span class="small">{o.count}</span></a></li>)}</ul>

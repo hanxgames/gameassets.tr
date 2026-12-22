@@ -138,6 +138,21 @@ export const inCategory = (k: string) => listings.filter((l) => l.category === k
 /** Creators shown publicly: the house plus anyone with at least one live pack. */
 export const activeCreators = creators.filter((c) => c.house || listingsBy(c.handle).length > 0);
 
+/** Listings that share the most tags with this one. Rare shared tags count more than common ones; ties go to the same category. */
+const COMMON_TAGS = new Set(['asset-pack', 'no-ai', 'unity', 'godot', 'unreal', 'unreal-engine', 'blender', 'game-assets', 'assets', 'asset']);
+const tagUse = new Map<string, number>();
+for (const l of listings) for (const g of new Set(l.tags as string[])) tagUse.set(g, (tagUse.get(g) ?? 0) + 1);
+export function similarTo(a: Listing, n: number, skip = new Set<string>()): Listing[] {
+  const mine = new Set((a.tags as string[]).filter((g) => !COMMON_TAGS.has(g)));
+  return listings
+    .filter((l) => l.slug !== a.slug && l.creator !== a.creator && !skip.has(l.slug))
+    .map((l) => ({ l, s: [...new Set(l.tags as string[])].filter((g) => mine.has(g)).reduce((x, g) => x + 1 / Math.log2(1 + (tagUse.get(g) ?? 1)), 0) + (l.category === a.category ? 0.15 : 0) }))
+    .filter((x) => x.s > 0.3)
+    .sort((x, y) => y.s - x.s || x.l.slug.localeCompare(y.l.slug))
+    .slice(0, n)
+    .map((x) => x.l);
+}
+
 // ---------- stats & rankings ----------
 type Stat = { v: number; c: number; v7: number; c7: number; c30: number };
 const stats = market.stats as Record<string, Stat>;

@@ -1,0 +1,32 @@
+---
+// Closing block of category, tag and collection pages: a short buying note (when one is written) and related pages.
+import { landingNote, relatedLinks } from '../data/related';
+import { useT } from '../i18n';
+interface Props { lang: string; id: string }
+const { lang, id } = Astro.props;
+const t = useT(lang);
+const note = landingNote(lang, id);
+const links = relatedLinks(lang, id);
+---
+{(note || links.length > 0) && (
+  <section class="note">
+    <h2>{note ? t('landing.h2') : t('landing.related')}</h2>
+    <div class="note-body">
+      {note && <p class="lead">{note}</p>}
+      {links.length > 0 && (
+        <nav aria-label={t('landing.related')}>
+          {note && <p class="note-label">{t('landing.related')}</p>}
+          <ul>{links.map((l) => <li><a class="link" href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      )}
+    </div>
+  </section>
+)}
+<style>
+  .note { margin-top: var(--section-gap); padding-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+  .note h2 { grid-column: 1 / span 4; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .note-body { grid-column: 6 / span 7; display: grid; gap: var(--space-lg); max-width: 62ch; }
+  .note-label { font-weight: 500; margin-bottom: var(--space-xs); }
+  .note ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+  @media (max-width: 60rem) { .note h2, .note-body { grid-column: 1 / -1; } }
+</style>

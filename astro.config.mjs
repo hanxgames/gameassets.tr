@@ -10,8 +10,9 @@ const RETIRED_ALL = JSON.parse(readFileSync(new URL('./src/data/retired.json', i
 const RETIRED = RETIRED_ALL.assets;
 // Removed bundles (old /bundles/<slug>/ URLs) → collection or replacement page; skipped while the bundle still exists
 const RETIRED_BUNDLES = RETIRED_ALL.bundles || {};
-const BUNDLES_LIVE = new Set((JSON.parse(readFileSync(new URL('./src/data/catalog.json', import.meta.url), 'utf8')).bundles || []).map((b) => b.slug));
-const CATALOG = new Set(JSON.parse(readFileSync(new URL('./src/data/catalog.json', import.meta.url), 'utf8')).assets.map((a) => a.slug));
+const CATALOG_JSON = JSON.parse(readFileSync(new URL('./src/data/catalog.json', import.meta.url), 'utf8'));
+const BUNDLES_LIVE = new Set((CATALOG_JSON.bundles || []).map((b) => b.slug));
+const CATALOG = new Set(CATALOG_JSON.assets.map((a) => a.slug));
 const PREFIXES = ['', '/tr', '/de', '/fr', '/es', '/it', '/pt', '/pl', '/ru', '/ja', '/ko', '/zh', '/id', '/vi'];
 // A pack the HanX account added from its dashboard ("hanx-games-<slug>") that the itch.io sync later put in the catalog
 // is shown only under the catalog URL; its old dashboard URL redirects there instead of returning 404.
@@ -25,6 +26,20 @@ const EN_ONLY = new RegExp(
   '/(assets/(' + (MARKET.packs || []).map((p) => p.id).filter((id) => /^[a-z0-9_-]+$/.test(id) && !CATALOG.has(id)).join('|') +
   ')|creators/(' + (MARKET.creators || []).map((c) => c.handle).filter((h) => /^[a-z0-9-]+$/.test(h) && h !== 'hanx-games').join('|') + '))/$',
 );
+// Sitemap dates and pictures. lastmod says when a page really changed (a date that moves on every build is ignored by search
+// engines): packs use their store update, everything else CONTENT_REV. Raise CONTENT_REV when page texts or templates change.
+const CONTENT_REV = '2026-12-22T00:00:00.000Z';
+const newest = (...d) => d.filter(Boolean).map((x) => new Date(x).toISOString()).sort().pop();
+const PACK_INFO = new Map([
+  ...(MARKET.packs || []).map((p) => [p.id, p]),
+  ...CATALOG_JSON.assets.map((a) => [a.slug, a]),
+].map(([id, p]) => [id, {
+  lastmod: newest(p.updated, p.published, p.createdAt, CONTENT_REV),
+  img: [...new Set([p.cover, ...(p.screenshots || [])].map((s) => s && s.src).filter((s) => s && s.startsWith('/')))].slice(0, 8)
+    .map((src) => ({ url: 'https://gameassets.tr' + src })), // pictures hosted here only
+}]));
+const NEWEST_PACK = newest(...[...PACK_INFO.values()].map((p) => p.lastmod));
+const LISTING = /^https:\/\/gameassets\.tr\/([a-z]{2}\/)?((assets|free-assets|creators)\/|(category|tags|engines|collections|creators)\/[^/]+\/)?$/;
 const LOCALE_PREFIX = new RegExp('^https://gameassets\\.tr/(' + PREFIXES.filter(Boolean).map((p) => p.slice(1)).join('|') + ')/');
 const enOnlyPage = (url) => EN_ONLY.test(url);
 const redirects = Object.fromEntries(
@@ -55,7 +70,9 @@ export default defineConfig({
         if (item.url === 'https://gameassets.tr/') item.priority = 1.0;
         else if (item.url.includes('/assets/') || item.url.includes('/bundles/') || item.url.includes('/category/')) item.priority = 0.9;
         else item.priority = 0.7;
-        item.lastmod = new Date().toISOString();
+        const pack = PACK_INFO.get(item.url.match(/\/assets\/([^/]+)\/$/)?.[1]);
+        item.lastmod = pack ? pack.lastmod : LISTING.test(item.url) ? NEWEST_PACK : CONTENT_REV;
+        if (pack?.img.length) item.img = pack.img;
         if (enOnlyPage(item.url)) delete item.links;
         return item;
       },

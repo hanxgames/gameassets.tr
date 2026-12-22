@@ -1,3 +1,6 @@
+/* Golos Text draws ğ/Ğ without the breve; this two-glyph font supplies them (scripts/build-gbreve-font.py). */
+@font-face { font-family: "GA Breve"; src: url("/fonts/ga-breve-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+11E-11F; }
+@font-face { font-family: "GA Breve"; src: url("/fonts/ga-breve-500.woff2") format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+11E-11F; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }

@@ -38,6 +38,7 @@ const nav = [
   { href: L('/assets/'), label: t('nav.allPacks') },
   { href: L('/creators/'), label: t('nav.creators') },
   { href: L('/bundles/'), label: t('nav.bundles') },
+  { href: L('/free-assets/'), label: t('nav.free') },
   { href: L('/sell/'), label: t('nav.sell') },
   { href: L('/faq/'), label: t('nav.faq') },
 ];
@@ -50,7 +51,7 @@ const org = {
   alternateName: [SITE.brand, SITE.name],
   url: SITE.url,
   logo: absolute('/icon-512.png'),
-  sameAs: [SITE.twitterUrl],
+  sameAs: ['https://hanxgames.net/', SITE.itch, SITE.twitterUrl],
 };
 const website = {
   '@context': 'https://schema.org',
@@ -172,11 +173,11 @@ const campaignHref = campaign.link ? (campaign.link.startsWith('/') ? localePath
     <header class="masthead">
       <div class="container">
         <nav aria-label="Shop">
-          {nav.slice(0, 3).map((n) => <a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          {nav.slice(0, 4).map((n) => <a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
         <a class="wordmark" href={L('/')} aria-label={t('nav.homeAria')}>Game <b>Assets</b></a>
         <nav aria-label="Info">
-          {nav.slice(3).map((n) => <a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          {nav.slice(4).map((n) => <a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
           <a class="join-link" href={L('/dashboard/')} data-account data-signed-in={t('nav.dashboard')}>{t('nav.join')}</a>
           <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" data-dark={t('nav.themeDark')} data-light={t('nav.themeLight')} aria-label={t('nav.themeDark')} title={t('nav.themeDark')}><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></button>
           {localized && (

@@ -1,0 +1,48 @@
+---
+// Questions buyers ask before checkout, answered from the pack's own data. HanX packs only (community terms vary).
+import { ENGINES, type EngineKey } from '../data/site';
+import type { Listing } from '../data/market';
+import { guidesFor } from '../data/guides';
+import { useT, href, fmtNum } from '../i18n';
+interface Props { lang: string; asset: Listing }
+const { lang, asset: a } = Astro.props;
+const t = useT(lang);
+const L = (p: string) => href(lang, p);
+const formats = (a.formats as string[]).filter((f) => f !== 'PNG').map((f) => (f === 'BLEND' ? '.blend' : f));
+const engines = (a.engines as string[]).filter((e) => e in ENGINES) as EngineKey[];
+const series = t(`series.${a.series}.title`);
+const guides = guidesFor(lang).filter((g) => ['3d-file-formats', 'mix-asset-packs'].includes(g.slug));
+const show = formats.length > 0 && engines.length > 0 && a.modelCount && a.triangles;
+const qa = show ? [
+  { q: t('pack.q1', { title: a.title }), a: t('pack.a1', { formats: formats.join(', '), engines: engines.map((e) => ENGINES[e].name).join(', ') }) },
+  { q: t('pack.q2'), a: t(a.series === '3d-pixel' ? 'pack.a2pixel' : 'pack.a2', { n: a.modelCount!, min: fmtNum(lang, a.triangles!.min), max: fmtNum(lang, a.triangles!.max) }) },
+  { q: t('pack.q3'), a: t('pack.a3') },
+  { q: t('pack.q4'), a: t('pack.a4', { series }) },
+] : [];
+---
+{show && (
+  <section class="facts" aria-labelledby="facts-h">
+    <h2 id="facts-h">{t('pack.goodToKnow')}</h2>
+    <dl>
+      {qa.map((x) => <div><dt>{x.q}</dt><dd>{x.a}</dd></div>)}
+    </dl>
+    <nav aria-label={t('landing.related')}>
+      <p class="facts-label">{t('landing.related')}</p>
+      <ul>
+        <li><a class="link" href={L(`/collections/${a.series}/`)}>{series}</a></li>
+        {engines.map((e) => <li><a class="link" href={L(`/engines/${e}/`)}>{t(`engine.${e}.title`)}</a></li>)}
+        {guides.map((g) => <li><a class="link" href={L(`/guides/${g.slug}/`)}>{g.title}</a></li>)}
+      </ul>
+    </nav>
+  </section>
+)}
+<style>
+  .facts { margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); display: grid; gap: var(--space-xl); }
+  .facts h2 { font-size: var(--text-section); }
+  .facts dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+  .facts dt { font-weight: 700; text-wrap: balance; }
+  .facts dd { margin: var(--space-xs) 0 0; max-width: 60ch; color: var(--color-ink-2); }
+  .facts-label { font-weight: 500; margin-bottom: var(--space-xs); }
+  .facts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+  @media (max-width: 60rem) { .facts dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+</style>

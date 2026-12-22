@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ListingHero from '../components/ListingHero.astro';
-import { guidesFor, inline, sectionId, GUIDES_UPDATED } from '../data/guides';
+import { guidesFor, inline, sectionId, guidePublished, guideUpdated } from '../data/guides';
 import { absolute, SITE } from '../data/site';
 import { useT, href, fmtDate } from '../i18n';
 
@@ -30,8 +30,8 @@ const jsonld = [
     url: absolute(L(path)),
     mainEntityOfPage: absolute(L(path)),
     image: absolute(image),
-    datePublished: GUIDES_UPDATED,
-    dateModified: GUIDES_UPDATED,
+    datePublished: guidePublished(slug),
+    dateModified: guideUpdated(slug),
     author: { '@type': 'Organization', name: SITE.brand, url: absolute('/') },
     publisher: { '@type': 'Organization', name: SITE.brand, url: absolute('/') },
   },
@@ -49,7 +49,7 @@ const jsonld = [
 <Base lang={lang} path={path} title={g.title} description={g.description} type="article" image={image} imageAlt={g.title} jsonld={jsonld}>
   <ListingHero title={g.title} crumbs={[{ href: L('/'), label: t('nav.home') }, { href: L('/guides/'), label: t('nav.guides') }, { label: g.title }]}>
     <p>{g.lead}</p>
-    <p class="meta">{t('guides.read', { n: g.minutes })} · {t('guides.updated', { date: fmtDate(lang, GUIDES_UPDATED) })}</p>
+    <p class="meta">{t('guides.read', { n: g.minutes })} · {t('guides.updated', { date: fmtDate(lang, guideUpdated(slug)) })}</p>
   </ListingHero>
   <div class="container guide">
     <nav class="toc" aria-labelledby="toc-h">

@@ -1,4 +1,62 @@
 {
+  "where-to-get-game-assets": {
+    "title": "Oyun Asset'i Nereden Bulunur? Ücretsiz ve Ücretli Siteler",
+    "short": "Ücretsiz ve ücretli oyun asset'leri bulabileceğiniz en iyi yerler ve paket indirmeden önce bakılacaklar.",
+    "description": "2026'da oyun asset'i nereden bulunur: ücretsiz CC0 siteleri, bağımsız paketler, Unity, Godot ve Unreal mağazaları ve indirmeden önce beş kontrol.",
+    "lead": "Tek bir en iyi asset sitesi yok. Doğru seçim motorunuza, bütçenize ve oyununuzun ne kadar özgün görünmesini istediğinize bağlıdır.",
+    "sections": [
+      {
+        "h": "Kısa cevap",
+        "ul": [
+          "Ücretsiz ve lisansı kolay: Kenney, [Quaternius](/creators/quaternius/) ve [KayKit](/creators/kaykit/)",
+          "Ücretsiz, lisansları karışık: OpenGameArt",
+          "Her stilde uygun fiyatlı bağımsız paketler: itch.io",
+          "Büyük paketler, araçlar ve hazır sistemler: Unity Asset Store ve Unreal Engine'in mağazası Fab",
+          "Bağımsız paketleri stile, motora ve fiyata göre yan yana görmek için: Game Assets"
+        ]
+      },
+      {
+        "h": "Ücretsiz asset siteleri",
+        "p": [
+          "Kenney, Quaternius ve KayKit paketlerinin çoğunu CC0 ile yayınlar; ticari oyunlarda kredi vermeden kullanabilirsiniz. OpenGameArt'ın arşivi çok büyüktür, ama her yüklemenin lisansı ayrıdır, her seferinde okuyun. [Ücretsiz asset'ler sayfamız](/free-assets/) bağımsız üreticilerin ücretsiz paketlerini listeler ve her gün güncellenir."
+        ]
+      },
+      {
+        "h": "Ücretli mağazalar",
+        "p": [
+          "Motor mağazaları; araç, shader ve tek motora özel hazır sistemlerde güçlüdür. Bağımsız üreticiler çoğunlukla itch.io'da satar; pek çok paket bir kahveden ucuzdur ve GLB, FBX ya da PNG gibi her motorda çalışan açık biçimlerle gelir. Aynı stilde birkaç paket gerekiyorsa toplu paketler fiyatı daha da düşürür."
+        ]
+      },
+      {
+        "h": "İndirmeden önce beş kontrol",
+        "ul": [
+          "Lisans: ticari kullanım, kredi ve dosyaları değiştirme izni",
+          "Biçim: Godot için GLB, Unity ve Unreal için FBX, 2D için PNG",
+          "Stil: ölçek, palet ve piksel boyutu elinizdekilere yakın mı",
+          "İçerik: yalnız kapak görseli değil, model, sprite ya da seslerin tam listesi",
+          "Güncellik: yakın tarihli güncelleme ya da yanıtlanmış yorumlar üreticinin ilgilendiğini gösterir"
+        ]
+      },
+      {
+        "h": "Game Assets nasıl çalışır?",
+        "p": [
+          "Bu site dosya satmaz. Bağımsız üreticilerin paketlerini bir araya getirir, siz de tek yerde karşılaştırırsınız: [3D modeller](/category/3d-models/), [2D çizimler](/category/2d-art/), [arayüz](/category/ui/), [ses](/category/audio/) ve fazlası; ya da motora göre [Unity](/engines/unity/), [Godot](/engines/godot/) ve [Unreal](/engines/unreal/). İndirme ve satın alma her zaman üreticinin kendi mağaza sayfasında olur, para ona gider."
+        ]
+      },
+      {
+        "h": "Başlamanın kolay yolu",
+        "p": [
+          "İlk bölümünüzün çoğunu karşılayan tek bir temel paket seçin, eksikleri ancak ondan sonra arayın. Aynı seriden iki üç paket, her yerden toplanmış on paketten iyi görünür. [Asset paketlerini karıştırma rehberimiz](/guides/mix-asset-packs/) farklı kaynakları nasıl birleştireceğinizi, [lisans rehberi](/guides/asset-licenses/) ise koşulları anlatır."
+        ]
+      }
+    ],
+    "related": [
+      "free-assets-game-jam",
+      "asset-licenses",
+      "mix-asset-packs"
+    ],
+    "cover": "3d"
+  },
   "free-assets-game-jam": {
     "title": "Game Jam İçin Ücretsiz Asset’ler: 48 Saatlik Kontrol Listesi",
     "short": "Jam kurallarına uyan ücretsiz asset’leri bulun, yapımcılarını doğru şekilde anın ve zaman baskısı altında bile görsel tutarlılığı koruyun.",
@@ -252,7 +310,7 @@
     "cover": "3d"
   },
   "3d-file-formats": {
-    "title": "GLB, FBX, OBJ mi .blend mi? Doğru 3D Formatı Seçmek",
+    "title": "GLB, FBX, OBJ ve .blend Farkı: Hangi 3D Format Kullanılmalı?",
     "short": "Unity, Godot, Unreal ve Blender’a hangi 3D dosya formatını import etmeli, ölçek, materyal ve animasyon sorunlarından nasıl kaçınmalı?",
     "description": "Oyun asset’leri için GLB, FBX, OBJ ve .blend: Unity, Godot 4, Unreal Engine ve Blender’da hangi format en iyi çalışır, yaygın import sorunları nasıl çözülür?",
     "lead": "Birçok 3D paket aynı modelleri birkaç formatta sunar. Motorunuza uygun olanı seçmek, materyal düzeltmeyle geçecek bir akşamı kurtarır.",
@@ -289,6 +347,16 @@
         "h": ".blend",
         "p": [
           "Blender’ın kaynak dosyası. Modifier’ları, koleksiyonları ve asset işaretlerini korur; bu yüzden modelleri düzenlemek ya da sahne render etmek istiyorsanız en iyi formattır. Oyun motorlarına ham .blend yerine dışa aktarılmış bir GLB veya FBX verin."
+        ]
+      },
+      {
+        "h": "GLB ve FBX: hızlı karşılaştırma",
+        "ul": [
+          "**Dosya:** GLB; mesh, materyal, doku ve animasyonları tek dosyada tutar. FBX çoğu zaman ayrı bir doku klasörüyle gelir.",
+          "**Materyal:** GLB materyalleri kullanıma hazır gelir. FBX materyallerini genellikle motorda yeniden kurmanız gerekir.",
+          "**Animasyon:** İkisi de iskelet ve klip saklar. Unity ve Unreal'da animasyon işlerinde yaygın seçim FBX'tir.",
+          "**Motor:** Godot 4 GLB'yi tercih eder. Unity ve Unreal en sorunsuz FBX ile çalışır.",
+          "**GLB ve .blend:** Modeli düzenlemek için .blend dosyasını saklayın, oyun için GLB dışa aktarın."
         ]
       },
       {

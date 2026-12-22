@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ListingHero from '../components/ListingHero.astro';
 import AssetCard from '../components/AssetCard.astro';
+import LandingNote from '../components/LandingNote.astro';
 import { absolute, SITE } from '../data/site';
 import { CATEGORIES, inCategory, popular } from '../data/market';
 import { useT, href } from '../i18n';
@@ -51,6 +52,7 @@ const ld = [
     {list.length > 0
       ? <div class="pack-grid" id="grid">{list.map((a, i) => <AssetCard asset={a} lang={lang} eager={i < 4} headingLevel="h2" />)}</div>
       : <p class="lead empty">{t('catpage.empty')} <a class="link" href={L('/sell/')}>{t('nav.sell')}</a></p>}
+    <LandingNote lang={lang} id={`cat:${cat.key}`} />
     <nav class="others" aria-label={t('catpage.others')}>
       <p class="small">{t('catpage.others')}</p>
       <ul>{CATEGORIES.filter((c) => c.key !== cat.key).map((c) => <li><a href={L(`/category/${c.slug}/`)}>{t(`catg.${c.key}.name`)} <span class="small">{inCategory(c.key).length}</span></a></li>)}</ul>

@@ -13,7 +13,7 @@ const n = (en: string, tr: string, de: string, es: string, fr: string, id: strin
 
 export const TAG_DEFS: Record<string, TagDef> = {
   'low-poly': { match: ['low-poly', 'lowpoly'], names: n('Low Poly', 'Low Poly', 'Low Poly', 'Low poly', 'Low poly', 'Low Poly', 'Low poly', 'ローポリ', '로우 폴리', 'Low poly', 'Low poly', 'Лоу-поли', 'Low poly', '低多边形') },
-  'pixel-art': { match: ['pixel-art', 'pixel', '8-bit', '16x16', '32x32'], names: n('Pixel Art', 'Pixel Art', 'Pixel-Art', 'Pixel art', 'Pixel art', 'Pixel Art', 'Pixel art', 'ピクセルアート', '픽셀 아트', 'Pixel art', 'Pixel art', 'Пиксель-арт', 'Pixel art', '像素风') },
+  'pixel-art': { match: ['pixel-art', 'pixel', '8-bit', '16x16', '32x32'], names: n('Pixel Art', 'Pixel Art', 'Pixel-Art', 'Pixel art', 'Pixel art', 'Pixel Art', 'Pixel art', 'ピクセルアート', '픽셀아트', 'Pixel art', 'Pixel art', 'Пиксель-арт', 'Pixel art', '像素风') },
   fantasy: { match: ['fantasy', 'medieval', 'magic'], names: n('Fantasy', 'Fantastik', 'Fantasy', 'Fantasía', 'Fantasy', 'Fantasi', 'Fantasy', 'ファンタジー', '판타지', 'Fantasy', 'Fantasia', 'Фэнтези', 'Giả tưởng', '奇幻') },
   props: { match: ['props'], names: n('Props', 'Dekor ve Obje', 'Props', 'Props', 'Props', 'Properti', 'Props', 'プロップ', '소품', 'Rekwizyty', 'Props', 'Пропсы', 'Đạo cụ', '道具摆件') },
   minimalist: { match: ['minimalist', 'minimal'], names: n('Minimalist', 'Minimalist', 'Minimalistisch', 'Minimalista', 'Minimaliste', 'Minimalis', 'Minimal', 'ミニマル', '미니멀', 'Minimalistyczne', 'Minimalista', 'Минимализм', 'Tối giản', '极简') },

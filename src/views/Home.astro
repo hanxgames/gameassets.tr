@@ -32,7 +32,7 @@ const tabs = [
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: t('home.title'),
+  name: t('home.title', { packs: nPacks }),
   numberOfItems: nPacks,
   itemListElement: popular.slice(0, 30).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: absolute(L(`/assets/${a.slug}/`)), name: a.title })),
 };
@@ -40,7 +40,7 @@ const itemList = {
 <Base
   lang={lang}
   path="/"
-  title={`${t('home.title')} | ${SITE.name}`}
+  title={`${t('home.title', { packs: nPacks })} | ${SITE.name}`}
   description={t('home.description', { packs: nPacks, creators: nCreators })}
   jsonld={[itemList]}
 >

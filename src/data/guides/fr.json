@@ -1,4 +1,62 @@
 {
+  "where-to-get-game-assets": {
+    "title": "Où trouver des assets de jeu ? Sites gratuits et payants comparés",
+    "short": "Les meilleurs endroits où trouver des assets de jeu gratuits et payants, et ce qu’il faut vérifier avant de télécharger.",
+    "description": "Où trouver des assets de jeu en 2026 : sites gratuits CC0, packs indépendants, boutiques pour Unity, Godot et Unreal, et cinq points à vérifier avant de télécharger.",
+    "lead": "Il n’existe pas un seul meilleur site d’assets. Le bon dépend de votre moteur, de votre budget et du degré d’originalité que vous voulez pour votre jeu.",
+    "sections": [
+      {
+        "h": "La réponse courte",
+        "ul": [
+          "Gratuit avec une licence simple : Kenney, [Quaternius](/creators/quaternius/) et [KayKit](/creators/kaykit/)",
+          "Gratuit avec des licences variées : OpenGameArt",
+          "Packs indépendants abordables dans tous les styles : itch.io",
+          "Gros packs, outils et systèmes complets : l’Unity Asset Store et Fab, la boutique de l’Unreal Engine",
+          "Packs indépendants comparés par style, moteur et prix : Game Assets"
+        ]
+      },
+      {
+        "h": "Les sites d’assets gratuits",
+        "p": [
+          "Kenney, Quaternius et KayKit publient la plupart de leurs packs en CC0 : vous pouvez les utiliser dans un jeu commercial sans crédit. OpenGameArt possède une archive immense, mais chaque dépôt a sa propre licence, à lire à chaque fois. Notre [page d’assets gratuits](/free-assets/) recense les packs gratuits de créateurs indépendants et est mise à jour chaque jour."
+        ]
+      },
+      {
+        "h": "Boutiques et places de marché payantes",
+        "p": [
+          "Les boutiques des moteurs brillent pour les outils, les shaders et les systèmes complets conçus pour un seul moteur. Les créateurs indépendants vendent souvent sur itch.io, où beaucoup de packs coûtent moins qu’un café et sont fournis en formats ouverts comme GLB, FBX ou PNG, utilisables partout. Si vous avez besoin de plusieurs packs dans un même style, les bundles font encore baisser le prix."
+        ]
+      },
+      {
+        "h": "Cinq points à vérifier avant de télécharger",
+        "ul": [
+          "Licence : usage commercial, crédit et droit de modifier les fichiers",
+          "Formats : GLB pour Godot, FBX pour Unity et Unreal, PNG pour la 2D",
+          "Style : échelle, palette et taille de pixel proches de ce que vous avez déjà",
+          "Contenu : la liste complète des modèles, sprites ou sons, pas seulement une image de couverture",
+          "Suivi : une mise à jour récente ou des commentaires avec réponse montrent que le créateur est présent"
+        ]
+      },
+      {
+        "h": "Comment fonctionne Game Assets",
+        "p": [
+          "Ce site ne vend pas de fichiers. Il réunit les packs de créateurs indépendants pour que vous puissiez les comparer au même endroit : [modèles 3D](/category/3d-models/), [art 2D](/category/2d-art/), [UI](/category/ui/), [audio](/category/audio/) et plus, ou par moteur pour [Unity](/engines/unity/), [Godot](/engines/godot/) et [Unreal](/engines/unreal/). Le téléchargement et l’achat se font toujours sur la page boutique du créateur, et l’argent lui revient."
+        ]
+      },
+      {
+        "h": "Une façon simple de commencer",
+        "p": [
+          "Choisissez un pack de base qui couvre l’essentiel de votre premier niveau, puis seulement cherchez ce qui manque. Deux ou trois packs d’une même série rendent mieux que dix venus de partout. Notre guide pour [mélanger des packs d’assets](/guides/mix-asset-packs/) montre comment réunir plusieurs sources, et le [guide des licences](/guides/asset-licenses/) explique les conditions."
+        ]
+      }
+    ],
+    "related": [
+      "free-assets-game-jam",
+      "asset-licenses",
+      "mix-asset-packs"
+    ],
+    "cover": "3d"
+  },
   "free-assets-game-jam": {
     "title": "Assets gratuits pour game jam : la checklist des 48 heures",
     "short": "Trouvez des assets gratuits conformes au règlement de votre jam, créditez-les correctement et gardez un style cohérent malgré la pression du temps.",
@@ -252,7 +310,7 @@
     "cover": "3d"
   },
   "3d-file-formats": {
-    "title": "GLB, FBX, OBJ ou .blend ? Choisir le bon format 3D",
+    "title": "GLB, FBX, OBJ ou .blend : quelle différence et quel format 3D choisir ?",
     "short": "Quel format de fichier 3D importer dans Unity, Godot, Unreal et Blender, et comment éviter les problèmes d’échelle, de matériaux et d’animations.",
     "description": "GLB, FBX, OBJ ou .blend pour vos assets de jeu : quel format fonctionne le mieux dans Unity, Godot 4, Unreal Engine et Blender, et comment corriger les soucis d’import.",
     "lead": "Beaucoup de packs 3D proposent les mêmes modèles en plusieurs formats. Choisir le bon pour votre moteur vous épargne une soirée à réparer des matériaux.",
@@ -289,6 +347,16 @@
         "h": ".blend",
         "p": [
           "Le fichier source de Blender. Il conserve les modificateurs, les collections et les marquages d’assets, c’est donc le meilleur format si vous voulez modifier les modèles ou faire des rendus de scènes. Les moteurs de jeu doivent recevoir un GLB ou un FBX exporté plutôt que le .blend brut."
+        ]
+      },
+      {
+        "h": "GLB ou FBX : comparaison rapide",
+        "ul": [
+          "**Fichiers :** un GLB réunit maillages, matériaux, textures et animations dans un seul fichier. Un FBX est souvent livré avec un dossier de textures à part.",
+          "**Matériaux :** ceux du GLB sont prêts dès l’import. Ceux du FBX sont en général à refaire dans le moteur.",
+          "**Animation :** les deux stockent squelettes et clips. Le FBX est le choix courant pour l’animation dans Unity et Unreal.",
+          "**Moteurs :** Godot 4 préfère le GLB. Unity et Unreal sont plus à l’aise avec le FBX.",
+          "**GLB ou .blend :** gardez le .blend pour modifier le modèle et exportez un GLB pour le jeu."
         ]
       },
       {
