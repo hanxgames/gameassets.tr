@@ -389,6 +389,8 @@
   "dash.noPacks": "还没有素材包。在上方添加第一个吧。",
   "creator.verified": "已认证创作者",
   "creator.metaTitle": "{name} 素材：{n} 个游戏素材包",
+  "creator.metaTitleFree": "{name} 素材：{n} 个素材包（{free} 个免费）",
+  "creator.metaTitleAllFree": "{name} 素材：{n} 个免费素材包",
   "dash.notFound": "暂未在 {url} 找到验证码。已经保存了吗？请一分钟后再试。",
   "err.store-page-not-found": "找不到页面。素材包是公开的吗？",
   "catg.2d.lead": "适用于 2D 游戏的像素画、精灵表、图块集、背景和角色美术。",

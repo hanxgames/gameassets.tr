@@ -389,6 +389,8 @@
   "dash.noPacks": "Aún no hay packs. Añade el primero arriba.",
   "creator.verified": "Creador verificado",
   "creator.metaTitle": "Assets de {name}: {n} packs para videojuegos",
+  "creator.metaTitleFree": "Assets de {name}: {n} packs ({free} gratis)",
+  "creator.metaTitleAllFree": "Assets de {name}: {n} packs gratis",
   "dash.notFound": "Aún no encontramos el código en {url}. ¿Lo guardaste? Inténtalo de nuevo en un minuto.",
   "err.store-page-not-found": "Página no encontrada. ¿El pack es público?",
   "catg.2d.lead": "Pixel art, sprite sheets, tilesets, fondos y arte de personajes para juegos 2D.",

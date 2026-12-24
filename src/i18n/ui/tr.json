@@ -389,6 +389,8 @@
   "dash.noPacks": "Henüz paket yok. İlkini yukarıdan ekle.",
   "creator.verified": "Doğrulanmış üretici",
   "creator.metaTitle": "{name} Asset'leri: {n} Oyun Asset Paketi",
+  "creator.metaTitleFree": "{name} Asset'leri: {n} Oyun Paketi ({free} Ücretsiz)",
+  "creator.metaTitleAllFree": "{name} Asset'leri: {n} Ücretsiz Oyun Paketi",
   "dash.notFound": "Kod henüz {url} adresinde bulunamadı. Kaydettin mi? Bir dakika sonra tekrar dene.",
   "err.store-page-not-found": "Sayfa bulunamadı. Paket herkese açık mı?",
   "catg.2d.lead": "2D oyunlar için pixel art, sprite sheet'ler, tileset'ler, arka planlar ve karakter çizimleri.",

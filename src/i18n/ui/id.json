@@ -389,6 +389,8 @@
   "dash.noPacks": "Belum ada paket. Tambahkan yang pertama di atas.",
   "creator.verified": "Kreator terverifikasi",
   "creator.metaTitle": "Aset {name}: {n} Paket Aset Game",
+  "creator.metaTitleFree": "Aset {name}: {n} Paket Game ({free} Gratis)",
+  "creator.metaTitleAllFree": "Aset {name}: {n} Paket Game Gratis",
   "dash.notFound": "Kode belum ditemukan di {url}. Sudah disimpan? Coba lagi dalam semenit.",
   "err.store-page-not-found": "Halaman tidak ditemukan. Apakah paketnya publik?",
   "catg.2d.lead": "Pixel art, sprite sheet, tileset, latar, dan art karakter untuk game 2D.",

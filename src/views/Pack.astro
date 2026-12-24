@@ -40,6 +40,15 @@ const { short, headline } = packText(lang, a);
 // Translated description when one exists; otherwise the owner's English text from itch.io.
 const desc = packDescription(lang, a);
 const pagePath = `/assets/${a.slug}/`;
+// Store tags that name an engine or a category go to that page; the rest go to their tag page, if there is one.
+const TAG_PATHS: Record<string, string> = {
+  unity: '/engines/unity/', godot: '/engines/godot/', unreal: '/engines/unreal/', 'unreal-engine': '/engines/unreal/', blender: '/engines/blender/',
+  '3d': '/category/3d-models/', '2d': '/category/2d-art/', gui: '/category/ui/', 'user-interface': '/category/ui/', audio: '/category/audio/', vfx: '/category/vfx/',
+};
+const tagPath = (tag: string) => {
+  const page = tagPageFor(tag);
+  return TAG_PATHS[tag.toLowerCase()] ?? (page && `/tags/${page}/`);
+};
 const views = statOf(a.slug).v;
 const [byPre, byPost = ''] = t('pack.by', { name: '|~|' }).split('|~|');
 const seoTitle = community ? communitySeoTitle(t, a, creator.name, catName) : packSeoTitle(t, a);
@@ -163,7 +172,8 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
       </article>
       <aside class="side">
         <h2>{t('pack.tags')}</h2>
-        <ul class="tags">{(a.tags as string[]).map((tag) => { const page = tagPageFor(tag); return <li><a href={page ? L(`/tags/${page}/`) : `${L('/assets/')}?q=${encodeURIComponent(tag.replace(/-/g, ' '))}`} rel={page ? undefined : 'nofollow'}>{tag.replace(/-/g, ' ')}</a></li>; })}</ul>
+        {/* Tags without a page of their own open a search. They are buttons, not links: Google was spending its crawl on hundreds of ?q= addresses. */}
+        <ul class="tags" data-search-base={L('/assets/')}>{(a.tags as string[]).map((tag) => { const page = tagPath(tag); const label = tag.replace(/-/g, ' '); return <li>{page ? <a href={L(page)}>{label}</a> : <button type="button" data-search={label}>{label}</button>}</li>; })}</ul>
         {!community && engines.length > 0 && <h2>{t('pack.quickStart')}</h2>}
         {!community && engines.slice(0, 3).map((e) => <p><strong>{ENGINES[e].name}.</strong> {t(`engine.${e}.how`)}</p>)}
         <BuyButton asset={a} lang={lang} block label={a.priceValue ? t('pack.getFor', { price: a.price }) : t('buy.free')} />
@@ -240,10 +250,10 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
   .side h2 { font-size: var(--text-xl); }
   .side p { font-size: var(--text-sm); color: var(--color-ink-2); }
   .tags { list-style: none; margin: 0 0 var(--space-md); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-  .tags a { display: inline-block; padding: var(--space-2xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-  .tags a:hover { background: var(--color-ink); color: var(--color-paper); }
-  .tags a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  .tags a:active { background: var(--color-ink-2); color: var(--color-paper); }
+  .tags a, .tags button { display: inline-block; padding: var(--space-2xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); background: none; color: inherit; font-family: inherit; line-height: inherit; cursor: pointer; font-size: var(--text-sm); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+  .tags a:hover, .tags button:hover { background: var(--color-ink); color: var(--color-paper); }
+  .tags a:focus-visible, .tags button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .tags a:active, .tags button:active { background: var(--color-ink-2); color: var(--color-paper); }
 
   .sticky-buy { display: none; }
   @media (max-width: 60rem) {
@@ -269,6 +279,10 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
 </style>
 
 <script>
+  document.querySelectorAll<HTMLButtonElement>('.tags button[data-search]').forEach((b) => b.addEventListener('click', () => {
+    location.href = `${b.closest<HTMLElement>('.tags')!.dataset.searchBase}?q=${encodeURIComponent(b.dataset.search!)}`;
+  }));
+
   const srcs: string[] = JSON.parse(document.getElementById('gallery-data')!.textContent || '[]');
   const mainImg = document.getElementById('main-img') as HTMLImageElement;
   const mainBtn = document.getElementById('main-shot') as HTMLButtonElement;

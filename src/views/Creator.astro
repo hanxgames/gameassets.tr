@@ -44,7 +44,7 @@ const ld = [
   },
 ];
 ---
-<Base lang={lang} path={path} title={t('creator.metaTitle', { name: c.name, n: packs.length })} description={desc} image={packs[0]?.cover.src?.startsWith('/') ? packs[0].cover.src : undefined} jsonld={ld} noindex={packs.length === 0} enOnly={!c.house}>
+<Base lang={lang} path={path} title={t(free === 0 ? 'creator.metaTitle' : free === packs.length ? 'creator.metaTitleAllFree' : 'creator.metaTitleFree', { name: c.name, n: packs.length, free })} description={desc} image={packs[0]?.cover.src?.startsWith('/') ? packs[0].cover.src : undefined} jsonld={ld} noindex={packs.length === 0} enOnly={!c.house}>
   <header class="listing-head">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={L('/')}>{t('nav.home')}</a></li><li><a href={L('/creators/')}>{t('nav.creators')}</a></li><li><span aria-current="page">{c.name}</span></li></ol></nav>

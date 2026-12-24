@@ -40,6 +40,12 @@ export const TAG_DEFS: Record<string, TagDef> = {
   cartoon: { match: ['cartoon', 'toon', 'stylized'], names: n('Cartoon', 'Çizgi Film', 'Cartoon', 'Cartoon', 'Cartoon', 'Kartun', 'Cartoon', 'トゥーン', '카툰', 'Kreskówkowe', 'Cartoon', 'Мультяшные', 'Hoạt hình', '卡通') },
   dungeon: { match: ['dungeon', 'dungeon-crawler'], names: n('Dungeon', 'Zindan', 'Dungeon', 'Mazmorras', 'Donjon', 'Dungeon', 'Dungeon', 'ダンジョン', '던전', 'Lochy', 'Masmorra', 'Подземелья', 'Hầm ngục', '地牢') },
   music: { match: ['music', 'soundtrack', 'loop'], names: n('Game Music', 'Oyun Müziği', 'Spielmusik', 'Música para juegos', 'Musique de jeu', 'Musik Game', 'Musica per giochi', 'ゲーム音楽', '게임 음악', 'Muzyka do gier', 'Música para jogos', 'Музыка для игр', 'Nhạc game', '游戏音乐') },
+  cc0: { match: ['cc0'], names: n('CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0', 'CC0') },
+  sprites: { match: ['sprites', 'sprite', 'spritesheet'], names: n('2D Sprite', '2D Sprite', '2D-Sprite', 'Sprites 2D', 'Sprites 2D', 'Sprite 2D', 'Sprite 2D', '2Dスプライト', '2D 스프라이트', 'Sprite’y 2D', 'Sprites 2D', '2D спрайты', 'Sprite 2D', '2D 精灵图') },
+  tilesets: { match: ['tileset', 'tilesets', 'tilemap', 'tiles'], names: n('Tileset', 'Tileset', 'Tileset', 'Tilesets', 'Tilesets', 'Tileset', 'Tileset', 'タイルセット', '타일셋', 'Tilesety', 'Tilesets', 'Тайлсеты', 'Tileset', '瓦片集') },
+  textures: { match: ['textures', 'texture', 'seamless'], names: n('Texture', 'Doku', 'Textur', 'Texturas', 'Textures', 'Tekstur', 'Texture', 'テクスチャ', '텍스처', 'Tekstury', 'Texturas', 'Текстуры', 'Texture', '纹理') },
+  'sound-effects': { match: ['sound-effects', 'sfx', 'sound-effect'], names: n('Sound Effect', 'Ses Efekti', 'Soundeffekt', 'Efectos de sonido', 'Effets sonores', 'Efek Suara', 'Effetti sonori', '効果音', '효과음', 'Efekty dźwiękowe', 'Efeitos sonoros', 'Звуковые эффекты', 'Hiệu ứng âm thanh', '音效') },
+  isometric: { match: ['isometric'], names: n('Isometric', 'İzometrik', 'Isometrisch', 'Isométricos', 'Isométrique', 'Isometrik', 'Isometrici', 'アイソメトリック', '아이소메트릭', 'Izometryczne', 'Isométricos', 'Изометрия', 'Isometric', '等距') },
 };
 
 const isFree = (a: Listing) => !a.priceValue;

@@ -389,6 +389,8 @@
   "dash.noPacks": "아직 팩이 없습니다. 위에서 첫 팩을 추가하세요.",
   "creator.verified": "인증된 크리에이터",
   "creator.metaTitle": "{name} 에셋: 게임 에셋 팩 {n}개",
+  "creator.metaTitleFree": "{name} 에셋: 게임 팩 {n}개 (무료 {free}개)",
+  "creator.metaTitleAllFree": "{name} 에셋: 무료 게임 팩 {n}개",
   "dash.notFound": "{url}에서 아직 코드를 찾지 못했습니다. 저장하셨나요? 1분 후 다시 시도하세요.",
   "err.store-page-not-found": "페이지를 찾을 수 없습니다. 팩이 공개 상태인가요?",
   "catg.2d.lead": "2D 게임을 위한 픽셀 아트, 스프라이트 시트, 타일셋, 배경, 캐릭터 아트.",

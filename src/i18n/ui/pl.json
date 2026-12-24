@@ -389,6 +389,8 @@
   "dash.noPacks": "Nie masz jeszcze paczek. Dodaj pierwszą powyżej.",
   "creator.verified": "Zweryfikowany twórca",
   "creator.metaTitle": "Assety {name}: paczki do gier ({n})",
+  "creator.metaTitleFree": "Assety {name} – paczki: {n}, darmowe: {free}",
+  "creator.metaTitleAllFree": "Assety {name} – darmowe paczki: {n}",
   "dash.notFound": "Nie znaleziono jeszcze kodu na {url}. Zapisałeś go? Spróbuj ponownie za minutę.",
   "err.store-page-not-found": "Nie znaleziono strony. Czy paczka jest publiczna?",
   "catg.2d.lead": "Pixel art, sprite sheety, tilesety, tła i grafiki postaci do gier 2D.",

@@ -28,7 +28,7 @@ const EN_ONLY = new RegExp(
 );
 // Sitemap dates and pictures. lastmod says when a page really changed (a date that moves on every build is ignored by search
 // engines): packs use their store update, everything else CONTENT_REV. Raise CONTENT_REV when page texts or templates change.
-const CONTENT_REV = '2026-12-22T00:00:00.000Z';
+const CONTENT_REV = '2026-12-24T00:00:00.000Z';
 const newest = (...d) => d.filter(Boolean).map((x) => new Date(x).toISOString()).sort().pop();
 const PACK_INFO = new Map([
   ...(MARKET.packs || []).map((p) => [p.id, p]),

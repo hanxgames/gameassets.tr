@@ -389,6 +389,8 @@
   "dash.noPacks": "Chưa có gói nào. Hãy thêm gói đầu tiên ở trên.",
   "creator.verified": "Nhà sáng tạo đã xác minh",
   "creator.metaTitle": "Asset của {name}: {n} gói asset game",
+  "creator.metaTitleFree": "Asset của {name}: {n} gói ({free} miễn phí)",
+  "creator.metaTitleAllFree": "Asset của {name}: {n} gói miễn phí",
   "dash.notFound": "Chưa tìm thấy mã trên {url}. Bạn đã lưu chưa? Thử lại sau một phút.",
   "err.store-page-not-found": "Không tìm thấy trang. Gói có đang ở chế độ công khai không?",
   "catg.2d.lead": "Pixel art, sprite sheet, tileset, hình nền và đồ họa nhân vật cho game 2D.",

@@ -389,6 +389,8 @@
   "dash.noPacks": "Noch keine Packs. Füge oben dein erstes hinzu.",
   "creator.verified": "Verifizierter Creator",
   "creator.metaTitle": "{name} Assets: {n} Game-Asset-Packs",
+  "creator.metaTitleFree": "{name} Assets: {n} Game-Packs ({free} gratis)",
+  "creator.metaTitleAllFree": "{name} Assets: {n} kostenlose Game-Packs",
   "dash.notFound": "Code noch nicht auf {url} gefunden. Gespeichert? Versuch es in einer Minute noch einmal.",
   "err.store-page-not-found": "Seite nicht gefunden. Ist das Pack öffentlich?",
   "catg.2d.lead": "Pixel Art, Spritesheets, Tilesets, Hintergründe und Charakter-Art für 2D-Games.",

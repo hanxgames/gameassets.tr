@@ -389,6 +389,8 @@
   "dash.noPacks": "まだパックがありません。上から最初のパックを追加しましょう。",
   "creator.verified": "認証済みクリエイター",
   "creator.metaTitle": "{name}のアセット：ゲーム素材{n}パック",
+  "creator.metaTitleFree": "{name}のアセット：{n}パック（無料{free}）",
+  "creator.metaTitleAllFree": "{name}のアセット：無料{n}パック",
   "dash.notFound": "{url}でコードがまだ見つかりません。保存しましたか？1分ほどしてからもう一度お試しください。",
   "err.store-page-not-found": "ページが見つかりません。パックは公開されていますか？",
   "catg.2d.lead": "2Dゲーム向けのピクセルアート、スプライトシート、タイルセット、背景、キャラクターアート。",
