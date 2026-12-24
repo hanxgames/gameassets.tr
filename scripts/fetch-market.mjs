@@ -72,20 +72,33 @@ function avatarFrom(html) {
 }
 
 // Some free packs have no checkout: their /purchase page is a 404 and the files download from the store page itself.
-// Only a clear 404 switches the button; a rate limit or network error keeps the checkout link.
+// Only a clear 404 switches the button; a rate limit (429) or network error is retried with a growing pause.
+async function checkoutStatus(url) {
+  let status = 0;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 4000 * attempt));
+    const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; gameassets.tr build)' }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+    await res?.body?.cancel().catch(() => {});
+    status = res?.status ?? 0;
+    if (status && status !== 429 && status < 500) break;
+  }
+  return status;
+}
 async function fixFreeLinks(packs) {
   const queue = packs.filter((p) => p.free && /^https:\/\/[a-z0-9_-]+\.itch\.io\//.test(p.buyUrl || '') && p.storeUrl);
   let fixed = 0;
+  const unchecked = [];
   await Promise.all(
-    Array.from({ length: 4 }, async () => {
+    Array.from({ length: 3 }, async () => {
       for (let p; (p = queue.shift()); ) {
-        const res = await fetch(p.buyUrl, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; gameassets.tr build)' }, signal: AbortSignal.timeout(10000) }).catch(() => null);
-        await res?.body?.cancel().catch(() => {});
-        if (res?.status === 404) { p.buyUrl = p.storeUrl; fixed++; }
+        const status = await checkoutStatus(p.buyUrl);
+        if (status === 404) { p.buyUrl = p.storeUrl; fixed++; }
+        else if (status !== 200) unchecked.push(`${p.id} (${status || 'no answer'})`);
       }
     }),
   );
   if (fixed) console.log(`✔ ${fixed} free packs without a checkout now link to their store page`);
+  if (unchecked.length) console.warn(`! ${unchecked.length} free pack checkouts not checked: ${unchecked.join(', ')}`);
 }
 
 async function main() {
