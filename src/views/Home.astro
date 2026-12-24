@@ -190,6 +190,7 @@ const itemList = {
   .mk-search { display: flex; gap: var(--space-xs); width: 100%; }
   .mk-search input { flex: 1; min-width: 0; min-height: 52px; padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-md); }
   .mk-search input::placeholder { color: var(--color-muted); }
+  .mk-search input:placeholder-shown { text-overflow: ellipsis; }
   .mk-search input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 0; }
   @media (max-width: 60rem) { .mk-top-grid { grid-template-columns: minmax(0, 1fr); align-items: start; } }
 

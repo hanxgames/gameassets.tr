@@ -19,11 +19,23 @@ const cats = CATEGORIES.map((c) => ({ key: c.key, name: t(`catg.${c.key}.name`) 
 const house = catalog.assets.map((a) => ({ id: a.slug, title: a.title, cover: a.cover.sm, url: a.url, panelHidden: panelHidden.has(a.slug) }));
 const cfg = { strings, cats, lang, creatorBase: L('/creators/'), assetBase: L('/assets/'), house };
 const terms = `<a class="link" href="${L('/terms/')}">${t('footer.terms')}</a>`;
+// The dashboard's sections, one at a time on screen.
+const TABS = [
+  { id: 'packs', panel: 'packs-panel', name: t('dash.packsH2') },
+  { id: 'add', panel: 'add', name: t('dash.addH2') },
+  { id: 'stats', panel: 'stats-panel', name: t('dash.statsH2') },
+  { id: 'badge', panel: 'badge-panel', name: t('dash.tabBadge') },
+  { id: 'profile', panel: 'profile-panel', name: t('dash.profileH2') },
+];
+// Capitals in a Turkish page would turn the brand into "İTCH.İO": mark it as English inside headings and buttons.
+const brand = (s: string) => `<span>${s.replace(/itch\.io/g, '<span lang="en">itch.io</span>')}</span>`;
+// The button in itch.io's text editor that switches to HTML.
+const HTML_BTN = '<kbd class="html-btn">&lt;&gt;</kbd>';
 const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}</a>`;
 ---
 <Base lang={lang} path="/dashboard/" title={t('dash.title')} description={t('join.lead')} noindex>
-  <div class="container app" id="app" aria-live="polite">
-    <p class="loading" id="loading">{t('dash.loading')}</p>
+  <div class="container app" id="app">
+    <p class="loading" id="loading" role="status">{t('dash.loading')}</p>
 
     <!-- Sign in / sign up -->
     <section class="panel auth" id="v-auth" hidden>
@@ -91,7 +103,10 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     <!-- Dashboard -->
     <div id="v-dash" hidden>
       <header class="dash-head">
-        <h1 id="hello"></h1>
+        <div class="who">
+          <h1 id="hello"></h1>
+          <p class="ok" id="store-ok" hidden></p>
+        </div>
         <p class="row">
           <a class="link" id="profile-link" href="#">{t('dash.viewProfile')}</a>
           <button class="btn btn--sm" type="button" id="sign-out">{t('dash.signOut')}</button>
@@ -100,126 +115,195 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       <p class="notice" id="status-banner" hidden></p>
       <p class="notice" id="verify-banner" hidden><span id="verify-text"></span> <button class="linkish" type="button" id="resend">{t('dash.resend')}</button></p>
 
-      <section class="panel" id="store">
-        <h2>{t('dash.storeH2')}</h2>
-        <div id="store-done" hidden><p class="ok" id="store-ok"></p></div>
-        <div id="store-todo" hidden>
-          <p>{t('dash.storeLead')}</p>
-          <p class="row"><button class="btn btn--primary" type="button" id="connect">{t('dash.connect')}</button></p>
-          <details class="alt">
-            <summary>{t('dash.codeAlt')}</summary>
-            <form id="code-form" class="form inline" novalidate>
-              <label>{t('dash.storeUser')}<input name="storeUser" autocapitalize="off" spellcheck="false" required /></label>
-              <button class="btn" type="submit">{t('dash.getCode')}</button>
+      <!-- First steps: shown until all four are done or the creator hides the list. -->
+      <section class="panel start" id="start" aria-labelledby="start-h" hidden>
+        <div class="start-head">
+          <h2 id="start-h">{t('dash.startH2')}</h2>
+          <p class="small" id="start-count"></p>
+          <button class="linkish small" type="button" id="start-hide" hidden>{t('dash.startHide')}</button>
+        </div>
+        <ol class="steps">
+          <li class="step" id="step-store">
+            <span class="step-n" aria-hidden="true">1</span>
+            <div class="step-body">
+              <h3>{t('dash.storeH2')} <span class="visually-hidden step-state">{t('dash.stepDone')}</span></h3>
+              <div class="step-more" id="store-todo">
+                <p>{t('dash.storeLead')}</p>
+                <p class="row"><button class="btn btn--primary" type="button" id="connect" set:html={brand(t('dash.connect'))} /></p>
+                <details class="alt">
+                  <summary>{t('dash.codeAlt')}</summary>
+                  <form id="code-form" class="form inline" novalidate>
+                    <label>{t('dash.storeUser')}<input name="storeUser" autocapitalize="off" spellcheck="false" required /></label>
+                    <button class="btn" type="submit">{t('dash.getCode')}</button>
+                  </form>
+                  <div id="code-box" hidden>
+                    <p class="code" id="code"></p>
+                    <p>{t('dash.codeSteps')}</p>
+                    <button class="btn btn--primary" type="button" id="verify">{t('dash.verify')}</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </li>
+          {[
+            { id: 'add', n: 2, title: t('dash.stepAdd'), lead: t('dash.addLead'), go: t('dash.addH2') },
+            { id: 'profile', n: 3, title: t('dash.stepProfile'), lead: t('dash.stepProfileLead'), go: t('dash.edit') },
+            { id: 'badge', n: 4, title: t('dash.stepBadge'), lead: t('dash.stepBadgeLead'), go: t('dash.stepBadgeGo') },
+          ].map((s) => (
+            <li class="step" id={`step-${s.id}`}>
+              <span class="step-n" aria-hidden="true">{s.n}</span>
+              <div class="step-body">
+                <h3><Fragment set:html={brand(s.title)} /> <span class="visually-hidden step-state">{t('dash.stepDone')}</span></h3>
+                <p class="step-more small">{s.lead}</p>
+              </div>
+              <button class="btn btn--sm step-go" type="button" data-go={s.id} aria-label={`${s.title}: ${s.go}`}>{s.go}</button>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div class="work" id="work">
+        <div class="tabs" role="tablist" aria-label={t('dash.tabsLabel')} id="tabs">
+          {TABS.map((x) => <button class="tab" type="button" role="tab" id={`tab-${x.id}`} data-tab={x.id} aria-controls={x.panel} aria-selected="false" tabindex="-1" hidden>{x.name}{x.id === 'packs' && <span class="tab-n" id="packs-n" hidden></span>}</button>)}
+        </div>
+        <p class="panel" id="work-loading">{t('dash.loading')}</p>
+
+        <section class="panel" id="packs-panel" role="tabpanel" aria-labelledby="tab-packs" tabindex="-1" hidden>
+          <h2>{t('dash.packsH2')}</h2>
+          <p class="small" id="house-note" hidden>{t('dash.houseNote')}</p>
+          <div class="empty" id="no-packs" hidden>
+            <p>{t('dash.noPacks')}</p>
+            <button class="btn btn--primary" type="button" id="first-pack" data-go="add">{t('dash.addH2')}</button>
+          </div>
+          <ul class="pack-list" id="pack-list"></ul>
+        </section>
+
+        <section class="panel" id="add" role="tabpanel" aria-labelledby="tab-add" tabindex="-1" hidden>
+          <div class="pick" id="add-pick">
+            <h2>{t('dash.addH2')}</h2>
+            <p>{t('dash.addLead')}</p>
+            <div id="store-packs" hidden>
+              <h3>{t('dash.yourPacks')}</h3>
+              <p class="small" id="all-listed" hidden>{t('dash.allListed')}</p>
+              <ul class="store-list" id="store-list"></ul>
+            </div>
+            <p class="row"><button class="btn btn--sm" type="button" id="fetch-packs"><span id="fetch-first" set:html={brand(t('dash.fetchPacks'))} /><span id="fetch-again" set:html={brand(t('dash.refetch'))} hidden /></button></p>
+            <form id="url-form" class="form inline by-link" novalidate>
+              <label>{t('dash.orLink')}<input name="url" type="url" placeholder="https://name.itch.io/pack" required /></label>
+              <button class="btn" type="submit">{t('dash.preview')}</button>
             </form>
-            <div id="code-box" hidden>
-              <p class="code" id="code"></p>
-              <p>{t('dash.codeSteps')}</p>
-              <button class="btn btn--primary" type="button" id="verify">{t('dash.verify')}</button>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section class="panel badge-panel" id="badge-panel" hidden>
-        <h2>{t('dash.badgeH2')}</h2>
-        <p>{t('dash.badgeLead')}</p>
-        <div class="badge-previews">
-          <figure><span class="bp bp--light"><img src="/badge/listed-light.png" alt={t('dash.badgeAlt')} width="175" height="59" /></span><figcaption><a class="link" href="/badge/listed-light.png" download="game-assets-badge-light.png">{t('dash.badgeLight')}</a></figcaption></figure>
-          <figure><span class="bp bp--dark"><img src="/badge/listed-dark.png" alt={t('dash.badgeAlt')} width="175" height="59" /></span><figcaption><a class="link" href="/badge/listed-dark.png" download="game-assets-badge-dark.png">{t('dash.badgeDark')}</a></figcaption></figure>
-        </div>
-        <div class="form">
-          <label>{t('dash.badgeLink')}<span class="copy-row"><input id="badge-url" readonly /><button class="btn btn--sm" type="button" data-copy="badge-url">{t('dash.copy')}</button></span></label>
-          <label>{t('dash.badgeHtml')}<span class="copy-row"><textarea id="badge-html" rows="3" readonly></textarea><button class="btn btn--sm" type="button" data-copy="badge-html">{t('dash.copy')}</button></span></label>
-        </div>
-        <p class="small">{t('dash.badgeItch')}</p>
-      </section>
-
-      <section class="panel" id="add">
-        <h2>{t('dash.addH2')}</h2>
-        <p>{t('dash.addLead')}</p>
-        <form id="url-form" class="form inline" novalidate>
-          <label>{t('dash.packUrl')}<input name="url" type="url" placeholder="https://name.itch.io/pack" required /></label>
-          <button class="btn" type="submit">{t('dash.preview')}</button>
-        </form>
-        <p class="row small"><button class="linkish" type="button" id="fetch-packs">{t('dash.fetchPacks')}</button></p>
-        <div id="store-packs" hidden>
-          <h3>{t('dash.yourPacks')}</h3>
-          <p class="small" id="all-listed" hidden>{t('dash.allListed')}</p>
-          <ul class="store-list" id="store-list"></ul>
-        </div>
-        <form id="publish-form" class="form preview" hidden novalidate>
-          <div class="frame frame--cover"><img id="pv-cover" alt="" referrerpolicy="no-referrer" /></div>
-          <div class="pv-fields">
-            <p class="small" id="pv-price"></p>
-            <label>{t('dash.titleField')}<input name="title" maxlength="80" required /></label>
-            <label>{t('dash.categoryField')}<select name="category">{cats.map((c) => <option value={c.key}>{c.name}</option>)}</select></label>
-            <label>{t('dash.tagsField')}<input name="tags" maxlength="400" /></label>
-            <label>{t('dash.shortField')}<textarea name="short" maxlength="200" rows="3"></textarea></label>
-            <label id="about-field" hidden>{t('dash.descField')}<textarea name="about" maxlength="20000" rows="8"></textarea><span class="hint small">{t('dash.descHint')}</span></label>
-            <p class="row"><button class="btn btn--primary" type="submit">{t('dash.publish')}</button><button class="btn" type="button" id="pv-cancel">{t('dash.cancel')}</button></p>
           </div>
-        </form>
-      </section>
-
-      <section class="panel stats" id="stats-panel" hidden>
-        <div class="st-head">
-          <h2>{t('dash.statsH2')}</h2>
-          <div class="st-controls">
-            <div class="seg" role="group" aria-label={t('dash.rangeLabel')}>
-              <button type="button" data-range="7" aria-pressed="true">{t('dash.range7')}</button>
-              <button type="button" data-range="30" aria-pressed="false">{t('dash.range30')}</button>
+          <form id="publish-form" class="form preview" hidden novalidate>
+            <h2 class="pv-h">{t('dash.checkH2')}</h2>
+            <div class="frame frame--cover"><img id="pv-cover" alt="" referrerpolicy="no-referrer" /></div>
+            <div class="pv-fields">
+              <p class="small" id="pv-price"></p>
+              <label>{t('dash.titleField')}<input name="title" maxlength="80" required /></label>
+              <label>{t('dash.categoryField')}<select name="category">{cats.map((c) => <option value={c.key}>{c.name}</option>)}</select></label>
+              <label>{t('dash.tagsField')}<input name="tags" maxlength="400" /></label>
+              <label>{t('dash.shortField')}<textarea name="short" maxlength="200" rows="3"></textarea></label>
+              <label id="about-field" hidden>{t('dash.descField')}<textarea name="about" maxlength="20000" rows="8"></textarea><span class="hint small">{t('dash.descHint')} <a class="link" id="pv-store" href="#" target="_blank" rel="noopener">{t('dash.openStore')}</a></span></label>
+              <p class="row"><button class="btn btn--primary" type="submit">{t('dash.publish')}</button><button class="btn" type="button" id="pv-cancel">{t('dash.cancel')}</button></p>
             </div>
-            <label class="visually-hidden" for="st-pack">{t('dash.packFilter')}</label>
-            <select id="st-pack"><option value="">{t('dash.allPacks')}</option></select>
+          </form>
+        </section>
+
+        <section class="panel stats" id="stats-panel" role="tabpanel" aria-labelledby="tab-stats" tabindex="-1" hidden>
+          <div class="st-head">
+            <h2>{t('dash.statsH2')}</h2>
+            <div class="st-controls">
+              <div class="seg" role="group" aria-label={t('dash.rangeLabel')}>
+                <button type="button" data-range="7" aria-pressed="true">{t('dash.range7')}</button>
+                <button type="button" data-range="30" aria-pressed="false">{t('dash.range30')}</button>
+              </div>
+              <label class="visually-hidden" for="st-pack">{t('dash.packFilter')}</label>
+              <select id="st-pack"><option value="">{t('dash.allPacks')}</option></select>
+            </div>
           </div>
-        </div>
-        <div class="kpis">
-          <button class="kpi" type="button" data-metric="v" aria-pressed="true"><span class="k-label">{t('dash.kViews')}</span><span class="k-num" id="k-v">0</span><span class="k-sub" id="k-v-sub"></span></button>
-          <button class="kpi" type="button" data-metric="c" aria-pressed="false"><span class="k-label">{t('dash.kClicks')}</span><span class="k-num" id="k-c">0</span><span class="k-sub" id="k-c-sub"></span></button>
-          <div class="kpi"><span class="k-label">{t('dash.kRate')}</span><span class="k-num" id="k-r">0%</span><span class="k-sub" id="k-r-sub"></span></div>
-          <div class="kpi"><span class="k-label">{t('dash.kLikes')}</span><span class="k-num" id="k-l">0</span><span class="k-sub" id="k-l-sub"></span></div>
-        </div>
-        <figure class="chart">
-          <figcaption class="small" id="chart-cap"></figcaption>
-          <div class="chart-box" id="chart"></div>
-          <div class="chart-tip" id="chart-tip" role="status" hidden></div>
-          <table class="visually-hidden" id="chart-table"></table>
-        </figure>
-        <p class="small" id="st-empty" hidden>{t('dash.noData')}</p>
-      </section>
+          <div class="kpis">
+            <button class="kpi" type="button" data-metric="v" aria-pressed="true"><span class="k-label">{t('dash.kViews')}</span><span class="k-num" id="k-v">0</span><span class="k-sub" id="k-v-sub"></span></button>
+            <button class="kpi" type="button" data-metric="c" aria-pressed="false"><span class="k-label">{t('dash.kClicks')}</span><span class="k-num" id="k-c">0</span><span class="k-sub" id="k-c-sub"></span></button>
+            <div class="kpi"><span class="k-label">{t('dash.kRate')}</span><span class="k-num" id="k-r">0%</span><span class="k-sub" id="k-r-sub"></span></div>
+            <div class="kpi"><span class="k-label">{t('dash.kLikes')}</span><span class="k-num" id="k-l">0</span><span class="k-sub" id="k-l-sub"></span></div>
+          </div>
+          <figure class="chart">
+            <figcaption class="small" id="chart-cap"></figcaption>
+            <div class="chart-box" id="chart"></div>
+            <div class="chart-tip" id="chart-tip" role="status" hidden></div>
+            <table class="visually-hidden" id="chart-table"></table>
+          </figure>
+          <p class="small" id="st-empty" hidden>{t('dash.noData')}</p>
+          <h3 class="by-pack">{t('dash.byPack')}</h3>
+          <div class="table-wrap">
+            <table class="packs">
+              <thead><tr>
+                <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="title">{t('dash.colPack')}</button></th>
+                <th scope="col" aria-sort="descending"><button type="button" class="sort" data-sort="v">{t('dash.kViews')}</button></th>
+                <th scope="col">{t('dash.colTrend')}</th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="c">{t('dash.kClicks')}</button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="r">{t('dash.colRate')}</button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="l">{t('dash.colLikes')}</button></th>
+              </tr></thead>
+              <tbody id="packs"></tbody>
+            </table>
+          </div>
+        </section>
 
-      <section class="panel">
-        <h2>{t('dash.packsH2')}</h2>
-        <p class="small" id="house-note" hidden>{t('dash.houseNote')}</p>
-        <p id="no-packs">{t('dash.noPacks')}</p>
-        <div class="table-wrap" id="packs-wrap" hidden>
-          <table class="packs">
-            <thead><tr>
-              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="title">{t('dash.colPack')}</button></th>
-              <th scope="col" aria-sort="descending"><button type="button" class="sort" data-sort="v">{t('dash.kViews')}</button></th>
-              <th scope="col">{t('dash.colTrend')}</th>
-              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="c">{t('dash.kClicks')}</button></th>
-              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="r">{t('dash.colRate')}</button></th>
-              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="l">{t('dash.colLikes')}</button></th>
-              <th scope="col">{t('dash.colStatus')}</th>
-              <th scope="col"><span class="visually-hidden">{t('dash.edit')}</span></th>
-            </tr></thead>
-            <tbody id="packs"></tbody>
-          </table>
-        </div>
-      </section>
+        <section class="panel" id="badge-panel" role="tabpanel" aria-labelledby="tab-badge" tabindex="-1" hidden>
+          <h2>{t('dash.badgeH2')}</h2>
+          <p>{t('dash.badgeLead')}</p>
+          <form class="form" id="badge-form">
+            <fieldset class="roles where">
+              <legend>{t('dash.badgeWhere')}</legend>
+              {['profile', 'pack', 'site'].map((w, i) => <label class="choice"><input type="radio" name="where" value={w} checked={i === 0} /><span>{t(`dash.badgeAt.${w}`)}</span></label>)}
+            </fieldset>
+            <ol class="how">
+              <li>
+                <div class="how-body">
+                  <p>{t('dash.badgeStep1')}</p>
+                  <div class="versions" role="radiogroup" aria-label={t('dash.badgeStep1')}>
+                    {['light', 'dark'].map((v, i) => (
+                      <label class="version"><span class={`bp bp--${v}`}><img src={`/badge/listed-${v}.png`} alt={t('dash.badgeAlt')} width="175" height="59" /></span><span class="version-name"><input type="radio" name="version" value={v} checked={i === 0} />{t(`dash.badgeFor.${v}`)}</span></label>
+                    ))}
+                  </div>
+                  <textarea id="badge-html" class="mono" rows="3" readonly aria-label={t('dash.badgeCopy')}></textarea>
+                  <p class="row"><button class="btn btn--primary" type="button" data-copy="badge-html">{t('dash.badgeCopy')}</button></p>
+                </div>
+              </li>
+              {/* itch.io's own screens are in English, so its button names stay in English in every language. */}
+              <li data-at="profile"><div class="how-body"><p>{t('dash.badgeProfile2')}</p><p class="row"><a class="btn btn--sm" id="badge-open-profile" href="https://itch.io/dashboard" target="_blank" rel="noopener" set:html={brand(t('dash.badgeOpenProfile'))} /></p></div></li>
+              <li data-at="profile"><div class="how-body"><p set:html={t('dash.badgeProfile3', { btn: HTML_BTN })} /></div></li>
+              <li data-at="profile"><div class="how-body"><p>{t('dash.badgeProfile4')}</p></div></li>
+              <li data-at="pack" hidden><div class="how-body"><p>{t('dash.badgePack2')}</p><p class="row"><a class="btn btn--sm" href="https://itch.io/dashboard" target="_blank" rel="noopener" set:html={brand(t('dash.badgeOpenDash'))} /></p></div></li>
+              <li data-at="pack" hidden><div class="how-body"><p set:html={t('dash.badgePack3', { btn: HTML_BTN })} /></div></li>
+              <li data-at="pack" hidden><div class="how-body"><p>{t('dash.badgePack4')}</p></div></li>
+              <li data-at="site" hidden><div class="how-body"><p>{t('dash.badgeSite2')}</p></div></li>
+            </ol>
+            <p class="tip" data-at="itch" set:html={t('dash.badgeTip', { btn: HTML_BTN })} />
+            <p class="row" id="badge-done-row"><button class="btn" type="button" id="badge-done">{t('dash.badgeDone')}</button></p>
+            <details class="alt">
+              <summary>{t('dash.badgeImage')}</summary>
+              <div class="alt-body">
+                <p>{t('dash.badgeImageHow')}</p>
+                <p class="row"><a class="btn btn--sm" id="badge-file" href="/badge/listed-light.png" download="game-assets-badge-light.png">{t('dash.badgeDownload')}</a></p>
+                <label>{t('dash.badgeLink')}<span class="copy-row"><input id="badge-url" class="mono" readonly /><button class="btn btn--sm" type="button" data-copy="badge-url">{t('dash.copy')}</button></span></label>
+              </div>
+            </details>
+          </form>
+        </section>
 
-      <section class="panel" id="profile-panel">
-        <h2>{t('dash.profileH2')}</h2>
-        <form id="profile-form" class="form" novalidate>
-          <label>{t('join.displayName')}<input name="displayName" maxlength="60" required /></label>
-          <label>{t('dash.bio')}<textarea name="bio" maxlength="600" rows="4"></textarea></label>
-          <label>{t('dash.website')}<input name="website" type="url" maxlength="200" placeholder="https://" /></label>
-          <label>{t('dash.twitter')}<input name="twitter" maxlength="40" placeholder="@" /></label>
-          <button class="btn" type="submit">{t('dash.saveProfile')}</button>
-        </form>
-      </section>
+        <section class="panel" id="profile-panel" role="tabpanel" aria-labelledby="tab-profile" tabindex="-1" hidden>
+          <h2>{t('dash.profileH2')}</h2>
+          <p>{t('dash.profileLead')}</p>
+          <form id="profile-form" class="form profile" novalidate>
+            <label>{t('join.displayName')}<input name="displayName" maxlength="60" required /></label>
+            <label class="wide">{t('dash.bio')}<textarea name="bio" maxlength="600" rows="4"></textarea></label>
+            <label>{t('dash.website')}<input name="website" type="url" maxlength="200" placeholder="https://" /></label>
+            <label>{t('dash.twitter')}<input name="twitter" maxlength="40" placeholder="@" /></label>
+            <p class="row wide"><button class="btn btn--primary" type="submit">{t('dash.saveProfile')}</button></p>
+          </form>
+        </section>
+      </div>
     </div>
 
     <p class="toast" id="toast" role="status" hidden></p>
@@ -231,16 +315,15 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   .app { padding-block: var(--space-2xl) var(--section-gap); display: grid; gap: var(--space-2xl); max-width: 76rem; }
   .loading { font-size: var(--text-lead); }
   .panel { display: grid; gap: var(--space-md); padding: var(--space-xl); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); background: var(--color-paper); }
-  .panel h2 { font-size: var(--text-title); }
+  .panel h2 { max-width: none; font-size: var(--text-title); }
   .auth { max-width: 30rem; }
-  .badge-previews { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
-  .badge-previews figure { margin: 0; display: grid; gap: var(--space-xs); justify-items: start; }
-  .bp { display: inline-block; padding: var(--space-md); border: var(--rule-bar) solid var(--color-ink); }
+  .bp { display: grid; place-items: center; padding: var(--space-md); }
   .bp--light { background: var(--color-badge-light); }
   .bp--dark { background: var(--color-badge-dark); }
   .bp img { display: block; width: 175px; height: auto; }
   .copy-row { display: flex; gap: var(--space-xs); align-items: stretch; }
-  .copy-row > input, .copy-row > textarea { flex: 1; min-width: 0; font-family: ui-monospace, monospace; font-size: var(--text-sm); }
+  .copy-row > input { flex: 1; min-width: 0; }
+  .form .mono { font-family: ui-monospace, monospace; font-size: var(--text-sm); }
   .copy-row > .btn { flex: none; align-self: start; }
   .or { text-align: center; }
   .roles { display: grid; gap: var(--space-sm); margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -257,31 +340,110 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   .form label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; }
   .form input, .form select, .form textarea { width: 100%; min-height: 48px; padding: var(--space-xs) var(--space-md); border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font: inherit; font-size: var(--text-md); font-weight: 400; }
   .form textarea { resize: vertical; }
+  .form textarea.mono { resize: none; overflow-wrap: anywhere; }
   .form :is(input, select, textarea):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 0; }
   .hint { color: var(--color-muted); font-weight: 400; }
   .row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
   .linkish { padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; text-decoration: underline; text-decoration-color: var(--color-accent-2); text-decoration-thickness: 2px; cursor: pointer; }
   .linkish:hover { color: var(--color-accent-2); }
   .linkish:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  #v-dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); }
-  .dash-head h1 { font-size: var(--text-display); overflow-wrap: break-word; min-width: 0; }
+  .dash-head h1 { max-width: none; font-size: var(--text-section); overflow-wrap: break-word; min-width: 0; }
+  .who { display: grid; gap: var(--space-xs); min-width: 0; }
   .notice { padding: var(--space-md); border: var(--rule-bar) solid var(--color-ink); background: var(--color-accent-2); color: var(--color-on-accent-2); font-weight: 500; }
   .notice .linkish { color: inherit; }
   .ok { font-weight: 500; }
   .ok::before { content: '✓ '; color: var(--color-accent-2); }
   .code { font: var(--display-weight) var(--text-price)/1 var(--font-display); letter-spacing: 0.04em; padding: var(--space-sm) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); border: var(--rule-bar) solid var(--color-ink); justify-self: start; user-select: all; }
-  #store-todo { display: grid; gap: var(--space-md); }
+  .step-more { display: grid; gap: var(--space-md); }
+  /* First steps */
+  .start-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); }
+  .start-head .linkish { margin-inline-start: auto; min-height: 24px; }
+  .steps { display: grid; margin: 0; padding: 0; list-style: none; }
+  .step { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: var(--space-md); align-items: start; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+  .step:last-child { padding-bottom: 0; }
+  .step-n { display: grid; place-items: center; width: 36px; height: 36px; border: var(--rule-bar) solid var(--color-ink); font: var(--display-weight) var(--text-lg)/1 var(--font-display); }
+  .step-body { display: grid; gap: var(--space-2xs); padding-top: 6px; }
+  .step-body h3 { max-width: none; font-size: var(--text-lg); }
+  .step-go { align-self: center; }
+  .step .step-state { display: none; }
+  .step.done .step-state { display: inline; }
+  .step.done { padding-block: var(--space-2xs); align-items: center; }
+  .step.done .step-body { padding-top: 0; }
+  .step.done h3 { font-size: var(--text-md); }
+  .step.done .step-n { width: 28px; height: 28px; background: var(--color-accent); color: transparent; position: relative; }
+  .step.done .step-n::after { content: '✓'; position: absolute; color: var(--color-accent-ink); font: 700 var(--text-md)/1 var(--font-body); }
+  .step.done h3 { color: var(--color-muted); }
+  .step.done :is(.step-more, .step-go) { display: none; }
+  /* Sections */
+  .work { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .tabs { display: flex; flex-wrap: wrap; padding: 0 2px 2px 0; margin-bottom: -2px; }
+  .tab { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; margin: 0 -2px -2px 0; padding: var(--space-xs) var(--space-lg); border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font: var(--display-weight) var(--text-lg)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+  .tab:hover { background: var(--color-paper-2); }
+  .tab[aria-selected='true'] { background: var(--color-ink); color: var(--color-paper); }
+  .tab:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; z-index: var(--z-base); position: relative; }
+  .tab-n { font: 500 var(--text-sm)/1 var(--font-body); font-variant-numeric: tabular-nums; }
+  .work > .panel { scroll-margin-top: calc(var(--nav-height) + var(--space-md)); }
+  .work > .panel:focus { outline: none; }
+  .empty { display: grid; gap: var(--space-md); justify-items: start; }
+  /* Your packs */
+  .pack-list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .pack-list :global(.pack) { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); align-items: center; padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+  .pack-list :global(.pack > img) { width: 96px; aspect-ratio: 315 / 250; object-fit: cover; border: var(--rule-hair) solid var(--color-ink); }
+  .pack-list :global(.pack-info) { display: grid; gap: var(--space-2xs); justify-items: start; min-width: 0; }
+  .pack-list :global(.pack-title) { font-weight: 500; overflow-wrap: anywhere; }
+  .pack-list :global(.pack-meta) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+  .pack-list :global(.chip) { padding: 2px var(--space-xs); border: var(--rule-hair) solid var(--color-ink); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-xs); font-weight: 500; }
+  .pack-list :global(.chip.live) { background: var(--color-accent); color: var(--color-accent-ink); }
+  .pack-list :global(.chip.mod) { background: var(--color-accent-2); color: var(--color-on-accent-2); }
+  .pack-list :global(.acts) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); }
+  .pack-list :global(.act) { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; font-size: var(--text-sm); text-decoration: underline; text-decoration-color: var(--color-accent-2); text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: pointer; }
+  .pack-list :global(.act:hover) { color: var(--color-accent-2); }
+  .pack-list :global(.act.danger) { color: var(--color-error); text-decoration-color: currentColor; }
+  .pack-list :global(.act:disabled) { opacity: 0.55; cursor: not-allowed; }
+  .pack-list :global(.act:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  /* This form is built by the script, so the page's own .form styles do not reach it. */
+  .pack-list :global(.edit) { grid-column: 1 / -1; display: grid; gap: var(--space-md); padding: var(--space-md); background: var(--color-paper-2); }
+  .pack-list :global(.edit label) { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; }
+  .pack-list :global(.edit :is(input, select, textarea)) { width: 100%; min-height: 48px; padding: var(--space-xs) var(--space-md); border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font: inherit; font-size: var(--text-md); font-weight: 400; }
+  .pack-list :global(.edit textarea) { resize: vertical; }
+  .pack-list :global(.edit :is(input, select, textarea):focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 0; }
+  .pack-list :global(.edit .row) { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  /* Add a pack */
+  .pick { display: grid; gap: var(--space-md); }
+  .by-link { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+  .pv-h { grid-column: 1 / -1; }
+  /* Badge */
+  .form .where { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .where legend { font-size: var(--text-lg); }
+  .how { counter-reset: how; display: grid; gap: var(--space-lg); margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+  .how > li { counter-increment: how; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-md); }
+  .how > li::before { content: counter(how); display: grid; place-items: center; width: 36px; height: 36px; background: var(--color-ink); color: var(--color-paper); font: var(--display-weight) var(--text-lg)/1 var(--font-display); }
+  .how-body { display: grid; gap: var(--space-sm); padding-top: 5px; }
+  .versions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .form .version { gap: 0; border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper); cursor: pointer; }
+  .version-name { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: var(--space-xs) var(--space-sm); border-top: var(--rule-bar) solid var(--color-ink); }
+  .form .version input { width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: var(--color-ink); }
+  .version:has(input:checked) .version-name { background: var(--color-accent); color: var(--color-accent-ink); }
+  .form .version:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  :global(.html-btn) { display: inline-block; padding: 1px var(--space-xs); border: var(--rule-bar) solid var(--color-ink); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-sm)/1.4 ui-monospace, monospace; white-space: nowrap; }
+  .tip { padding: var(--space-sm) var(--space-md); border-left: 6px solid var(--color-accent-2); background: var(--color-paper-2); font-size: var(--text-sm); }
+  .alt-body { display: grid; gap: var(--space-md); }
+  .by-pack { padding-top: var(--space-md); font-size: var(--text-lg); }
+  .form.profile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile .wide { grid-column: 1 / -1; }
   .alt summary { cursor: pointer; font-size: var(--text-sm); text-decoration: underline; text-decoration-color: var(--color-accent-2); text-decoration-thickness: 2px; }
   .alt summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .alt[open] summary { margin-bottom: var(--space-md); }
   #store-packs { display: grid; gap: var(--space-sm); }
-  #store-packs h3 { font-size: var(--text-md); }
-  .store-list { list-style: none; margin: 0; padding: 0; max-height: 26rem; overflow-y: auto; }
+  #store-packs h3 { max-width: none; font-size: var(--text-lg); }
+  .store-list { list-style: none; margin: 0; padding: 0; }
   .store-list :global(li) { display: flex; gap: var(--space-sm); align-items: center; padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); }
   .store-list :global(img) { flex: none; width: 64px; aspect-ratio: 315 / 250; object-fit: cover; border: var(--rule-hair) solid var(--color-ink); }
   .store-list :global(span) { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
   #code-box { margin-top: var(--space-md); display: grid; gap: var(--space-md); justify-items: start; }
-  .preview { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); }
+  .preview { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--space-lg) var(--space-xl); }
   .pv-fields { display: grid; gap: var(--space-md); }
   .packs { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
   .packs :global(th), .packs :global(td) { text-align: left; padding: var(--space-sm) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-ink); vertical-align: top; }
@@ -290,11 +452,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   .packs :global(.pk) { display: flex; gap: var(--space-sm); align-items: center; min-width: 0; }
   .packs :global(.pk > div) { min-width: 0; overflow-wrap: anywhere; }
   .packs :global(.pk img) { width: 64px; aspect-ratio: 315 / 250; object-fit: cover; border: var(--rule-hair) solid var(--color-ink); }
-  /* Desktop: actions stack in one narrow column so the table never needs a sideways scroll. */
-  .packs :global(.acts) { display: grid; gap: var(--space-2xs); justify-items: stretch; }
-  .packs :global(.acts .btn) { justify-content: center; padding-inline: var(--space-xs); }
   .packs th { white-space: normal; }
-  .packs :global(.edit-row td) { background: var(--color-paper-2); }
   .packs th .sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
   .packs th .sort:hover { color: var(--color-ink); text-decoration: underline; }
   .packs th .sort:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -338,18 +496,30 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   /* Phones: each pack becomes a card with its numbers in a 2 x 2 grid. */
   @media (max-width: 64rem) {
     .packs thead { display: none; }
-    .packs :global(tbody tr:not(.edit-row)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-sm); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-ink); }
+    .packs :global(tbody tr) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-sm); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-ink); }
     .packs :global(tbody td) { padding: 0; border: 0; min-width: 0; }
-    .packs :global(td:first-child), .packs :global(td.state), .packs :global(td.act) { grid-column: 1 / -1; }
+    .packs :global(td:first-child) { grid-column: 1 / -1; }
     .packs :global(td.trend) { display: none; }
     .packs :global(td[data-label])::before { content: attr(data-label); display: block; font-size: var(--text-xs); color: var(--color-muted); }
-    .packs :global(td.state) { font-size: var(--text-sm); }
-    .packs :global(.acts) { flex-wrap: wrap; }
     .packs :global(.pk) { min-width: 0; }
   }
   @media (max-width: 50rem) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chart-box { height: 180px; } }
-  .toast { position: fixed; left: 50%; bottom: var(--space-xl); translate: -50% 0; z-index: var(--z-sticky); max-width: min(36rem, calc(100% - 2 * var(--gutter))); padding: var(--space-sm) var(--space-lg); background: var(--color-ink); color: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); }
-  @media (max-width: 40rem) { .form.inline, .preview { grid-template-columns: minmax(0, 1fr); } .panel { padding: var(--space-lg); } }
+  .toast { position: fixed; inset-inline: 0; bottom: var(--space-xl); width: fit-content; margin-inline: auto; z-index: var(--z-sticky); max-width: min(36rem, calc(100% - 2 * var(--gutter))); padding: var(--space-sm) var(--space-lg); background: var(--color-ink); color: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); }
+  @media (max-width: 56rem) {
+    .pack-list :global(.pack) { grid-template-columns: 72px minmax(0, 1fr); }
+    .pack-list :global(.pack > img) { width: 72px; align-self: start; }
+    .pack-list :global(.acts) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 40rem) {
+    .form.inline, .preview, .form.profile, .form .where { grid-template-columns: minmax(0, 1fr); }
+    .panel { padding: var(--space-md); }
+    /* Long button labels (German, Russian, French) wrap instead of running off the screen. */
+    #v-dash :global(.btn) { white-space: normal; text-align: center; }
+    .step { grid-template-columns: 36px minmax(0, 1fr); }
+    .step-go { grid-column: 2; justify-self: start; }
+    .tab { flex: 1 1 auto; padding-inline: var(--space-sm); font-size: var(--text-md); }
+    .version { flex: 1 1 100%; }
+  }
 </style>
 
 <script>
@@ -450,6 +620,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   let creatorDoc: any = undefined; // creators/{uid}; null when there is no creator profile
   let editingRole = false;
   let wantCreator = false;
+  let roleSaved: Promise<unknown> = Promise.resolve();
   const roleForm = $<HTMLFormElement>('role-form');
   const studioField = $('studio-field');
   const syncStudio = () => {
@@ -467,7 +638,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     busy(roleForm.querySelector('button[type=submit]'), async () => {
       const data: Record<string, unknown> = { role, studio, updatedAt: serverTimestamp() };
       if (!account) data.createdAt = serverTimestamp();
-      await setDoc(doc(db, 'users', user.uid), data, { merge: true });
+      roleSaved = setDoc(doc(db, 'users', user.uid), data, { merge: true });
+      await roleSaved;
       editingRole = false;
       wantCreator = role === 'creator' || role === 'both';
       if (wantCreator && studio && !nameInput.value) { nameInput.value = studio; nameInput.dispatchEvent(new Event('input')); }
@@ -514,6 +686,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     const form = e.currentTarget as HTMLFormElement;
     const f = new FormData(form);
     busy(form.querySelector('button'), async () => {
+      // On a slow connection the answer above may still be on its way; refreshing the sign-in now would send it twice.
+      await roleSaved.catch(() => {});
       await call('createProfile', { handle: String(f.get('handle')).trim().toLowerCase(), displayName: String(f.get('displayName')).trim() });
     });
   });
@@ -560,6 +734,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     toast(tr('dash.connecting'));
     busy($<HTMLButtonElement>('connect'), async () => {
       const r = await call('connectStore', data);
+      chosen = 'add';
+      syncTabs();
       toast(tr('dash.verified', { user: r.storeUser }));
     });
   };
@@ -581,6 +757,102 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     if (!r.verified) toast(tr('dash.notFound', { url: `${$('code-box').dataset.user}.itch.io` }));
   }));
 
+  // ---------- sections ----------
+  type Tab = 'packs' | 'add' | 'stats' | 'badge' | 'profile';
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#tabs [data-tab]')];
+  const fromHash = () => (tabs.find((b) => `#${b.dataset.tab}` === location.hash)?.dataset.tab as Tab) || null;
+  let chosen: Tab | null = fromHash();
+  let packsLoaded = false;
+  /** Which sections this account can use right now, and which one is open. */
+  function syncTabs() {
+    const c = creatorDoc;
+    if (!c) return;
+    const sells = Boolean(c.verified) && c.status === 'active';
+    const can: Record<Tab, boolean> = { packs: Boolean(c.verified) || rows.length > 0, add: sells, stats: rows.length > 0, badge: sells, profile: true };
+    // Nothing listed yet: start where the first pack is added.
+    const first: Tab = rows.length ? 'packs' : can.add ? 'add' : can.packs ? 'packs' : 'profile';
+    const open = chosen && can[chosen] ? chosen : first;
+    for (const b of tabs) {
+      const id = b.dataset.tab as Tab, on = id === open;
+      b.hidden = !can[id];
+      b.setAttribute('aria-selected', String(on && packsLoaded));
+      b.tabIndex = on ? 0 : -1;
+      show(b.getAttribute('aria-controls')!, on && packsLoaded);
+    }
+    show('tabs', tabs.filter((b) => !b.hidden).length > 1);
+    show('work-loading', !packsLoaded);
+    show('packs-n', rows.length > 0);
+    $('packs-n').textContent = `(${nf.format(rows.length)})`;
+  }
+  function openTab(id: Tab, scroll = false) {
+    chosen = id;
+    history.replaceState(null, '', `#${id}`);
+    syncTabs();
+    if (!scroll) return;
+    const panel = $(tabs.find((b) => b.dataset.tab === id)!.getAttribute('aria-controls')!);
+    $('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    panel.focus({ preventScroll: true });
+  }
+  for (const b of tabs) {
+    b.addEventListener('click', () => openTab(b.dataset.tab as Tab));
+    b.addEventListener('keydown', (e) => {
+      const list = tabs.filter((x) => !x.hidden), i = list.indexOf(b);
+      const to = e.key === 'ArrowRight' ? list[(i + 1) % list.length] : e.key === 'ArrowLeft' ? list[(i - 1 + list.length) % list.length] : e.key === 'Home' ? list[0] : e.key === 'End' ? list[list.length - 1] : null;
+      if (!to) return;
+      e.preventDefault();
+      openTab(to.dataset.tab as Tab);
+      to.focus();
+    });
+  }
+  window.addEventListener('hashchange', () => { chosen = fromHash() || chosen; syncTabs(); });
+  document.querySelectorAll<HTMLButtonElement>('#v-dash [data-go]').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.go as Tab, true)));
+
+  // ---------- first steps ----------
+  // Whether the badge is on the creator's page is something only the creator can tell us, so this browser remembers it.
+  const flag = (name: string) => `ga_${name}_${auth.currentUser?.uid}`;
+  const hasFlag = (name: string) => { try { return localStorage.getItem(flag(name)) === '1'; } catch { return false; } };
+  const setFlag = (name: string) => { try { localStorage.setItem(flag(name), '1'); } catch {} };
+  function renderStart() {
+    const c = creatorDoc;
+    if (!c) return;
+    const done: Record<string, boolean> = { store: Boolean(c.verified), add: rows.length > 0, profile: Boolean(c.bio), badge: hasFlag('badge') };
+    const n = Object.values(done).filter(Boolean).length, all = Object.keys(done).length;
+    const next = Object.keys(done).find((k) => !done[k]);
+    for (const k of Object.keys(done)) {
+      const li = $(`step-${k}`);
+      li.classList.toggle('done', done[k]);
+      const go = li.querySelector<HTMLButtonElement>('.step-go');
+      if (!go) continue;
+      go.classList.toggle('btn--primary', k === next);
+      go.disabled = k !== 'profile' && !done.store;
+    }
+    $('start-count').textContent = tr('dash.startCount', { n, all });
+    show('start-hide', done.store);
+    show('badge-done-row', !done.badge);
+    show('start', packsLoaded && (!done.store || (c.status === 'active' && n < all && !hasFlag('start_hidden'))));
+  }
+  $('start-hide').addEventListener('click', () => { setFlag('start_hidden'); renderStart(); tabs.find((b) => b.tabIndex === 0)?.focus(); });
+
+  // ---------- badge ----------
+  const badgeForm = $<HTMLFormElement>('badge-form');
+  function renderBadge() {
+    const c = creatorDoc;
+    if (!c) return;
+    const pickOf = (name: string) => (badgeForm.elements.namedItem(name) as RadioNodeList).value;
+    const at = pickOf('where'), version = pickOf('version');
+    const page = `https://gameassets.tr/creators/${c.handle}/`;
+    $<HTMLTextAreaElement>('badge-html').value = `<a href="${page}"><img src="https://gameassets.tr/badge/listed-${version}.png" alt="Listed on Game Assets" width="175" height="59"></a>`;
+    $<HTMLInputElement>('badge-url').value = page;
+    const file = $<HTMLAnchorElement>('badge-file');
+    file.href = `/badge/listed-${version}.png`;
+    file.download = `game-assets-badge-${version}.png`;
+    if (c.storeUser) $<HTMLAnchorElement>('badge-open-profile').href = `https://${c.storeUser}.itch.io/`;
+    badgeForm.querySelectorAll<HTMLElement>('[data-at]').forEach((x) => { x.hidden = x.dataset.at === 'itch' ? at === 'site' : x.dataset.at !== at; });
+  }
+  badgeForm.addEventListener('change', renderBadge);
+  badgeForm.addEventListener('submit', (e) => e.preventDefault());
+  $('badge-done').addEventListener('click', () => { setFlag('badge'); renderStart(); toast(tr('dash.badgeThanks')); });
+
   // ---------- add a pack ----------
   let previewUrl = '';
   let browserData: any = null; // the pack as this browser read it; null when the server could read the store page
@@ -600,30 +872,34 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   let listedSlugs = new Set<string>();
   const renderStorePacks = () => {
     show('store-packs', Boolean(storeGames?.length));
+    show('fetch-first', !storeGames);
+    show('fetch-again', Boolean(storeGames));
     if (!storeGames) return;
     // HanX packs that the catalog already brings to the site are not missing either.
     const left = storeGames.filter((g) => !listedSlugs.has(g.slug) && !(houseAccount && houseIds.has(g.slug)));
     show('all-listed', !left.length);
     $('store-list').replaceChildren(...left.map((g) => {
       const b = el('button', { class: 'btn btn--sm', type: 'button', 'aria-label': `${tr('dash.preview')}: ${g.title}` }, tr('dash.preview')) as HTMLButtonElement;
-      b.addEventListener('click', () => {
-        const form = $<HTMLFormElement>('url-form');
-        (form.elements.namedItem('url') as HTMLInputElement).value = `https://${creatorDoc?.storeUser}.itch.io/${g.slug}`;
-        form.requestSubmit();
-      });
+      b.addEventListener('click', () => importPack(`https://${creatorDoc?.storeUser}.itch.io/${g.slug}`, b));
       return el('li', {}, ...(g.cover ? [el('img', { src: g.cover, alt: '', referrerpolicy: 'no-referrer', loading: 'lazy' })] : []), el('span', {}, g.title), b);
     }));
   };
   let houseAccount = false;
   const houseIds = new Set((cfg.house as { id: string }[]).map((h) => h.id));
+  const picking = (on: boolean) => { show('add-pick', on); show('publish-form', !on); };
   $('url-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const form = e.currentTarget as HTMLFormElement;
-    previewUrl = String(new FormData(form).get('url')).trim();
+    importPack(String(new FormData(form).get('url')).trim(), form.querySelector('button')!);
+  });
+  function importPack(url: string, btn: HTMLButtonElement) {
+    previewUrl = url;
     // HanX packs already on the site through the catalog: adding them again would list them twice.
     const slug = (previewUrl.match(/\.itch\.io\/([^/?#]+)/) || [])[1];
     if (houseAccount && slug && houseIds.has(slug)) { toast(tr('err.house-listed')); return; }
-    busy(form.querySelector('button'), async () => {
+    const label = btn.textContent;
+    btn.textContent = tr('dash.importing');
+    busy(btn, async () => {
       const { result: p, data } = await storeCall('previewPack', { url: previewUrl }, previewUrl);
       browserData = data;
       const pf = $<HTMLFormElement>('publish-form');
@@ -635,19 +911,22 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       (pf.elements.namedItem('short') as HTMLTextAreaElement).value = p.short || '';
       (pf.elements.namedItem('about') as HTMLTextAreaElement).value = '';
       show('about-field', Boolean(browserData));
-      pf.hidden = false;
-      (pf.elements.namedItem('title') as HTMLInputElement).focus();
-    });
-  });
-  $('pv-cancel').addEventListener('click', () => { $('publish-form').hidden = true; });
+      $<HTMLAnchorElement>('pv-store').href = previewUrl;
+      picking(false);
+      $('work').scrollIntoView({ block: 'start' });
+      (pf.elements.namedItem('title') as HTMLInputElement).focus({ preventScroll: true });
+    }).finally(() => { btn.textContent = label; });
+  }
+  $('pv-cancel').addEventListener('click', () => { picking(true); $('add').focus({ preventScroll: true }); });
   $('publish-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const form = e.currentTarget as HTMLFormElement;
     const f = new FormData(form);
     busy(form.querySelector('button[type=submit]'), async () => {
       await call('publishPack', { url: previewUrl, title: f.get('title'), category: f.get('category'), tags: f.get('tags'), short: f.get('short'), ...(browserData ? { data: browserData, about: f.get('about') } : {}) });
-      form.hidden = true;
+      picking(true);
       ($('url-form') as HTMLFormElement).reset();
+      $('add').focus({ preventScroll: true });
       toast(tr('dash.published'));
     });
   });
@@ -675,7 +954,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   const pf = new Intl.NumberFormat(cfg.lang, { style: 'percent', maximumFractionDigits: 1 });
   const DAY = 864e5;
   type Raw = { v?: number; c?: number; l?: number; dl?: number; d?: Record<string, { v?: number; c?: number }> };
-  type Row = { id: string; title: string; cover: string; sub: string; status: string; actions: (box: HTMLElement, row: HTMLElement) => void; s: Raw };
+  type Row = { id: string; title: string; cover: string; sub: string; state: 'live' | 'off' | 'mod'; status: string; actions: (box: HTMLElement, row: HTMLElement) => void; s: Raw };
   const statCache = new Map<string, Promise<Raw>>();
   const stat = (id: string) => {
     if (!statCache.has(id)) statCache.set(id, getDoc(doc(db, 'stats', id)).then((s) => (s.data() as Raw) || {}).catch(() => ({})));
@@ -704,8 +983,9 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   function setRows(next: Row[]) {
     rows = next;
     show('no-packs', rows.length === 0);
-    show('packs-wrap', rows.length > 0);
-    show('stats-panel', rows.length > 0);
+    renderPacks();
+    syncTabs();
+    renderStart();
     const sel = $<HTMLSelectElement>('st-pack');
     const keep = picked;
     sel.replaceChildren(el('option', { value: '' }, tr('dash.allPacks')), ...rows.map((r) => el('option', { value: r.id }, r.title)));
@@ -713,6 +993,29 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     sel.value = picked;
     Promise.all(rows.map(async (r) => { r.s = await stat(r.id); })).then(renderStats);
     renderStats();
+  }
+
+  /** Your packs: what is listed, its state and what can be done with it. */
+  function renderPacks() {
+    const active = document.activeElement as HTMLElement | null;
+    const had = active?.dataset?.act;
+    // An open edit form moves to the new list with what was typed in it.
+    const editing = $('pack-list').querySelector<HTMLElement>('.edit');
+    $('pack-list').replaceChildren(...rows.map((r) => {
+      const acts = el('div', { class: 'acts' });
+      const li = el('li', { class: 'pack' },
+        el('img', { src: r.cover, alt: '', referrerpolicy: 'no-referrer', loading: 'lazy' }),
+        el('div', { class: 'pack-info' }, el('span', { class: 'pack-title' }, r.title), el('div', { class: 'pack-meta' }, el('span', { class: `chip ${r.state}` }, r.status), el('span', {}, r.sub))),
+        acts,
+      );
+      r.actions(acts, li);
+      if (editing?.dataset.pack === r.id) li.append(editing);
+      if (r.state === 'live') acts.prepend(el('a', { class: 'act', href: `${cfg.assetBase}${r.id}/`, target: '_blank', rel: 'noopener', 'aria-label': `${tr('dash.viewPage')}: ${r.title}` }, tr('dash.viewPage')));
+      return li;
+    }));
+    // The list is drawn again after every change: keep the keyboard where it was.
+    if (had) document.querySelector<HTMLElement>(`[data-act="${CSS.escape(had)}"]`)?.focus();
+    else if (active && editing?.contains(active)) active.focus();
   }
 
   function renderStats() {
@@ -853,20 +1156,14 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       const pick = el('button', { class: 'pick-btn', type: 'button', 'aria-pressed': String(picked === r.id) }, r.title);
       pick.addEventListener('click', () => { picked = picked === r.id ? '' : r.id; $<HTMLSelectElement>('st-pack').value = picked; renderStats(); $('stats-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       const img = el('img', { src: r.cover, alt: '', referrerpolicy: 'no-referrer', loading: 'lazy' });
-      const open = el('a', { class: 'link small', href: `${cfg.assetBase}${r.id}/`, target: '_blank', rel: 'noopener' }, tr('dash.viewPage'));
-      const acts = el('div', { class: 'acts' });
-      const row = el('tr', { class: picked === r.id ? 'is-picked' : '' },
-        el('td', {}, el('div', { class: 'pk' }, img, el('div', {}, pick, el('div', { class: 'small muted' }, r.sub, ' ', open)))),
+      body.append(el('tr', { class: picked === r.id ? 'is-picked' : '' },
+        el('td', {}, el('div', { class: 'pk' }, img, el('div', {}, pick, el('div', { class: 'small muted' }, r.sub)))),
         el('td', { class: 'num', 'data-label': tr('dash.kViews') }, nf.format(x.v), el('div', { class: 'small muted' }, tr('dash.allTime', { n: nf.format(r.s.v || 0) }))),
         el('td', { class: 'trend' }, spark(r.s)),
         el('td', { class: 'num', 'data-label': tr('dash.kClicks') }, nf.format(x.c)),
         el('td', { class: 'num', 'data-label': tr('dash.colRate') }, x.v ? pf.format(x.r) : '–'),
         el('td', { class: 'num', 'data-label': tr('dash.colLikes') }, nf.format(x.l)),
-        el('td', { class: 'state' }, r.status),
-        el('td', { class: 'act' }, acts),
-      );
-      r.actions(acts, row);
-      body.append(row);
+      ));
     }
   }
 
@@ -880,8 +1177,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     renderTable();
   }));
 
-  const actionButton = (box: HTMLElement, label: string, fn: () => Promise<void>) => {
-    const b = el('button', { class: 'btn btn--sm', type: 'button' }, label) as HTMLButtonElement;
+  const actionButton = (box: HTMLElement, key: string, p: { id: string; title: string }, label: string, fn: () => Promise<void>, danger = false) => {
+    const b = el('button', { class: danger ? 'act danger' : 'act', type: 'button', 'data-act': `${p.id}:${key}`, 'aria-label': `${label}: ${p.title}` }, label) as HTMLButtonElement;
     b.addEventListener('click', () => busy(b, fn));
     box.append(b);
   };
@@ -893,16 +1190,17 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       title: p.title,
       cover: p.cover?.sm || '',
       sub: catName(p.category),
+      state: p.status !== 'published' ? 'mod' : p.ownerHidden ? 'off' : 'live',
       status: p.status !== 'published' ? tr('dash.hiddenByAdmin') : p.ownerHidden ? tr('dash.hiddenByYou') : tr('dash.live'),
       s: {},
       actions: (box, row) => {
         if (canEdit) {
-          actionButton(box, tr('dash.edit'), async () => toggleEdit(row, p));
-          actionButton(box, p.ownerHidden ? tr('dash.show') : tr('dash.hide'), async () => { await updateDoc(doc(db, 'packs', p.id), { ownerHidden: !p.ownerHidden, updatedAt: serverTimestamp() }); });
-          actionButton(box, tr('dash.refresh'), async () => { const { data } = await storeCall('refreshPack', { id: p.id }, p.storeUrl); toast(tr(data ? 'dash.priceRefreshed' : 'dash.refreshed')); });
+          actionButton(box, 'edit', p, tr('dash.edit'), async () => toggleEdit(row, p));
+          actionButton(box, 'hide', p, p.ownerHidden ? tr('dash.show') : tr('dash.hide'), async () => { await updateDoc(doc(db, 'packs', p.id), { ownerHidden: !p.ownerHidden, updatedAt: serverTimestamp() }); });
+          actionButton(box, 'refresh', p, tr('dash.refresh'), async () => { const { data } = await storeCall('refreshPack', { id: p.id }, p.storeUrl); toast(tr(data ? 'dash.priceRefreshed' : 'dash.refreshed')); });
         }
         if (creator.status === 'active' || creator.status === 'restricted')
-          actionButton(box, tr('dash.delete'), async () => { if (confirm(tr('dash.confirmDelete', { title: p.title }))) await deleteDoc(doc(db, 'packs', p.id)); });
+          actionButton(box, 'delete', p, tr('dash.delete'), async () => { if (confirm(tr('dash.confirmDelete', { title: p.title }))) await deleteDoc(doc(db, 'packs', p.id)); }, true);
       },
     }));
   }
@@ -913,21 +1211,22 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       title: h.title,
       cover: h.cover,
       sub: 'HanX Games',
+      state: h.panelHidden || hidden.has(h.id) ? 'off' : 'live',
       status: h.panelHidden ? tr('dash.hiddenByPanel') : hidden.has(h.id) ? tr('dash.hiddenByYou') : tr('dash.live'),
       s: {},
       actions: (box) => {
-        if (!h.panelHidden) actionButton(box, hidden.has(h.id) ? tr('dash.show') : tr('dash.hide'), async () => {
+        if (!h.panelHidden) actionButton(box, 'hide', h, hidden.has(h.id) ? tr('dash.show') : tr('dash.hide'), async () => {
           await setDoc(doc(db, 'houseOverrides', h.id), { hidden: !hidden.has(h.id), updatedAt: serverTimestamp() });
           toast(tr('dash.saved'));
         });
-        box.append(el('a', { class: 'btn btn--sm', href: h.url, target: '_blank', rel: 'noopener' }, tr('dash.openStore')));
+        box.append(el('a', { class: 'act', href: h.url, target: '_blank', rel: 'noopener' }, tr('dash.openStore')));
       },
     }));
   }
   function toggleEdit(row: HTMLElement, p: any) {
-    const next = row.nextElementSibling;
-    if (next?.classList.contains('edit-row')) return next.remove();
-    const form = el('form', { class: 'form' }) as HTMLFormElement;
+    const open = row.querySelector('.edit');
+    if (open) return open.remove();
+    const form = el('form', { class: 'form edit', 'data-pack': p.id }) as HTMLFormElement;
     const field = (label: string, input: HTMLElement) => el('label', {}, label, input);
     const title = el('input', { name: 'title', maxlength: '80', required: '' }) as HTMLInputElement; title.value = p.title;
     const cat = el('select', { name: 'category' }) as HTMLSelectElement;
@@ -936,17 +1235,20 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     const tags = el('input', { name: 'tags', maxlength: '400' }) as HTMLInputElement; tags.value = (p.tags || []).join(', ');
     const short = el('textarea', { name: 'short', maxlength: '200', rows: '3' }) as HTMLTextAreaElement; short.value = p.short || '';
     const save = el('button', { class: 'btn btn--primary btn--sm', type: 'submit' }, tr('dash.save')) as HTMLButtonElement;
-    form.append(field(tr('dash.titleField'), title), field(tr('dash.categoryField'), cat), field(tr('dash.tagsField'), tags), field(tr('dash.shortField'), short), save);
+    const cancel = el('button', { class: 'btn btn--sm', type: 'button' }, tr('dash.cancel'));
+    cancel.addEventListener('click', () => { const now = form.closest('.pack'); form.remove(); now?.querySelector<HTMLElement>('button.act')?.focus(); });
+    form.append(field(tr('dash.titleField'), title), field(tr('dash.categoryField'), cat), field(tr('dash.tagsField'), tags), field(tr('dash.shortField'), short), el('p', { class: 'row' }, save, cancel));
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       busy(save, async () => {
         const tagList = [...new Set(tags.value.split(',').map((x) => x.trim().toLowerCase().slice(0, 30)).filter(Boolean))].slice(0, 12);
         await updateDoc(doc(db, 'packs', p.id), { title: title.value.trim().slice(0, 80), category: cat.value, tags: tagList, short: short.value.trim().slice(0, 200), updatedAt: serverTimestamp() });
+        form.remove();
         toast(tr('dash.saved'));
       });
     });
-    const td = el('td', { colspan: '8' }, form);
-    row.after(el('tr', { class: 'edit-row' }, td));
+    row.append(form);
+    title.focus();
   }
 
   // ---------- state ----------
@@ -969,19 +1271,15 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     const needsEmail = !user.emailVerified && user.providerData.some((p) => p.providerId === 'password');
     show('verify-banner', needsEmail);
     $('verify-text').textContent = tr('dash.verifyEmail', { email: user.email || '' });
-    show('store-done', Boolean(c.verified));
-    show('store-todo', !c.verified);
+    show('store-ok', Boolean(c.verified));
     if (c.verified) $('store-ok').textContent = tr('dash.verified', { user: c.storeUser });
     // The house account (HanX Games) gets the same tools as every creator, plus its catalog rows below.
     houseAccount = Boolean(c.house);
     renderStorePacks();
-    show('add', Boolean(c.verified) && c.status === 'active');
-    show('badge-panel', Boolean(c.verified) && c.status === 'active');
-    const badgeUrl = `https://gameassets.tr/creators/${c.handle}/`;
-    ($('badge-url') as HTMLInputElement).value = badgeUrl;
-    ($('badge-html') as HTMLTextAreaElement).value = `<a href="${badgeUrl}"><img src="https://gameassets.tr/badge/listed-light.png" alt="Listed on Game Assets" width="175" height="59"></a>`;
+    renderBadge();
     show('house-note', Boolean(c.house));
-    show('profile-panel', true);
+    syncTabs();
+    renderStart();
     const pf = $<HTMLFormElement>('profile-form');
     for (const k of ['displayName', 'bio', 'website', 'twitter']) {
       const input = pf.elements.namedItem(k) as HTMLInputElement;
@@ -1007,7 +1305,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       if (creator) { renderCreator(user, creator); finishConnect(); }
       decide();
     }, fail));
-    storeGames = null;
+    storeGames = null; packsLoaded = false; rows = [];
     unsubs.push(onSnapshot(doc(db, 'creators', user.uid, 'private', 'store'), (snap) => {
       storeGames = snap.data()?.games ?? null;
       renderStorePacks();
@@ -1015,6 +1313,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     let myPacks: any[] = [];
     let houseHidden: Set<string> | null = null;
     let houseSub = false;
+    let gotPacks = false;
     const rebuild = () => {
       if (!creator) return;
       if (creator.house && !houseSub) {
@@ -1024,14 +1323,17 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
           rebuild();
         }, fail));
       }
+      // HanX's rows come from two lists: wait for both before choosing the first section.
+      packsLoaded = gotPacks && (!creator.house || Boolean(houseHidden));
       setRows([...packRows(myPacks, creator), ...(creator.house && houseHidden ? houseRows(houseHidden) : [])]);
     };
     unsubs.push(onSnapshot(doc(db, 'creators', user.uid), () => setTimeout(rebuild, 0), () => {}));
     unsubs.push(onSnapshot(query(collection(db, 'packs'), where('ownerUid', '==', user.uid)), (snap) => {
       myPacks = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a: any, b: any) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      gotPacks = true;
       listedSlugs = new Set(myPacks.map((p: any) => p.storeSlug));
       renderStorePacks();
       rebuild();
-    }, fail));
+    }, (e) => { gotPacks = true; fail(e); rebuild(); }));
   });
 </script>
