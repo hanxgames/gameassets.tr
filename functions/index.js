@@ -2,6 +2,7 @@
  * GameAssets.tr Cloud Functions
  *
  *  createProfile   pick a unique handle and create the creator profile
+ *  connectStore    link the creator's store through itch.io sign-in (OAuth)
  *  startVerify     issue a one-time code for the creator's store profile
  *  checkVerify     confirm the code is on the store profile and link it
  *  previewPack     read a store page the creator owns (no write)
@@ -19,7 +20,8 @@ import { onDocumentWritten } from 'firebase-functions/v2/firestore';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { logger } from 'firebase-functions';
 import { randomBytes } from 'node:crypto';
-import { parseStoreUrl, readPack, readProfile, USER_RE } from './store.js';
+import { packFromGameData, parseStoreUrl, pricesFromGameData, readPack, readProfile, USER_RE } from './store.js';
+import { readAccount } from './itch-account.js';
 
 initializeApp();
 const db = getFirestore();
@@ -65,6 +67,7 @@ function storeError(e) {
   if (e && e.code === 404) return new HttpsError('not-found', 'store-page-not-found');
   if (e && e.message === 'not-a-store-page') return new HttpsError('invalid-argument', 'not-a-store-page');
   logger.warn('store read failed', e?.message);
+  if (e?.code === 403) return new HttpsError('unavailable', 'store-blocked');
   return new HttpsError('unavailable', 'store-unreachable');
 }
 
@@ -107,6 +110,48 @@ export const createProfile = onCall(opts, async (req) => {
 });
 
 // ---------- store verification ----------
+/** Ties a store to one creator account. */
+async function linkStore(uid, creator, { user, name, avatar }) {
+  const userRef = db.doc(`storeUsers/${user}`);
+  await db.runTransaction(async (tx) => {
+    const u = await tx.get(userRef);
+    if (u.exists && u.data().uid !== uid) throw new HttpsError('already-exists', 'store-claimed');
+    tx.set(userRef, { uid, at: FieldValue.serverTimestamp() });
+    tx.update(db.doc(`creators/${uid}`), {
+      verified: true,
+      storeUser: user,
+      storeName: name,
+      avatar: avatar || creator.avatar || '',
+      verifiedAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+  });
+}
+
+/** The creator approved GameAssets.tr on itch.io: link that store and keep its pack list for the dashboard. */
+export const connectStore = onCall(opts, async (req) => {
+  const { auth, creator } = await requireCreator(req, { verified: false, active: false });
+  const code = String(req.data?.code || ''), verifier = String(req.data?.verifier || '');
+  if (!/^[\w.~-]{8,512}$/.test(code) || !/^[\w.~-]{43,128}$/.test(verifier)) throw new HttpsError('invalid-argument', 'itch-connect-failed');
+  let account;
+  try {
+    account = await readAccount(code, verifier);
+  } catch (e) {
+    logger.warn('itch.io connect failed', e?.message);
+    if (e?.code === 403) throw new HttpsError('unavailable', 'store-blocked');
+    throw new HttpsError('failed-precondition', 'itch-connect-failed');
+  }
+  const user = account.storeUser;
+  if (creator.verified) {
+    if (creator.storeUser !== user) throw new HttpsError('permission-denied', 'other-store');
+  } else {
+    if (RESERVED_STORE_USERS.has(user)) throw new HttpsError('already-exists', 'store-claimed');
+    await linkStore(auth.uid, creator, { user, name: account.name, avatar: account.avatar });
+  }
+  await db.doc(`creators/${auth.uid}/private/store`).set({ games: account.games, at: FieldValue.serverTimestamp() });
+  return { verified: true, storeUser: user, packs: account.games.length };
+});
+
 export const startVerify = onCall(opts, async (req) => {
   const { auth, creator } = await requireCreator(req, { verified: false, active: false });
   if (creator.verified) throw new HttpsError('failed-precondition', 'already-verified');
@@ -132,20 +177,7 @@ export const checkVerify = onCall(opts, async (req) => {
     throw storeError(e);
   }
   if (!profile.html.includes(v.code)) return { verified: false };
-  const userRef = db.doc(`storeUsers/${v.storeUser}`);
-  await db.runTransaction(async (tx) => {
-    const u = await tx.get(userRef);
-    if (u.exists && u.data().uid !== auth.uid) throw new HttpsError('already-exists', 'store-claimed');
-    tx.set(userRef, { uid: auth.uid, at: FieldValue.serverTimestamp() });
-    tx.update(db.doc(`creators/${auth.uid}`), {
-      verified: true,
-      storeUser: v.storeUser,
-      storeName: profile.name,
-      avatar: profile.avatar || creator.avatar || '',
-      verifiedAt: FieldValue.serverTimestamp(),
-      updatedAt: FieldValue.serverTimestamp(),
-    });
-  });
+  await linkStore(auth.uid, creator, { user: v.storeUser, name: profile.name, avatar: profile.avatar });
   return { verified: true, storeUser: v.storeUser };
 });
 
@@ -157,13 +189,21 @@ function ownedStoreUrl(creator, url) {
   return p;
 }
 
+/** Reads the store page, or takes what the creator's browser read when the store does not answer this server. */
+async function packData(uid, p, input) {
+  if (!input?.data) return readPack(p.user, p.slug);
+  const pack = packFromGameData(p.user, p.slug, input.data, input.about);
+  const known = (await db.doc(`creators/${uid}/private/store`).get()).data()?.games?.find((g) => g.slug === p.slug);
+  return known ? { ...pack, short: known.short, published: known.published } : pack;
+}
+
 export const previewPack = onCall(opts, async (req) => {
-  const { creator } = await requireCreator(req);
+  const { auth, creator } = await requireCreator(req);
   const p = ownedStoreUrl(creator, req.data?.url);
   const dupe = await db.collection('packs').where('storeUser', '==', p.user).where('storeSlug', '==', p.slug).limit(1).get();
   if (!dupe.empty) throw new HttpsError('already-exists', 'already-listed');
   try {
-    return await readPack(p.user, p.slug);
+    return await packData(auth.uid, p, req.data);
   } catch (e) {
     throw storeError(e);
   }
@@ -178,7 +218,7 @@ export const publishPack = onCall(opts, async (req) => {
   if (count.data().count >= MAX_PACKS) throw new HttpsError('resource-exhausted', 'too-many-packs');
   let data;
   try {
-    data = await readPack(p.user, p.slug);
+    data = await packData(auth.uid, p, req.data);
   } catch (e) {
     throw storeError(e);
   }
@@ -218,6 +258,11 @@ export const refreshPack = onCall(opts, async (req) => {
   const cur = snap.data();
   let data;
   try {
+    if (req.data?.data) {
+      // Read by the creator's browser: price and sale only, so the full-size images and the description stay.
+      await ref.update({ ...pricesFromGameData(req.data.data, cur.storeId), refreshedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
+      return { ok: true };
+    }
     data = await readPack(cur.storeUser, cur.storeSlug);
   } catch (e) {
     throw storeError(e);
@@ -267,6 +312,7 @@ export const nightly = onSchedule({ schedule: 'every 2 hours', timeZone: 'Europe
   const started = Date.now();
   const snap = await db.collection('packs').orderBy('refreshedAt', 'asc').limit(120).get();
   let ok = 0, gone = 0;
+  let refused = [];
   for (const doc of snap.docs) {
     if (Date.now() - started > 480000) break;
     const cur = doc.data();
@@ -276,7 +322,16 @@ export const nightly = onSchedule({ schedule: 'every 2 hours', timeZone: 'Europe
       const { title, short, tags, ...store } = storeFields(data);
       await doc.ref.update({ ...store, storeMissing: FieldValue.delete(), refreshedAt: FieldValue.serverTimestamp() });
       ok++;
+      // The store answers this server, so the pages refused just before are restricted themselves: move them to the back of the queue.
+      for (const ref of refused) await ref.update({ refreshedAt: FieldValue.serverTimestamp() });
+      refused = [];
     } catch (e) {
+      if (e?.code === 403) {
+        // Not read, so not marked as refreshed. Several refusals in a row mean the store blocks this server: leave it alone until the next run.
+        refused.push(doc.ref);
+        if (refused.length >= 5) { logger.error('store blocks this server (HTTP 403), refresh stopped'); break; }
+        continue;
+      }
       // A page that disappeared from the store is hidden until it comes back.
       await doc.ref.update({ storeMissing: e?.code === 404 ? true : cur.storeMissing || false, refreshedAt: FieldValue.serverTimestamp() });
       if (e?.code === 404) gone++;

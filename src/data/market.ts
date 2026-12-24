@@ -90,7 +90,11 @@ function enginesOf(p: MarketPack): EngineKey[] {
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
 const httpsUrl = (v: unknown) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]+$/.test(v) ? v : '');
 
-function fromMarket(p: MarketPack): Listing | null {
+/** A sale that ended after the last price refresh: back to the normal price. */
+const saleOver = (p: MarketPack) => Boolean(p.sale?.ends && new Date(p.sale.ends).getTime() < Date.now() && p.originalPriceValue > p.priceValue);
+
+function fromMarket(raw: MarketPack): Listing | null {
+  const p: MarketPack = saleOver(raw) ? { ...raw, price: raw.originalPrice, priceValue: raw.originalPriceValue, free: false, sale: null } : raw;
   if (!/^[a-z0-9][a-z0-9_-]{1,119}$/.test(p.id) || !httpsUrl(p.buyUrl) || !/^https:\/\/[a-z0-9_-]+\.itch\.io\//.test(p.buyUrl)) return null;
   if (houseSlugs.has(p.id)) return null; // never shadow a house URL
   // A HanX pack added from the dashboard that the catalog already lists (same store page) would show twice.

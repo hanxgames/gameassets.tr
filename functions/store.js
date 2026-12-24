@@ -32,18 +32,24 @@ async function get(url, type = 'text', tries = 3) {
         e.code = 404;
         throw e;
       }
+      if (res.status === 403) {
+        // The store refuses this server. Asking again right away does not help and only adds traffic.
+        const e = new Error('HTTP 403');
+        e.code = 403;
+        throw e;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return type === 'json' ? await res.json() : await res.text();
     } catch (e) {
       last = e;
-      if (e.code === 404) throw e;
+      if (e.code === 404 || e.code === 403) throw e;
       await sleep(1200 * (i + 1));
     }
   }
   throw last;
 }
 
-const decode = (s = '') =>
+export const decode = (s = '') =>
   s
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
@@ -61,6 +67,21 @@ const meta = (html, key) =>
       [])[1] || '',
   );
 const money = (s) => (s ? Number(String(s).replace(/[^0-9.]/g, '')) || 0 : 0);
+export const isStoreImage = (v) => typeof v === 'string' && v.length <= 600 && /^https:\/\/img\.itch\.zone\/[^\s"'<>\\]+$/.test(v);
+const isPrice = (v) => typeof v === 'string' && /^[^\d\s<>]{0,4}\s?\d[\d.,]{0,11}\s?[^\d\s<>]{0,4}$/.test(v);
+const saleEnd = (s) => {
+  const d = s ? new Date(String(s).replace(' ', 'T') + 'Z') : null;
+  return d && !Number.isNaN(d.getTime()) ? d.toISOString() : null;
+};
+/** Price and sale from the store's data.json. */
+const priceFields = (data) => ({
+  price: data.price || 'Free',
+  priceValue: money(data.price),
+  originalPrice: data.original_price || null,
+  originalPriceValue: money(data.original_price) || money(data.price),
+  free: !money(data.price),
+  sale: data.sale ? { rate: Number(data.sale.rate) || null, ends: saleEnd(data.sale.end_date) } : null,
+});
 
 function innerDiv(html, cls) {
   const start = html.indexOf(`class="${cls}`);
@@ -153,20 +174,54 @@ export async function readPack(user, slug) {
     descriptionHtml: cleanDescription(desc),
     tags,
     suggestedCategory: isGame ? 'games' : /tool/i.test(infoCategory) ? 'tools' : guessCategory(tags, `${title} ${short}`),
-    price: data.price || 'Free',
-    priceValue: money(data.price),
-    originalPrice: data.original_price || null,
-    originalPriceValue: money(data.original_price) || money(data.price),
-    free: !money(data.price),
-    sale: data.sale
-      ? {
-          rate: Number(data.sale.rate) || null,
-          ends: data.sale.end_date ? new Date(data.sale.end_date.replace(' ', 'T') + 'Z').toISOString() : null,
-        }
-      : null,
+    ...priceFields(data),
     cover: { src: coverFull, sm: data.cover_image || coverFull },
     screenshots: shots.slice(0, 16).map(({ src, sm }) => ({ src, sm })),
     published: toISO(published),
+  };
+}
+
+/**
+ * The same data.json, read by the creator's own browser through itch.io's JavaScript API
+ * (https://itch.io/docs/api/javascript) when the store does not answer this server.
+ * It arrives from the client, so every field is checked. data.json has no description: the creator pastes one.
+ */
+function checkGameData(raw) {
+  const ok = raw && typeof raw === 'object' && /^\d{1,12}$/.test(String(raw.id))
+    && (raw.price == null || isPrice(raw.price)) && (raw.original_price == null || isPrice(raw.original_price))
+    && (raw.sale == null || typeof raw.sale === 'object');
+  if (!ok) throw new Error('not-a-store-page');
+  return raw;
+}
+export function pricesFromGameData(raw, storeId) {
+  if (String(checkGameData(raw).id) !== String(storeId)) throw new Error('not-a-store-page');
+  return priceFields(raw);
+}
+export function packFromGameData(user, slug, raw, about = '') {
+  const data = checkGameData(raw);
+  const base = `https://${user}.itch.io/${slug}`;
+  const shots = (Array.isArray(data.screenshots) ? data.screenshots : []).filter(isStoreImage).slice(0, 16);
+  const cover = isStoreImage(data.cover_image) ? data.cover_image : shots[0] || '';
+  const tags = (Array.isArray(data.tags) ? data.tags : []).map((t) => String(t).toLowerCase()).filter((t) => /^[a-z0-9 +#.-]{1,30}$/.test(t)).slice(0, 12);
+  const title = decode(String(data.title || slug)).replace(/\s+/g, ' ').trim().slice(0, 80);
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const paragraphs = String(about || '').slice(0, 20000).replace(/\r\n?/g, '\n').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  return {
+    storeId: String(data.id),
+    storeUser: user,
+    storeSlug: slug,
+    storeUrl: base,
+    buyUrl: `${base}/purchase`,
+    authorName: decode(String((Array.isArray(data.authors) && data.authors[0]?.name) || user)).slice(0, 60),
+    title,
+    short: '',
+    descriptionHtml: cleanDescription(paragraphs.map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')),
+    tags,
+    suggestedCategory: guessCategory(tags, title),
+    ...priceFields(data),
+    cover: { src: cover, sm: cover },
+    screenshots: shots.map((s) => ({ src: s, sm: s })),
+    published: null,
   };
 }
 

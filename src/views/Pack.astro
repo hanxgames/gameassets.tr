@@ -138,7 +138,7 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
         <h1 lang="en">{a.title}</h1>
         <p class="byline">{byPre}<a class="link" href={L(`/creators/${creator.handle}/`)}>{creator.name}</a>{byPost}</p>
         {headline && <p class="lead">{headline.replace(/[.。]$/, '')}{lang === 'ja' || lang === 'zh' ? '。' : '.'}</p>}
-        <p class="buy-price"><span class="price-figure">{priceLabel}</span>{onSale && <span class="was">{a.originalPrice}</span>}</p>
+        <p class="buy-price" data-live-price={community ? a.url : undefined}><span class="price-figure">{priceLabel}</span>{onSale && <span class="was">{a.originalPrice}</span>}</p>
         {onSale && a.sale && <Countdown ends={a.sale.ends} label={t('pack.saleUntil', { rate: a.sale.rate })} lang={lang} />}
         <BuyButton asset={a} lang={lang} variant="primary" block label={a.priceValue ? t('buy.onItch') : t('buy.free')} />
         <p class="small">{t(a.priceValue ? 'pack.secure' : 'pack.secureFree')}</p>
@@ -232,7 +232,7 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
   .byline { font-weight: 500; color: var(--color-muted); margin-top: calc(-1 * var(--space-xs)); }
   .buy-price { display: flex; align-items: baseline; gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); width: 100%; }
   .buy-price .price-figure { font-size: var(--text-price); }
-  .buy-price .was { font-size: var(--text-xl); }
+  .buy-price :global(.was) { font-size: var(--text-xl); }
   .specs { width: 100%; margin: var(--space-xs) 0 0; display: grid; }
   .specs div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--space-md); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-ink); }
   .specs dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
@@ -279,6 +279,8 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
 </style>
 
 <script>
+  import { readGameData } from '../data/itch';
+
   document.querySelectorAll<HTMLButtonElement>('.tags button[data-search]').forEach((b) => b.addEventListener('click', () => {
     location.href = `${b.closest<HTMLElement>('.tags')!.dataset.searchBase}?q=${encodeURIComponent(b.dataset.search!)}`;
   }));
@@ -322,4 +324,23 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
   const bar = document.getElementById('sticky-buy');
   const mainBuy = document.querySelector('.buy a[data-buy]');
   if (bar && mainBuy) new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(mainBuy);
+
+  // Creator packs: show the store's price of this moment, in case it changed after the site was built.
+  const priceBox = document.querySelector<HTMLElement>('.buy-price[data-live-price]');
+  if (priceBox) readGameData(priceBox.dataset.livePrice!).then((d) => {
+    const amount = (s: unknown) => Number(String(s ?? '').replace(/[^0-9.]/g, '')) || 0;
+    const now = document.querySelectorAll<HTMLElement>('.buy-price .price-figure, .sticky-buy .price-figure');
+    // Free packs and packs that became free keep the text they were built with: their buttons and notes differ too.
+    if (!d || !amount(d.price) || !amount(now[0]?.textContent) || amount(d.price) === amount(now[0].textContent)) return;
+    const built = now[0].textContent!.trim();
+    now.forEach((n) => (n.textContent = d.price));
+    document.querySelectorAll<HTMLElement>(`a[data-buy][data-slug="${mainBuy?.getAttribute('data-slug')}"]`).forEach((b) => {
+      b.textContent = b.textContent!.replace(built, () => d.price);
+      b.setAttribute('aria-label', (b.getAttribute('aria-label') || '').replace(built, () => d.price));
+    });
+    priceBox.querySelector('.was')?.remove();
+    if (amount(d.original_price) > amount(d.price)) priceBox.append(Object.assign(document.createElement('span'), { className: 'was', textContent: d.original_price }));
+    const until = priceBox.nextElementSibling; // "Sale until …", if the built page has one
+    if (until?.querySelector('time')) until.remove();
+  });
 </script>

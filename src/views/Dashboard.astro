@@ -105,15 +105,19 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
         <div id="store-done" hidden><p class="ok" id="store-ok"></p></div>
         <div id="store-todo" hidden>
           <p>{t('dash.storeLead')}</p>
-          <form id="code-form" class="form inline" novalidate>
-            <label>{t('dash.storeUser')}<input name="storeUser" autocapitalize="off" spellcheck="false" required /></label>
-            <button class="btn" type="submit">{t('dash.getCode')}</button>
-          </form>
-          <div id="code-box" hidden>
-            <p class="code" id="code"></p>
-            <p>{t('dash.codeSteps')}</p>
-            <button class="btn btn--primary" type="button" id="verify">{t('dash.verify')}</button>
-          </div>
+          <p class="row"><button class="btn btn--primary" type="button" id="connect">{t('dash.connect')}</button></p>
+          <details class="alt">
+            <summary>{t('dash.codeAlt')}</summary>
+            <form id="code-form" class="form inline" novalidate>
+              <label>{t('dash.storeUser')}<input name="storeUser" autocapitalize="off" spellcheck="false" required /></label>
+              <button class="btn" type="submit">{t('dash.getCode')}</button>
+            </form>
+            <div id="code-box" hidden>
+              <p class="code" id="code"></p>
+              <p>{t('dash.codeSteps')}</p>
+              <button class="btn btn--primary" type="button" id="verify">{t('dash.verify')}</button>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -138,6 +142,12 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
           <label>{t('dash.packUrl')}<input name="url" type="url" placeholder="https://name.itch.io/pack" required /></label>
           <button class="btn" type="submit">{t('dash.preview')}</button>
         </form>
+        <p class="row small"><button class="linkish" type="button" id="fetch-packs">{t('dash.fetchPacks')}</button></p>
+        <div id="store-packs" hidden>
+          <h3>{t('dash.yourPacks')}</h3>
+          <p class="small" id="all-listed" hidden>{t('dash.allListed')}</p>
+          <ul class="store-list" id="store-list"></ul>
+        </div>
         <form id="publish-form" class="form preview" hidden novalidate>
           <div class="frame frame--cover"><img id="pv-cover" alt="" referrerpolicy="no-referrer" /></div>
           <div class="pv-fields">
@@ -146,6 +156,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
             <label>{t('dash.categoryField')}<select name="category">{cats.map((c) => <option value={c.key}>{c.name}</option>)}</select></label>
             <label>{t('dash.tagsField')}<input name="tags" maxlength="400" /></label>
             <label>{t('dash.shortField')}<textarea name="short" maxlength="200" rows="3"></textarea></label>
+            <label id="about-field" hidden>{t('dash.descField')}<textarea name="about" maxlength="20000" rows="8"></textarea><span class="hint small">{t('dash.descHint')}</span></label>
             <p class="row"><button class="btn btn--primary" type="submit">{t('dash.publish')}</button><button class="btn" type="button" id="pv-cancel">{t('dash.cancel')}</button></p>
           </div>
         </form>
@@ -259,7 +270,17 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   .ok { font-weight: 500; }
   .ok::before { content: '✓ '; color: var(--color-accent-2); }
   .code { font: var(--display-weight) var(--text-price)/1 var(--font-display); letter-spacing: 0.04em; padding: var(--space-sm) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); border: var(--rule-bar) solid var(--color-ink); justify-self: start; user-select: all; }
-  #code-box { display: grid; gap: var(--space-md); justify-items: start; }
+  #store-todo { display: grid; gap: var(--space-md); }
+  .alt summary { cursor: pointer; font-size: var(--text-sm); text-decoration: underline; text-decoration-color: var(--color-accent-2); text-decoration-thickness: 2px; }
+  .alt summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .alt[open] summary { margin-bottom: var(--space-md); }
+  #store-packs { display: grid; gap: var(--space-sm); }
+  #store-packs h3 { font-size: var(--text-md); }
+  .store-list { list-style: none; margin: 0; padding: 0; max-height: 26rem; overflow-y: auto; }
+  .store-list :global(li) { display: flex; gap: var(--space-sm); align-items: center; padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); }
+  .store-list :global(img) { flex: none; width: 64px; aspect-ratio: 315 / 250; object-fit: cover; border: var(--rule-hair) solid var(--color-ink); }
+  .store-list :global(span) { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+  #code-box { margin-top: var(--space-md); display: grid; gap: var(--space-md); justify-items: start; }
   .preview { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); }
   .pv-fields { display: grid; gap: var(--space-md); }
   .packs { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
@@ -340,6 +361,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   import { connectFirestoreEmulator, getFirestore, doc, onSnapshot, collection, query, where, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
   import { connectFunctionsEmulator, getFunctions, httpsCallable } from 'firebase/functions';
   import { FIREBASE, FUNCTIONS_REGION } from '../data/firebase.config.mjs';
+  import { ITCH_CLIENT_ID, ITCH_REDIRECT_URI, readGameData } from '../data/itch';
 
   const cfg = JSON.parse(document.getElementById('dash-cfg')!.textContent || '{}');
   const S = cfg.strings as Record<string, string>;
@@ -503,7 +525,46 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   });
   handleInput.addEventListener('input', () => (handleInput.dataset.touched = '1'));
 
-  // ---------- store verification ----------
+  // ---------- connect with itch.io (OAuth, PKCE) ----------
+  const b64url = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const connect = async () => {
+    const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
+    const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const challenge = b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
+    sessionStorage.setItem('ga_itch', JSON.stringify({ verifier, state, path: location.pathname }));
+    location.href = `https://itch.io/user/oauth?${new URLSearchParams({
+      client_id: ITCH_CLIENT_ID, scope: 'profile:me profile:games', redirect_uri: ITCH_REDIRECT_URI,
+      response_type: 'code', code_challenge: challenge, code_challenge_method: 'S256', state,
+    })}`;
+  };
+  for (const id of ['connect', 'fetch-packs']) $(id).addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, connect));
+  /** Back from itch.io: the one-time code in the address, only if this tab asked for it. */
+  let itchReturn: { code: string; verifier: string } | null = null;
+  (() => {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('state') || !(q.has('code') || q.has('error'))) return;
+    let asked: any = null;
+    try { asked = JSON.parse(sessionStorage.getItem('ga_itch') || 'null'); } catch {}
+    // itch.io always returns to the English address: go back to the language the creator started in.
+    if (asked?.state === q.get('state') && asked.path !== location.pathname && /^\/([a-z]{2}\/)?dashboard\/$/.test(asked.path)) return location.replace(asked.path + location.search);
+    sessionStorage.removeItem('ga_itch');
+    history.replaceState(null, '', location.pathname);
+    if (asked?.state !== q.get('state')) return toast(tr('err.itch-connect-failed'));
+    if (!q.get('code')) return toast(tr(q.get('error') === 'access_denied' ? 'err.itch-denied' : 'err.itch-connect-failed'));
+    itchReturn = { code: q.get('code')!, verifier: asked.verifier };
+  })();
+  const finishConnect = () => {
+    if (!itchReturn) return;
+    const data = itchReturn;
+    itchReturn = null;
+    toast(tr('dash.connecting'));
+    busy($<HTMLButtonElement>('connect'), async () => {
+      const r = await call('connectStore', data);
+      toast(tr('dash.verified', { user: r.storeUser }));
+    });
+  };
+
+  // ---------- connect with a one-time code ----------
   $('code-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const form = e.currentTarget as HTMLFormElement;
@@ -522,6 +583,36 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
 
   // ---------- add a pack ----------
   let previewUrl = '';
+  let browserData: any = null; // the pack as this browser read it; null when the server could read the store page
+  /** Asks the server first. When itch.io does not answer our server, this browser reads the pack through itch.io's JavaScript API instead. */
+  const storeCall = async (name: string, payload: Record<string, unknown>, url: string) => {
+    try {
+      return { result: await call(name, payload), data: null };
+    } catch (e: any) {
+      if (!/store-(blocked|unreachable)/.test(String(e?.message))) throw e;
+      const data = await readGameData(url);
+      if (!data) throw e;
+      return { result: await call(name, { ...payload, data }), data };
+    }
+  };
+  /** Packs in the creator's store (from "Connect with itch.io") that are not on the site yet. */
+  let storeGames: any[] | null = null;
+  let listedSlugs = new Set<string>();
+  const renderStorePacks = () => {
+    show('store-packs', Boolean(storeGames?.length));
+    if (!storeGames) return;
+    const left = storeGames.filter((g) => !listedSlugs.has(g.slug));
+    show('all-listed', !left.length);
+    $('store-list').replaceChildren(...left.map((g) => {
+      const b = el('button', { class: 'btn btn--sm', type: 'button', 'aria-label': `${tr('dash.preview')}: ${g.title}` }, tr('dash.preview')) as HTMLButtonElement;
+      b.addEventListener('click', () => {
+        const form = $<HTMLFormElement>('url-form');
+        (form.elements.namedItem('url') as HTMLInputElement).value = `https://${creatorDoc?.storeUser}.itch.io/${g.slug}`;
+        form.requestSubmit();
+      });
+      return el('li', {}, ...(g.cover ? [el('img', { src: g.cover, alt: '', referrerpolicy: 'no-referrer', loading: 'lazy' })] : []), el('span', {}, g.title), b);
+    }));
+  };
   let houseAccount = false;
   const houseIds = new Set((cfg.house as { id: string }[]).map((h) => h.id));
   $('url-form').addEventListener('submit', (e) => {
@@ -532,7 +623,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     const slug = (previewUrl.match(/\.itch\.io\/([^/?#]+)/) || [])[1];
     if (houseAccount && slug && houseIds.has(slug)) { toast(tr('err.house-listed')); return; }
     busy(form.querySelector('button'), async () => {
-      const p = await call('previewPack', { url: previewUrl });
+      const { result: p, data } = await storeCall('previewPack', { url: previewUrl }, previewUrl);
+      browserData = data;
       const pf = $<HTMLFormElement>('publish-form');
       ($('pv-cover') as HTMLImageElement).src = p.cover?.sm || p.cover?.src || '';
       $('pv-price').textContent = p.free ? '' : p.price;
@@ -540,6 +632,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       (pf.elements.namedItem('category') as HTMLSelectElement).value = p.suggestedCategory || '3d';
       (pf.elements.namedItem('tags') as HTMLInputElement).value = (p.tags || []).join(', ');
       (pf.elements.namedItem('short') as HTMLTextAreaElement).value = p.short || '';
+      (pf.elements.namedItem('about') as HTMLTextAreaElement).value = '';
+      show('about-field', Boolean(browserData));
       pf.hidden = false;
       (pf.elements.namedItem('title') as HTMLInputElement).focus();
     });
@@ -550,7 +644,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     const form = e.currentTarget as HTMLFormElement;
     const f = new FormData(form);
     busy(form.querySelector('button[type=submit]'), async () => {
-      await call('publishPack', { url: previewUrl, title: f.get('title'), category: f.get('category'), tags: f.get('tags'), short: f.get('short') });
+      await call('publishPack', { url: previewUrl, title: f.get('title'), category: f.get('category'), tags: f.get('tags'), short: f.get('short'), ...(browserData ? { data: browserData, about: f.get('about') } : {}) });
       form.hidden = true;
       ($('url-form') as HTMLFormElement).reset();
       toast(tr('dash.published'));
@@ -804,7 +898,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
         if (canEdit) {
           actionButton(box, tr('dash.edit'), async () => toggleEdit(row, p));
           actionButton(box, p.ownerHidden ? tr('dash.show') : tr('dash.hide'), async () => { await updateDoc(doc(db, 'packs', p.id), { ownerHidden: !p.ownerHidden, updatedAt: serverTimestamp() }); });
-          actionButton(box, tr('dash.refresh'), async () => { await call('refreshPack', { id: p.id }); toast(tr('dash.refreshed')); });
+          actionButton(box, tr('dash.refresh'), async () => { const { data } = await storeCall('refreshPack', { id: p.id }, p.storeUrl); toast(tr(data ? 'dash.priceRefreshed' : 'dash.refreshed')); });
         }
         if (creator.status === 'active' || creator.status === 'restricted')
           actionButton(box, tr('dash.delete'), async () => { if (confirm(tr('dash.confirmDelete', { title: p.title }))) await deleteDoc(doc(db, 'packs', p.id)); });
@@ -908,9 +1002,14 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     unsubs.push(onSnapshot(doc(db, 'creators', user.uid), (snap) => {
       creator = snap.exists() ? snap.data() : null;
       creatorDoc = creator;
-      if (creator) renderCreator(user, creator);
+      if (creator) { renderCreator(user, creator); finishConnect(); }
       decide();
     }, fail));
+    storeGames = null;
+    unsubs.push(onSnapshot(doc(db, 'creators', user.uid, 'private', 'store'), (snap) => {
+      storeGames = snap.data()?.games ?? null;
+      renderStorePacks();
+    }, () => {}));
     let myPacks: any[] = [];
     let houseHidden: Set<string> | null = null;
     let houseSub = false;
@@ -928,6 +1027,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     unsubs.push(onSnapshot(doc(db, 'creators', user.uid), () => setTimeout(rebuild, 0), () => {}));
     unsubs.push(onSnapshot(query(collection(db, 'packs'), where('ownerUid', '==', user.uid)), (snap) => {
       myPacks = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a: any, b: any) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      listedSlugs = new Set(myPacks.map((p: any) => p.storeSlug));
+      renderStorePacks();
       rebuild();
     }, fail));
   });
