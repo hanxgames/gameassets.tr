@@ -9,7 +9,7 @@
  * price changes and new bundles appear on gameassets.tr automatically.
  */
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, rm, writeFile, access } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
@@ -242,6 +242,27 @@ async function ogCollage(covers, dest, { w = 1200, h = 630 } = {}) {
     .toFile(dest);
 }
 
+/**
+ * A sale bundle leaves the catalog when the sale ends, and its /bundles/<slug>/ page with it (Search Console 404).
+ * Every bundle is noted in retired.json the first time it is seen; astro.config.mjs starts redirecting the address
+ * once the bundle is gone (and stops if it comes back). A hand-written target is never changed.
+ */
+async function rememberBundles(bundles) {
+  const file = path.join(ROOT, 'src', 'data', 'retired.json');
+  const data = JSON.parse(await readFile(file, 'utf8'));
+  data.bundles ||= {};
+  const fresh = bundles.filter((b) => !(b.slug in data.bundles));
+  if (!fresh.length) return;
+  const target = (b) => [
+    [/christmas/i, '/collections/christmas/'],
+    [/halloween/i, '/collections/halloween/'],
+    [/pixel/i, '/collections/3d-pixel/'],
+  ].find(([re]) => re.test(`${b.slug} ${b.title}`))?.[1] || '/bundles/';
+  for (const b of fresh) data.bundles[b.slug] = target(b);
+  await writeFile(file, JSON.stringify(data, null, 2) + '\n');
+  console.log(`  ✓ retired.json: noted ${fresh.map((b) => b.slug).join(', ')}`);
+}
+
 async function main() {
   console.log('→ reading profile', PROFILE);
   const profile = await get(PROFILE);
@@ -316,6 +337,7 @@ async function main() {
     bundles,
   };
   await writeFile(path.join(ROOT, 'src', 'data', 'catalog.json'), JSON.stringify(catalog, null, 2));
+  await rememberBundles(bundles);
   console.log(`✔ catalog.json: ${assets.length} packs, ${bundles.length} bundles`);
 }
 

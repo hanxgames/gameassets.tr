@@ -17,7 +17,11 @@
     "christmas-christmas": "/collections/christmas/",
     "halloween-halloween": "/collections/halloween/",
     "japan-collection-11-pack": "/assets/low-poly-japan-city-mega-pack/",
-    "assets": "/collections/low-poly/"
+    "assets": "/collections/low-poly/",
+    "pixel": "/collections/3d-pixel/",
+    "halloween-asset-packs-50-off": "/collections/halloween/",
+    "creator-day-black-friday": "/bundles/",
+    "winter": "/bundles/"
   },
-  "_note_bundles": "itch.io'dan kalkan paket setlerinin (bundle) eski /bundles/<slug>/ adresleri → yerine geçen sayfa (dil önekleri eklenir)."
+  "_note_bundles": "itch.io'dan kalkan paket setlerinin (bundle) eski /bundles/<slug>/ adresleri → yerine geçen sayfa (dil önekleri eklenir). sync-itch.mjs gördüğü her yeni seti buraya kendiliğinden yazar; yönlendirme set katalogdan düşünce başlar."
 }
