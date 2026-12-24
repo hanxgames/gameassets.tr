@@ -601,7 +601,8 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
   const renderStorePacks = () => {
     show('store-packs', Boolean(storeGames?.length));
     if (!storeGames) return;
-    const left = storeGames.filter((g) => !listedSlugs.has(g.slug));
+    // HanX packs that the catalog already brings to the site are not missing either.
+    const left = storeGames.filter((g) => !listedSlugs.has(g.slug) && !(houseAccount && houseIds.has(g.slug)));
     show('all-listed', !left.length);
     $('store-list').replaceChildren(...left.map((g) => {
       const b = el('button', { class: 'btn btn--sm', type: 'button', 'aria-label': `${tr('dash.preview')}: ${g.title}` }, tr('dash.preview')) as HTMLButtonElement;
@@ -973,6 +974,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
     if (c.verified) $('store-ok').textContent = tr('dash.verified', { user: c.storeUser });
     // The house account (HanX Games) gets the same tools as every creator, plus its catalog rows below.
     houseAccount = Boolean(c.house);
+    renderStorePacks();
     show('add', Boolean(c.verified) && c.status === 'active');
     show('badge-panel', Boolean(c.verified) && c.status === 'active');
     const badgeUrl = `https://gameassets.tr/creators/${c.handle}/`;
