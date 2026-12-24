@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { SITE, seriesOrder, absolute } from '../data/site';
 import { CATEGORIES, listings, activeCreators } from '../data/market';
 import { LOCALES, localeOf, localePath, DEFAULT_LOCALE } from '../i18n/locales';
-import { useT, fmtDate, safeJson } from '../i18n';
+import { useT, fmtDate, safeJson, SEO_TITLE_MAX } from '../i18n';
 import campaign from '../data/campaign.json';
 
 interface Props {
@@ -32,7 +32,9 @@ const loc = localeOf(lang);
 const L = (p: string) => localePath(lang, p);
 const canonical = absolute(localized ? L(path) : Astro.url.pathname);
 const ogImage = absolute(image);
-const fullTitle = title.includes(SITE.brand) || title.includes(SITE.name) ? title : `${title} | ${SITE.brand}`;
+// The brand is added only when it fits; search engines show the site name on its own line anyway.
+const branded = `${title} | ${SITE.brand}`;
+const fullTitle = title.includes(SITE.brand) || title.includes(SITE.name) || branded.length > SEO_TITLE_MAX ? title : branded;
 const current = Astro.url.pathname;
 const nav = [
   { href: L('/assets/'), label: t('nav.allPacks') },

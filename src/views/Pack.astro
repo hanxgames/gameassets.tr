@@ -10,7 +10,7 @@ import { shareImages } from '../data/shareImages';
 import Comments from '../components/Comments.astro';
 import { SITE, ENGINES, assets, bundlesFor, bundleSavings, absolute, digitalShipping, digitalReturns, validSince, type Asset, type EngineKey } from '../data/site';
 import { creatorByHandle, categoryByKey, listingsBy, inCategory, statOf, similarTo, HOUSE, type Listing } from '../data/market';
-import { useT, href, safeJson, packText, packDescription, packSeoTitle, packSeoDescription, fmtDate, fmtNum, bundleLabel } from '../i18n';
+import { useT, href, safeJson, packText, packDescription, packSeoTitle, packSeoDescription, communitySeoTitle, communitySeoDescription, fmtDate, fmtNum, bundleLabel } from '../i18n';
 
 interface Props { lang: string; asset: Listing }
 const { lang, asset: a } = Astro.props;
@@ -42,8 +42,8 @@ const desc = packDescription(lang, a);
 const pagePath = `/assets/${a.slug}/`;
 const views = statOf(a.slug).v;
 const [byPre, byPost = ''] = t('pack.by', { name: '|~|' }).split('|~|');
-const seoTitle = community ? t('pack.titleCommunity', { title: a.title, creator: creator.name, category: catName }) : packSeoTitle(t, a);
-const seoDesc = community ? t('pack.descCommunity', { short: short.replace(/[.。]\s*$/, '.'), category: catName, creator: creator.name, price: priceLabel }).slice(0, 300) : packSeoDescription(t, lang, a);
+const seoTitle = community ? communitySeoTitle(t, a, creator.name, catName) : packSeoTitle(t, a);
+const seoDesc = community ? communitySeoDescription(t, a, creator.name, catName, priceLabel) : packSeoDescription(t, lang, a);
 
 const productLd = {
   '@context': 'https://schema.org',
@@ -132,7 +132,7 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
         <p class="buy-price"><span class="price-figure">{priceLabel}</span>{onSale && <span class="was">{a.originalPrice}</span>}</p>
         {onSale && a.sale && <Countdown ends={a.sale.ends} label={t('pack.saleUntil', { rate: a.sale.rate })} lang={lang} />}
         <BuyButton asset={a} lang={lang} variant="primary" block label={a.priceValue ? t('buy.onItch') : t('buy.free')} />
-        <p class="small">{t('pack.secure')}</p>
+        <p class="small">{t(a.priceValue ? 'pack.secure' : 'pack.secureFree')}</p>
         <Social lang={lang} url={absolute(L(pagePath))} text={t('social.shareText', { title: a.title, creator: creator.name })} slug={a.slug} images={shareImg} />
         <dl class="specs">
           <div><dt>{t('pack.creator')}</dt><dd><a class="link" href={L(`/creators/${creator.handle}/`)}>{creator.name}</a></dd></div>
@@ -190,7 +190,7 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
 
   <div class="sticky-buy" id="sticky-buy">
     <p><strong>{a.title}</strong><span class="price-figure">{priceLabel}</span></p>
-    <BuyButton asset={a} lang={lang} variant="primary" size="sm" label={t('buy.short')} />
+    <BuyButton asset={a} lang={lang} variant="primary" size="sm" label={a.priceValue ? t('buy.short') : t('buy.free')} />
   </div>
 
   <dialog class="lightbox" id="lightbox" aria-label={t('pack.gallery', { title: a.title })}>

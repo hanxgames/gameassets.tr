@@ -51,13 +51,16 @@ const engineNames = (a: Asset) => {
   return names.length ? names : ['Unity', 'Godot', 'Unreal'];
 };
 
+/** Search results cut titles at roughly this length. */
+export const SEO_TITLE_MAX = 65;
+
 /** Localized <title> for a pack page, keyword first. */
 export function packSeoTitle(t: T, a: Asset) {
   const engines = engineNames(a).slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' & $1');
   const px = a.series === '3d-pixel';
   const n = a.modelCount ?? '';
   const full = t(px ? 'pack.titlePx' : 'pack.titleLp', { title: a.title, n, engines });
-  return full.length <= 72 ? full : t(px ? 'pack.titlePxShort' : 'pack.titleLpShort', { title: a.title, n });
+  return full.length <= SEO_TITLE_MAX ? full : t(px ? 'pack.titlePxShort' : 'pack.titleLpShort', { title: a.title, n });
 }
 
 /** Localized meta description for a pack page. */
@@ -67,6 +70,21 @@ export function packSeoDescription(t: T, lang: string, a: Asset) {
   const price = a.originalPrice && a.originalPriceValue > a.priceValue ? `${a.price} (-${a.sale?.rate ?? 50}%)` : a.price;
   const d = t('pack.desc', { short, formats, price });
   return d.length > 170 ? t('pack.descShort', { short, formats, price }) : d;
+}
+
+/** <title> for another creator's pack: the category, then the creator, is dropped when the title gets too long. */
+export function communitySeoTitle(t: T, a: Asset, creator: string, category: string) {
+  const full = t('pack.titleCommunity', { title: a.title, creator, category });
+  const short = `${a.title} | ${creator}`;
+  return full.length <= SEO_TITLE_MAX ? full : short.length <= SEO_TITLE_MAX ? short : a.title;
+}
+
+/** Meta description for another creator's pack. Creators often leave out the final full stop or write very little. */
+export function communitySeoDescription(t: T, a: Asset, creator: string, category: string, price: string) {
+  const text = a.shortDescription.trim().replace(/。$/, '.');
+  const short = /[.!?！？…]$/.test(text) ? text : `${text}.`;
+  const d = t('pack.descCommunity', { short, category, creator, price });
+  return (d.length < 110 ? `${a.title}: ${d}` : d).slice(0, 300);
 }
 
 /** JSON for inline <script> blocks: '<' is escaped so creator text can never close the tag. */

@@ -71,6 +71,23 @@ function avatarFrom(html) {
   return src.replace(/&amp;/g, '&');
 }
 
+// Some free packs have no checkout: their /purchase page is a 404 and the files download from the store page itself.
+// Only a clear 404 switches the button; a rate limit or network error keeps the checkout link.
+async function fixFreeLinks(packs) {
+  const queue = packs.filter((p) => p.free && /^https:\/\/[a-z0-9_-]+\.itch\.io\//.test(p.buyUrl || '') && p.storeUrl);
+  let fixed = 0;
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      for (let p; (p = queue.shift()); ) {
+        const res = await fetch(p.buyUrl, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; gameassets.tr build)' }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+        await res?.body?.cancel().catch(() => {});
+        if (res?.status === 404) { p.buyUrl = p.storeUrl; fixed++; }
+      }
+    }),
+  );
+  if (fixed) console.log(`✔ ${fixed} free packs without a checkout now link to their store page`);
+}
+
 async function main() {
   const [creators, packs, stats, overrides] = await Promise.all([list('creators'), list('packs'), list('stats'), list('houseOverrides')]);
   const today = Math.floor(Date.now() / 864e5);
@@ -103,6 +120,7 @@ async function main() {
   const publicPacks = packs
     .filter((p) => p.status === 'published' && !p.ownerHidden && !p.storeMissing && live.has(p.ownerUid))
     .map(({ ownerUid, adminNote, refreshedAt, storeMissing, ownerHidden, status, ...p }) => ({ ...p, creatorUid: ownerUid }));
+  await fixFreeLinks(publicPacks);
   const storeUserOf = (c) =>
     creators.find((d) => d.id === c.uid)?.storeUser || packs.find((p) => p.ownerUid === c.uid && p.storeUser)?.storeUser || '';
   const missing = publicCreators.filter((c) => !c.avatar && storeUserOf(c));

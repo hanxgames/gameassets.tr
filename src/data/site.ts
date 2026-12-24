@@ -96,7 +96,6 @@ export const totalModels = assets.reduce((n, a) => n + (a.modelCount || 0), 0);
 export const minPrice = Math.min(...assets.map((a) => a.priceValue).filter((v) => v > 0));
 
 export const bySeries = (s: string) => assets.filter((a) => a.series === s);
-export const byEngine = (e: string) => assets.filter((a) => (a.engines as string[]).includes(e));
 export const assetBySlug = (s: string) => assets.find((a) => a.slug === s);
 export const bundlesFor = (a: Asset) => bundles.filter((b) => b.members.includes(a.slug));
 export const membersOf = (b: Bundle) => b.members.map(assetBySlug).filter(Boolean) as Asset[];

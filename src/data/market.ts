@@ -5,7 +5,7 @@
  */
 import market from './market.json';
 import featured from './featured.json';
-import { SITE, assets as hanxAssets, type Asset } from './site';
+import { SITE, assets as hanxAssets, type Asset, type EngineKey } from './site';
 
 export const CATEGORIES = [
   { key: '3d', slug: '3d-models' },
@@ -72,6 +72,21 @@ function cleanHtml(html: string) {
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(/(href|src)\s*=\s*("|')\s*(javascript|data|vbscript):[^"']*\2/gi, '$1="#"');
 }
+/** Engines a creator says a pack works with: a store tag, or a sentence in the listing that names the engine without ruling it out. */
+const ENGINE_HINTS: Record<EngineKey, { tags: string[]; re: RegExp }> = {
+  unity: { tags: ['unity', 'unity3d'], re: /\bUnity\b(?! Asset Store)/ },
+  godot: { tags: ['godot', 'godot-engine'], re: /\bgodot\b/i },
+  unreal: { tags: ['unreal', 'unreal-engine', 'ue4', 'ue5'], re: /\bUnreal\b|\bUE ?[45]\b/ },
+  blender: { tags: ['blender'], re: /\bBlender\b|\.blend\b/i },
+};
+const RULED_OUT = /\b(not|no|never|without|untested|unsupported|isn[’']t|aren[’']t|doesn[’']t|don[’']t|haven[’']t)\b/i;
+function enginesOf(p: MarketPack): EngineKey[] {
+  if (p.category === 'games') return []; // "made with Unity" is not "works in Unity"
+  const tags = new Set((Array.isArray(p.tags) ? p.tags : []).map((g: unknown) => String(g).toLowerCase()));
+  const html = String(p.descriptionHtml || '').replace(/<\/(p|li|h[1-6]|div|tr)>|<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ');
+  const sentences = `${p.title}. ${p.short}. ${html}`.split(/(?<=[.!?;])\s+|\n+/).filter((s) => !RULED_OUT.test(s));
+  return (Object.keys(ENGINE_HINTS) as EngineKey[]).filter((e) => ENGINE_HINTS[e].tags.some((g) => tags.has(g)) || sentences.some((s) => ENGINE_HINTS[e].re.test(s)));
+}
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
 const httpsUrl = (v: unknown) => (typeof v === 'string' && /^https:\/\/[^\s"'<>]+$/.test(v) ? v : '');
 
@@ -93,7 +108,7 @@ function fromMarket(p: MarketPack): Listing | null {
     modelCount: null,
     triangles: null,
     tags: (Array.isArray(p.tags) ? p.tags : []).filter((t: unknown) => typeof t === 'string').map((t: string) => t.slice(0, 30)).slice(0, 12),
-    engines: [],
+    engines: enginesOf(p),
     formats: [],
     price: p.free ? 'Free' : p.price,
     priceValue: p.priceValue || 0,
@@ -167,6 +182,8 @@ const newestFirst = (a: Listing, b: Listing) => +new Date(b.published ?? 0) - +n
 export const newest = [...listings].sort(newestFirst);
 export const popular = hasAny('v') ? [...listings].sort(by('v')) : picks.length ? [...picks, ...newest.filter((l) => !picks.includes(l))] : newest;
 export const mostClicked = hasAny('c') ? [...listings].sort((a, b) => statOf(b.slug).c30 - statOf(a.slug).c30 || statOf(b.slug).c - statOf(a.slug).c) : [];
+/** Every listing for an engine, most viewed first. All HanX packs ship GLB, FBX, OBJ and .blend, so they work in each one. */
+export const forEngine = (e: EngineKey) => popular.filter((l) => !l.community || (l.engines as string[]).includes(e));
 export const freeListings = listings.filter((l) => !l.priceValue);
 export const paidListings = listings.filter((l) => l.priceValue > 0);
 
