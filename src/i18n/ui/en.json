@@ -294,7 +294,7 @@
   "dash.hiddenByYou": "Hidden by you",
   "dash.hiddenByAdmin": "Hidden by moderators",
   "catg.fonts.lead": "Pixel fonts, display faces and readable UI typefaces made for games.",
-  "sell.fact2.a": "Prices and sales are read from your itch.io page and refreshed every day.",
+  "sell.fact2.a": "Prices and sales come from your itch.io page. They are checked again when you open your dashboard.",
   "dash.addH2": "Add a pack",
   "join.password": "Password",
   "dash.colViews": "Views",

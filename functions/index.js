@@ -260,7 +260,7 @@ export const refreshPack = onCall(opts, async (req) => {
   try {
     if (req.data?.data) {
       // Read by the creator's browser: price and sale only, so the full-size images and the description stay.
-      await ref.update({ ...pricesFromGameData(req.data.data, cur.storeId), refreshedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
+      await ref.update({ ...pricesFromGameData(req.data.data, cur.storeId), storeMissing: FieldValue.delete(), refreshedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
       return { ok: true };
     }
     data = await readPack(cur.storeUser, cur.storeSlug);
@@ -283,7 +283,8 @@ export const onPackWritten = onDocumentWritten('packs/{id}', async (event) => {
   }
   // Price refreshes that change nothing visible do not need a rebuild.
   const visible = ['title', 'short', 'category', 'tags', 'status', 'ownerHidden', 'price', 'originalPrice', 'sale', 'cover', 'screenshots', 'descriptionHtml', 'featured'];
-  if (!before || !after || visible.some((k) => JSON.stringify(before[k]) !== JSON.stringify(after[k]))) await touchSite('pack');
+  const changed = !before || !after || Boolean(before.storeMissing) !== Boolean(after.storeMissing) || visible.some((k) => JSON.stringify(before[k]) !== JSON.stringify(after[k]));
+  if (changed) await touchSite('pack');
 });
 
 export const onCreatorWritten = onDocumentWritten('creators/{uid}', async (event) => {
@@ -308,13 +309,15 @@ export const onHouseOverrideWritten = onDocumentWritten('houseOverrides/{slug}',
 export { deployWatch } from './deploy-watch.js';
 
 // ---------- schedule ----------
-export const nightly = onSchedule({ schedule: 'every 2 hours', timeZone: 'Europe/Istanbul', timeoutSeconds: 540 }, async () => {
+// Once a day, so the store gets few requests from this server. Creators' browsers check prices too, when they open their panel.
+// 04:00 in Istanbul is 01:00 UTC: the counters below are trimmed in the first two hours of the UTC day.
+export const nightly = onSchedule({ schedule: 'every day 04:00', timeZone: 'Europe/Istanbul', timeoutSeconds: 1500 }, async () => {
   const started = Date.now();
-  const snap = await db.collection('packs').orderBy('refreshedAt', 'asc').limit(120).get();
+  const snap = await db.collection('packs').orderBy('refreshedAt', 'asc').limit(500).get();
   let ok = 0, gone = 0;
   let refused = [];
   for (const doc of snap.docs) {
-    if (Date.now() - started > 480000) break;
+    if (Date.now() - started > 1380000) break;
     const cur = doc.data();
     if (cur.status === 'deleted') continue;
     try {

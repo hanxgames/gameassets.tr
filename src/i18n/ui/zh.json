@@ -294,7 +294,7 @@
   "dash.hiddenByYou": "已由你隐藏",
   "dash.hiddenByAdmin": "已被管理员隐藏",
   "catg.fonts.lead": "专为游戏打造的像素字体、展示字体和易读的 UI 字体。",
-  "sell.fact2.a": "价格和折扣从你的 itch.io 页面读取，每天更新。",
+  "sell.fact2.a": "价格和折扣来自你的 itch.io 页面。打开控制台时会重新检查。",
   "dash.addH2": "添加素材包",
   "join.password": "密码",
   "dash.colViews": "浏览量",

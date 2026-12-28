@@ -294,7 +294,7 @@
   "dash.hiddenByYou": "내가 숨김",
   "dash.hiddenByAdmin": "운영진이 숨김",
   "catg.fonts.lead": "게임을 위해 만든 픽셀 폰트, 디스플레이 서체, 읽기 쉬운 UI 서체.",
-  "sell.fact2.a": "가격과 할인 정보는 당신의 itch.io 페이지에서 읽어 와 매일 갱신합니다.",
+  "sell.fact2.a": "가격과 할인 정보는 당신의 itch.io 페이지에서 가져옵니다. 대시보드를 열면 다시 확인합니다.",
   "dash.addH2": "팩 추가",
   "join.password": "비밀번호",
   "dash.colViews": "조회 수",

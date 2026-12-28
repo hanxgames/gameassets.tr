@@ -24,6 +24,11 @@ const seriesTitle = community ? catName : t(`series.${a.series}.title`);
 const crumbHref = community ? L(`/category/${cat.slug}/`) : L(`/collections/${a.series}/`);
 const onSale = a.originalPrice && a.originalPriceValue > a.priceValue;
 const priceLabel = a.priceValue ? a.price : t('price.free');
+/** Both wordings, so the page can follow a pack that became free (or paid) after the site was built. */
+const liveText = JSON.stringify({
+  paid: { main: t('buy.onItch'), side: t('pack.getFor', { price: '{price}' }), bar: t('buy.short'), note: t('pack.secure'), aria: t('buy.aria', { title: a.title, price: '{price}' }) },
+  free: { price: t('price.free'), main: t('buy.free'), side: t('buy.free'), bar: t('buy.free'), note: t('pack.secureFree'), aria: `${t('buy.free')}: ${a.title}` },
+});
 const gallery = [a.cover, ...a.screenshots].filter((g) => g && g.src);
 const myBundles = community ? [] : bundlesFor(a);
 const themeOf = (x: Asset) => x.slug.replace(/^(low-poly|3d-pixel)-/, '').replace(/^(halloween|christmas)-/, '').replace(/-pack$/, '');
@@ -138,10 +143,10 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
         <h1 lang="en">{a.title}</h1>
         <p class="byline">{byPre}<a class="link" href={L(`/creators/${creator.handle}/`)}>{creator.name}</a>{byPost}</p>
         {headline && <p class="lead">{headline.replace(/[.。]$/, '')}{lang === 'ja' || lang === 'zh' ? '。' : '.'}</p>}
-        <p class="buy-price" data-live-price={community ? a.url : undefined}><span class="price-figure">{priceLabel}</span>{onSale && <span class="was">{a.originalPrice}</span>}</p>
+        <p class="buy-price" data-live-price={community ? a.url : undefined} data-live-text={community ? liveText : undefined}><span class="price-figure">{priceLabel}</span>{onSale && <span class="was">{a.originalPrice}</span>}</p>
         {onSale && a.sale && <Countdown ends={a.sale.ends} label={t('pack.saleUntil', { rate: a.sale.rate })} lang={lang} />}
         <BuyButton asset={a} lang={lang} variant="primary" block label={a.priceValue ? t('buy.onItch') : t('buy.free')} />
-        <p class="small">{t(a.priceValue ? 'pack.secure' : 'pack.secureFree')}</p>
+        <p class="small buy-note">{t(a.priceValue ? 'pack.secure' : 'pack.secureFree')}</p>
         <Social lang={lang} url={absolute(L(pagePath))} text={t('social.shareText', { title: a.title, creator: creator.name })} slug={a.slug} images={shareImg} />
         <dl class="specs">
           <div><dt>{t('pack.creator')}</dt><dd><a class="link" href={L(`/creators/${creator.handle}/`)}>{creator.name}</a></dd></div>
@@ -330,14 +335,20 @@ const similar = similarTo(a, 4, new Set(related.map((r) => r.slug)));
   if (priceBox) readGameData(priceBox.dataset.livePrice!).then((d) => {
     const amount = (s: unknown) => Number(String(s ?? '').replace(/[^0-9.]/g, '')) || 0;
     const now = document.querySelectorAll<HTMLElement>('.buy-price .price-figure, .sticky-buy .price-figure');
-    // Free packs and packs that became free keep the text they were built with: their buttons and notes differ too.
-    if (!d || !amount(d.price) || !amount(now[0]?.textContent) || amount(d.price) === amount(now[0].textContent)) return;
-    const built = now[0].textContent!.trim();
-    now.forEach((n) => (n.textContent = d.price));
-    document.querySelectorAll<HTMLElement>(`a[data-buy][data-slug="${mainBuy?.getAttribute('data-slug')}"]`).forEach((b) => {
-      b.textContent = b.textContent!.replace(built, () => d.price);
-      b.setAttribute('aria-label', (b.getAttribute('aria-label') || '').replace(built, () => d.price));
-    });
+    if (!d || !now.length || amount(d.price) === amount(now[0].textContent)) return;
+    const paid = amount(d.price) > 0;
+    const words = JSON.parse(priceBox.dataset.liveText!)[paid ? 'paid' : 'free'];
+    const say = (s: string) => s.replace('{price}', () => d.price);
+    now.forEach((n) => (n.textContent = paid ? d.price : words.price));
+    for (const [where, text] of [['.buy', words.main], ['.side', words.side], ['.sticky-buy', words.bar]]) {
+      const b = document.querySelector<HTMLAnchorElement>(`${where} a[data-buy]`);
+      if (!b) continue;
+      b.textContent = say(text);
+      b.setAttribute('aria-label', say(words.aria));
+      // A free pack may have no checkout page, so its button opens the store page itself.
+      if (!paid) { b.href = priceBox.dataset.livePrice!; b.dataset.popup = `${priceBox.dataset.livePrice}?popup=1`; }
+    }
+    document.querySelector('.buy-note')!.textContent = words.note;
     priceBox.querySelector('.was')?.remove();
     if (amount(d.original_price) > amount(d.price)) priceBox.append(Object.assign(document.createElement('span'), { className: 'was', textContent: d.original_price }));
     const until = priceBox.nextElementSibling; // "Sale until …", if the built page has one

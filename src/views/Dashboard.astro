@@ -867,6 +867,39 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       return { result: await call(name, { ...payload, data }), data };
     }
   };
+  /**
+   * Prices: itch.io does not answer our server, so the creator's browser checks their packs when the panel opens, one at a
+   * time and at most twice a day. Only a price or sale that changed is sent to the site.
+   */
+  const PRICE_EVERY = 12 * 60 * 60 * 1000;
+  let pricesFor = '';
+  async function checkPrices(user: any, creator: any, packs: any[]) {
+    if (pricesFor === user.uid || creator.status !== 'active' || !creator.verified || !user.emailVerified) return;
+    pricesFor = user.uid;
+    const key = `ga_prices_${user.uid}`;
+    try { if (Date.now() - Number(localStorage.getItem(key) || 0) < PRICE_EVERY) return; } catch {}
+    const cents = (v: unknown) => Math.round((Number(String(v ?? '').replace(/[^0-9.]/g, '')) || 0) * 100);
+    const ends = (v: unknown) => (v ? Date.parse(String(v)) || 0 : 0);
+    let changed = 0, silent = 0, unsent = 0;
+    for (const p of packs.filter((x) => x.status === 'published' && x.storeUrl)) {
+      const d = await readGameData(p.storeUrl);
+      if (auth.currentUser?.uid !== user.uid) return;
+      // Several packs in a row without an answer: the connection or itch.io is down, so try again on the next visit.
+      if (!d) { if (!p.storeMissing && ++silent >= 3) return; continue; }
+      silent = 0;
+      const same = cents(d.price) === cents(p.price)
+        && cents(d.original_price || d.price) === cents(p.originalPrice || p.price)
+        && ends(d.sale?.end_date && `${String(d.sale.end_date).replace(' ', 'T')}Z`) === ends(p.sale?.ends);
+      if (!same || p.storeMissing) {
+        const { id, price, original_price, sale } = d;
+        await call('refreshPack', { id: p.id, data: { id, price, original_price, sale } }).then(() => { changed++; }, () => { unsent++; });
+      }
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    // A change that did not reach the site is tried again on the next visit.
+    if (!unsent) try { localStorage.setItem(key, String(Date.now())); } catch {}
+    if (changed) toast(tr('dash.priceRefreshed'));
+  }
   /** Packs in the creator's store (from "Connect with itch.io") that are not on the site yet. */
   let storeGames: any[] | null = null;
   let listedSlugs = new Set<string>();
@@ -1305,7 +1338,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       if (creator) { renderCreator(user, creator); finishConnect(); }
       decide();
     }, fail));
-    storeGames = null; packsLoaded = false; rows = [];
+    storeGames = null; packsLoaded = false; rows = []; pricesFor = '';
     unsubs.push(onSnapshot(doc(db, 'creators', user.uid, 'private', 'store'), (snap) => {
       storeGames = snap.data()?.games ?? null;
       renderStorePacks();
@@ -1326,6 +1359,7 @@ const privacy = `<a class="link" href="${L('/privacy/')}">${t('footer.privacy')}
       // HanX's rows come from two lists: wait for both before choosing the first section.
       packsLoaded = gotPacks && (!creator.house || Boolean(houseHidden));
       setRows([...packRows(myPacks, creator), ...(creator.house && houseHidden ? houseRows(houseHidden) : [])]);
+      if (packsLoaded) checkPrices(user, creator, myPacks);
     };
     unsubs.push(onSnapshot(doc(db, 'creators', user.uid), () => setTimeout(rebuild, 0), () => {}));
     unsubs.push(onSnapshot(query(collection(db, 'packs'), where('ownerUid', '==', user.uid)), (snap) => {
