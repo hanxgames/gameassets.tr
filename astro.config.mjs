@@ -20,6 +20,12 @@ const MARKET = (() => { try { return JSON.parse(readFileSync(new URL('./src/data
 const HOUSE_DUPES = (MARKET.packs || [])
   .filter((p) => p.creatorHandle === 'hanx-games' && CATALOG.has(p.storeSlug) && p.id !== p.storeSlug)
   .map((p) => [p.id, p.storeSlug]);
+// A community pack that its creator took down from the store has no page any more: its address goes to the creator's page,
+// with the rest of their packs. If it comes back to the store, it leaves this list and gets its own page again.
+const MARKET_IDS = new Set((MARKET.packs || []).map((p) => p.id));
+const GONE = (MARKET.gone || [])
+  .filter((p) => /^[a-z0-9_-]+$/.test(p.id) && !MARKET_IDS.has(p.id) && !CATALOG.has(p.id) && !RETIRED[p.id])
+  .filter((p) => (MARKET.creators || []).some((c) => c.handle === p.handle));
 // Third-party (community) pack and creator pages are indexed in English only: their other-language copies are thin
 // (Search Console "crawled/discovered, not indexed"), so they carry noindex (Base enOnly) and stay out of the sitemap.
 const EN_ONLY = new RegExp(
@@ -49,6 +55,7 @@ const redirects = Object.fromEntries(
     Object.entries(RETIRED_BUNDLES).filter(([from]) => !BUNDLES_LIVE.has(from)).flatMap(([from, to]) =>
       PREFIXES.map((p) => [`${p}/bundles/${from}/`, { status: 301, destination: `${p}${to}` }]),
     ),
+    GONE.flatMap(({ id, handle }) => PREFIXES.map((p) => [`${p}/assets/${id}/`, { status: 301, destination: `${p}/creators/${handle}/` }])),
   ),
 );
 

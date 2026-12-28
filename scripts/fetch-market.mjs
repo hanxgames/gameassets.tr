@@ -133,6 +133,11 @@ async function main() {
   const publicPacks = packs
     .filter((p) => p.status === 'published' && !p.ownerHidden && !p.storeMissing && live.has(p.ownerUid))
     .map(({ ownerUid, adminNote, refreshedAt, storeMissing, ownerHidden, status, ...p }) => ({ ...p, creatorUid: ownerUid }));
+  // Packs that disappeared from their store: astro.config.mjs sends their old address to the creator's page.
+  const handleOf = new Map(publicCreators.map((c) => [c.uid, c.handle]));
+  const gone = packs
+    .filter((p) => p.status === 'published' && p.storeMissing && !p.ownerHidden && handleOf.has(p.ownerUid))
+    .map((p) => ({ id: p.id, handle: handleOf.get(p.ownerUid) }));
   await fixFreeLinks(publicPacks);
   const storeUserOf = (c) =>
     creators.find((d) => d.id === c.uid)?.storeUser || packs.find((p) => p.ownerUid === c.uid && p.storeUser)?.storeUser || '';
@@ -148,9 +153,9 @@ async function main() {
     if (houseUser) houseProfile.avatar = await storeAvatar(houseUser);
   }
   const houseHidden = overrides.filter((o) => o.hidden === true).map((o) => o.id);
-  const data = { fetchedAt: new Date().toISOString(), creators: publicCreators, packs: publicPacks, stats: statMap, houseHidden, houseProfile };
+  const data = { fetchedAt: new Date().toISOString(), creators: publicCreators, packs: publicPacks, gone, stats: statMap, houseHidden, houseProfile };
   await writeFile(OUT, JSON.stringify(data, null, 1));
-  console.log(`✔ market.json: ${publicCreators.length} creators (${publicCreators.filter((c) => c.avatar).length} with avatar), ${publicPacks.length} packs, ${stats.length} stat docs`);
+  console.log(`✔ market.json: ${publicCreators.length} creators (${publicCreators.filter((c) => c.avatar).length} with avatar), ${publicPacks.length} packs, ${gone.length} gone from their store, ${stats.length} stat docs`);
 }
 
 main().catch(async (e) => {
